@@ -85,6 +85,14 @@ export default defineConfig({
   appearance: "force-dark",
   sitemap: { hostname: site },
 
+  markdown: {
+    /** Semrush counts the zero-width space in heading permalinks as an empty anchor; aria-label already names the link. */
+    config: (md) => {
+      const html = md.renderer.rules.html_inline!;
+      md.renderer.rules.html_inline = (tokens, i, ...rest) => (tokens[i].meta?.isPermalinkSymbol ? "" : html(tokens, i, ...rest));
+    },
+  },
+
   head: [
     /** Cloudflare Web Analytics, one token for every page on projects.halit.org. */
     ["script", { defer: "", src: "https://static.cloudflareinsights.com/beacon.min.js", "data-cf-beacon": '{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}' }],
