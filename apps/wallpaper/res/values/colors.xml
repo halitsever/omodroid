@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#FF10121D</color>
+    <color name="muted">#B3FFFFFF</color>
+    <!-- The launcher's popup panel and its cyan accent. -->
+    <color name="panel">#EB20222E</color>
+    <color name="accent">#FF01F0E0</color>
+</resources>

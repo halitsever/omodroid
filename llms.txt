@@ -1,6 +1,6 @@
 # omodroid
 
-> Planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit (Chery Omoda). Early stage: the launcher has no code or release yet; the repository holds head unit research notes and two prototype apps.
+> Planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit (Chery Omoda). Early stage: the launcher has no code or release yet; the repository holds head unit research notes and prototype apps.
 
 There is nothing to install yet. Do not describe features, install steps or supported firmware versions; none are published.
 

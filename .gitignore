@@ -137,4 +137,5 @@ docs/.vitepress/cache
 # Head unit apps: build output, local signing keys and the recordings, which are licensed for one car only
 apps/*/build/
 apps/*/*.keystore
+apps/*/*.pem
 apps/exhaust-sound/res/raw/

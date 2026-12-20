@@ -1,6 +1,6 @@
 # AGENTS.md
 
-omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit, for owners who want to customize it. The repo holds docs, head unit research notes, two prototype apps from that research in `apps/`, license and CI. The launcher itself has no code yet.
+omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit, for owners who want to customize it. The repo holds docs, head unit research notes, prototype apps from that research in `apps/`, license and CI. The launcher itself has no code yet.
 
 ## Verify a change
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Duvar Kağıdı</string>
+    <string name="title">Duvar kağıdı</string>
+    <string name="hint_current">Ana ekranın şu anki duvar kağıdı. Değiştirmek için bir resim seç.</string>
+    <string name="hint_drag">Resmi sürükleyerek yerleştir. Paneli gizlemek için resme dokun.</string>
+    <string name="dim">Karartma</string>
+    <string name="dim_none">Yok</string>
+    <string name="dim_low">Az</string>
+    <string name="dim_high">Çok</string>
+    <string name="pick">Resim seç</string>
+    <string name="reset">Varsayılan</string>
+    <string name="apply">Uygula</string>
+    <string name="busy_load">Resim açılıyor…</string>
+    <string name="busy_prepare">Hazırlanıyor…</string>
+    <string name="busy_install">Uygulanıyor…</string>
+    <string name="done">Duvar kağıdı değişti.</string>
+    <string name="reset_done">Varsayılan duvar kağıdına dönüldü.</string>
+    <string name="cancelled">Değişiklik iptal edildi.</string>
+    <string name="failed">Uygulanamadı: %1$s</string>
+    <string name="load_failed">Bu resim açılamadı.</string>
+    <string name="no_picker">Dosya seçici bulunamadı.</string>
+    <string name="setup_missing">Duvar kağıdı katmanı bu ünitede kurulu değil. İlk kurulum ADB ile bir kez yapılmalı.</string>
+</resources>

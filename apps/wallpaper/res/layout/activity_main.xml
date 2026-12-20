@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <dev.omodroid.wallpaper.CropView
+        android:id="@+id/crop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="32dp"
+        android:background="@drawable/panel"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title"
+            android:textColor="#FFFFFFFF"
+            android:textSize="36sp" />
+
+        <TextView
+            android:id="@+id/hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:maxWidth="760dp"
+            android:textColor="@color/muted"
+            android:textSize="24sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="180dp"
+                android:text="@string/dim"
+                android:textColor="#FFFFFFFF"
+                android:textSize="28sp" />
+
+            <Button
+                android:id="@+id/dim_none"
+                style="@style/ChoiceButton"
+                android:text="@string/dim_none" />
+
+            <Button
+                android:id="@+id/dim_low"
+                style="@style/ChoiceButton"
+                android:layout_marginStart="16dp"
+                android:text="@string/dim_low" />
+
+            <Button
+                android:id="@+id/dim_high"
+                style="@style/ChoiceButton"
+                android:layout_marginStart="16dp"
+                android:text="@string/dim_high" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/pick"
+                style="@style/OutlineButton"
+                android:text="@string/pick" />
+
+            <Button
+                android:id="@+id/reset"
+                style="@style/OutlineButton"
+                android:layout_marginStart="16dp"
+                android:text="@string/reset" />
+
+            <Button
+                android:id="@+id/apply"
+                style="@style/AccentButton"
+                android:layout_marginStart="16dp"
+                android:enabled="false"
+                android:text="@string/apply" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/busy"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B3000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/busy_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="#FFFFFFFF"
+            android:textSize="36sp" />
+    </FrameLayout>
+</FrameLayout>

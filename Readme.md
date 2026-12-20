@@ -18,7 +18,7 @@ Android launcher and overlay for the Omoda 5 (2023) infotainment head unit<br>
 <img src="https://halitsever-api.vercel.app/api/details"/>
 </p>
 
-- **Early stage**: the launcher has no code yet. The repository holds head unit research notes and two prototype apps from that research in `apps/`. Watch or star it to follow the first release.
+- **Early stage**: the launcher has no code yet. The repository holds head unit research notes and prototype apps from that research in `apps/`. Watch or star it to follow the first release.
 
 <p align="center" >
 <img src="https://halitsever-api.vercel.app/api/installation"/>
