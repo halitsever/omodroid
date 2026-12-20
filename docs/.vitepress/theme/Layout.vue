@@ -34,12 +34,12 @@ const turkish = computed(() => frontmatter.value.lang === "tr");
     </header>
 
     <p v-if="turkish" class="notice" role="note" lang="tr">
-      <strong>Planlanan proje.</strong>
-      Depoda henüz kod yok ve indirilecek bir sürüm bulunmuyor.
+      <strong>Resmi olmayan prototip.</strong>
+      Şimdiye kadar yalnızca uygulama tepsisi bir ünitede çalıştı. Kurulum sizin sorumluluğunuzda.
     </p>
     <p v-else class="notice" role="note">
-      <strong>Planned project.</strong>
-      There is no code in the repository and nothing to download yet.
+      <strong>Unofficial prototype.</strong>
+      Only the app tray has run on a head unit so far. Install at your own risk.
     </p>
 
     <main id="content">

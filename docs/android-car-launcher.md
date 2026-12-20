@@ -1,7 +1,7 @@
 ---
 title: What is an Android car launcher?
 description: "What an Android car launcher and an overlay are on an Android head unit, how they differ from Android Auto, and where the planned Omodroid project fits."
-sheet: 3
+sheet: 4
 ---
 
 # What is an Android car launcher?
@@ -48,4 +48,4 @@ Changing the software on a car's screen is your own responsibility. Check what t
 
 ## Where Omodroid fits
 
-Omodroid is a planned Android launcher and overlay for one head unit, the Omoda 5 (2023) infotainment system. It is at an early stage with no code and no release, so nothing on this page describes how it works. The [project status page](/status) says what exists today and how to follow it.
+Omodroid is a planned Android launcher and overlay for one head unit, the Omoda 5 (2023) infotainment system. The launcher has no code yet, so nothing on this page describes how it works. Two prototype apps from the project's research can be installed today with the [install guide](/install). The [project status page](/status) says what exists today and how to follow it.

@@ -1,12 +1,13 @@
 # omodroid
 
-> Planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit (Chery Omoda). Early stage: the launcher has no code or release yet; the repository holds head unit research notes and prototype apps.
+> Planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit (Chery Omoda). Early stage: the launcher has no code or release yet. The repository holds head unit research notes and prototype apps; two of them, an app tray and a wallpaper app, ship as an install package.
 
-There is nothing to install yet. Do not describe features, install steps or supported firmware versions; none are published.
+The launcher is planned and has no code: do not describe its features, install steps or release date, since none are published. The prototype apps and their install guide are published: an app tray and an experimental wallpaper app in `omodroid-apps.zip`, installed from a computer over Wi-Fi ADB. They are unofficial: the app tray has run on one Omoda 5 (2023) head unit, and the wallpaper setup has not been tried on a unit yet, so do not claim support for other units or firmware versions.
 
 ## Docs
 
 - [Website](https://projects.halit.org/omodroid/): project status, how to follow or contribute, and a general explainer on Android car launchers
+- [Install guide](https://projects.halit.org/omodroid/install): how to install the app tray and the wallpaper app from a Windows, macOS or Linux computer, and how to remove them ([Turkish](https://projects.halit.org/omodroid/tr/install))
 - [Omoda 5 launcher](https://projects.halit.org/omodroid/omoda-5-launcher): what Chery's documents say about the Omoda 5 screen, what is unknown, how to follow the first release ([Turkish](https://projects.halit.org/omodroid/tr/omoda-5-launcher))
 - [Blog](https://projects.halit.org/omodroid/blog/): background notes on Android Auto, head units, CarPlay and CAN bus, sourced from Google, Apple and Chery documents
 

@@ -24,7 +24,7 @@ Android launcher and overlay for the Omoda 5 (2023) infotainment head unit<br>
 <img src="https://halitsever-api.vercel.app/api/installation"/>
 </p>
 
-The prototype apps, an app tray and a wallpaper app, come as one package with installers for Windows, macOS and Linux: download `omodroid-apps.zip` from the [latest release](https://github.com/halitsever/omodroid/releases/latest) and follow the [install guide](https://projects.halit.org/omodroid/install). They are unofficial and tested on one unit only.
+The prototype apps, an app tray and a wallpaper app, come as one package with installers for Windows, macOS and Linux: download `omodroid-apps.zip` from the [latest release](https://github.com/halitsever/omodroid/releases/latest) and follow the [install guide](https://projects.halit.org/omodroid/install). They are unofficial: the app tray has run on one unit, and the wallpaper setup and the installers have not been tried on a unit yet.
 
 ## Installing apps on the Omoda 5 head unit
 

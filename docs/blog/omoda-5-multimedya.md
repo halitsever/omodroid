@@ -14,7 +14,7 @@ faq:
     },
     {
       "q": "Omoda 5 multimedya ekranına uygulama yüklenebilir mi?",
-      "a": "Chery bunu belgelerinde anlatmıyor. omodroid bu ekran için planlanan bir başlatıcı projesi, ancak henüz kodu ve sürümü yok, bugün uygulama yüklemek için kullanılamaz.",
+      "a": "Chery bunu belgelerinde anlatmıyor. omodroid bu ekran için planlanan bir başlatıcı projesi ve başlatıcının henüz kodu yok. Projenin iki prototip uygulaması ise bir bilgisayardan Wi-Fi üzerinden kurulabiliyor; adımlar sitedeki Türkçe kurulum rehberinde.",
     },
     {
       "q": "Omoda 5 Google'ın Android Auto listesinde var mı?",
@@ -70,7 +70,7 @@ Bu sitenin yazarı bu konularda tahmin yürütmüyor. Forumlarda dolaşan yönte
 
 ## omodroid ile ilişkisi
 
-omodroid, Omoda 5 (2023) multimedya ekranı için planlanan açık kaynak bir Android başlatıcı ve ekran katmanı projesi. Depoda henüz kaynak kodu, sürüm ya da kurulum adımı yok, bu yüzden bugün ekrana uygulama yüklemek için kullanılamaz. Gelişmeleri takip etmek için [Omoda 5 launcher sayfasına](/tr/omoda-5-launcher) bak.
+omodroid, Omoda 5 (2023) multimedya ekranı için planlanan açık kaynak bir Android başlatıcı ve ekran katmanı projesi. Başlatıcının henüz kodu yok. Ama projenin araştırmasından çıkan iki prototip uygulama bugün kurulabiliyor: bir uygulama tepsisi ve bir duvar kağıdı uygulaması. Adımlar [kurulum rehberinde](/tr/install). Gelişmeleri takip etmek için [Omoda 5 launcher sayfasına](/tr/omoda-5-launcher) bak.
 
 Bu site Chery ya da Omoda ile bağlantılı değildir.
 
@@ -86,7 +86,7 @@ Chery Avustralya'nın OMODA 5 broşürü, Apple CarPlay ve Android Auto'yu kablo
 
 ### Omoda 5 multimedya ekranına uygulama yüklenebilir mi?
 
-Chery bunu belgelerinde anlatmıyor. omodroid bu ekran için planlanan bir başlatıcı projesi, ancak henüz kodu ve sürümü yok, bugün uygulama yüklemek için kullanılamaz.
+Chery bunu belgelerinde anlatmıyor. omodroid bu ekran için planlanan bir başlatıcı projesi ve başlatıcının henüz kodu yok. Projenin iki prototip uygulaması ise bir bilgisayardan Wi-Fi üzerinden kurulabiliyor; adımlar sitedeki Türkçe kurulum rehberinde.
 
 ### Omoda 5 Google'ın Android Auto listesinde var mı?
 

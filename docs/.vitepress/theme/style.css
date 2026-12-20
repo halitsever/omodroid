@@ -164,10 +164,10 @@ code {
 /* Home */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 48px;
-  align-items: center;
-  padding: 64px 32px 56px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px 56px;
+  align-items: end;
+  padding: 56px 32px 32px;
 }
 
 .hero h1 {
@@ -176,7 +176,7 @@ code {
 }
 
 .lede {
-  margin: 22px 0 0;
+  margin: 0;
   max-width: 34em;
   color: var(--dim);
   font-size: 1.1rem;
@@ -186,7 +186,95 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 30px;
+  margin-top: 24px;
+}
+
+.fine {
+  margin: 14px 0 0;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+/* The 3D drawing: a framed view with the paint choice and the caption under it. */
+.viewport {
+  margin: 0 32px 48px;
+  border: 1px solid var(--rule-strong);
+  background: #141b25;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1176 / 520;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.viewport.ready .stage canvas {
+  opacity: 1;
+}
+
+.stage .unsupported {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  color: var(--dim);
+  text-align: center;
+}
+
+.viewport figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.paints {
+  display: flex;
+  gap: 6px;
+}
+
+.paints button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.paints button[aria-pressed="true"] {
+  border-color: var(--amber);
+  color: var(--ink);
+}
+
+.paints .chip {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(232, 237, 244, 0.4);
+  border-radius: 50%;
 }
 
 .btn {
@@ -215,142 +303,6 @@ code {
   color: #1b2330;
 }
 
-.drawing {
-  margin: 0;
-}
-
-.plate {
-  position: relative;
-  padding: 44px 44px 0 0;
-}
-
-.screen {
-  position: relative;
-  aspect-ratio: 5 / 2.3;
-  border: 1.5px solid var(--ink);
-  border-radius: 10px;
-  background: var(--deep);
-}
-
-.region {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  border: 1.5px dashed var(--rule-strong);
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.35;
-}
-
-.region-a {
-  inset: 14px 14px 14px 14px;
-}
-
-/* Hatched and drawn above region A, because an overlay sits on top of other windows. */
-.region-b {
-  top: 30%;
-  right: 34px;
-  bottom: 34px;
-  width: 42%;
-  border-color: var(--amber);
-  background: repeating-linear-gradient(135deg, rgba(245, 165, 36, 0.13) 0 1px, transparent 1px 9px), var(--deep);
-}
-
-.region .key {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-bottom: 4px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: 12px;
-}
-
-.region-b .key,
-.region-b .state {
-  color: var(--amber);
-}
-
-.region .name {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.region .state {
-  color: var(--dim);
-}
-
-/* Dimension lines: a rule with a short tick at each end and the label breaking the line. */
-.dim {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--dim);
-}
-
-.dim span {
-  position: relative;
-  padding: 0 8px;
-  background: var(--sheet);
-  white-space: nowrap;
-}
-
-.dim::before {
-  content: "";
-  position: absolute;
-}
-
-.dim-w {
-  top: 8px;
-  left: 0;
-  right: 44px;
-  height: 20px;
-  border-left: 1px solid var(--rule-strong);
-  border-right: 1px solid var(--rule-strong);
-}
-
-.dim-w::before {
-  left: 0;
-  right: 0;
-  top: 50%;
-  border-top: 1px solid var(--rule-strong);
-}
-
-.dim-h {
-  top: 44px;
-  right: 8px;
-  bottom: 0;
-  width: 20px;
-  border-top: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.dim-h::before {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  border-left: 1px solid var(--rule-strong);
-}
-
-.dim-h span {
-  writing-mode: vertical-rl;
-  padding: 8px 0;
-}
-
-.drawing figcaption {
-  margin: 14px 44px 0 0;
-  color: var(--dim);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-/* Title block */
 .titleblock {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -623,8 +575,12 @@ th {
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding: 44px 32px;
+    gap: 20px;
+    padding: 44px 32px 28px;
+  }
+
+  .stage {
+    aspect-ratio: 16 / 9;
   }
 
   .body {
@@ -666,41 +622,22 @@ th {
     padding-right: 16px;
   }
 
+  .viewport {
+    margin: 0 0 40px;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .stage {
+    aspect-ratio: 3 / 2;
+  }
+
+  .car-dim {
+    font-size: 11px;
+  }
+
   .doc {
     padding: 40px 16px 32px;
-  }
-
-  .plate {
-    padding: 36px 32px 0 0;
-  }
-
-  .dim-w {
-    top: 4px;
-    right: 32px;
-  }
-
-  .dim-h {
-    top: 36px;
-    right: 2px;
-  }
-
-  .drawing figcaption {
-    margin-right: 0;
-  }
-
-  .screen {
-    aspect-ratio: 5 / 3;
-  }
-
-  .region {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-
-  .region-b {
-    right: 22px;
-    bottom: 22px;
-    width: 46%;
   }
 
   .titleblock,
@@ -747,4 +684,17 @@ th {
       border-color 0.15s,
       background-color 0.15s;
   }
+}
+
+.car-dim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--amber);
+  background: #141b25;
+  padding: 0 6px;
+  pointer-events: none;
+  white-space: nowrap;
 }

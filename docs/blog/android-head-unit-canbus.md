@@ -13,7 +13,7 @@ faq:
     },
     {
       "q": "Does Omodroid read CAN bus data?",
-      "a": "Nothing is published. Omodroid has no code yet, and the project has not documented how the Omoda 5 head unit is wired or what it runs.",
+      "a": "Nothing is published. The launcher has no code yet, and the project has not documented how the Omoda 5 head unit is wired or which CAN messages it uses.",
     },
     {
       "q": "Is it safe to connect directly to CAN bus?",
@@ -67,7 +67,7 @@ Before you wire anything:
 
 ## Where Omodroid stands
 
-Omodroid is planned as a launcher and overlay for the Omoda 5 (2023) head unit. The project has not published anything about the car's wiring, its CAN messages or what the head unit runs, and this site does not guess. Contributors with documented findings can open an issue; see the [project status](/status).
+Omodroid is planned as a launcher and overlay for the Omoda 5 (2023) head unit. The project has not published anything about the car's wiring or its CAN messages, and this site does not guess. Contributors with documented findings can open an issue; see the [project status](/status).
 
 ## FAQ
 
@@ -77,7 +77,7 @@ From a source specific to your car's make, model and year, such as the maker's s
 
 ### Does Omodroid read CAN bus data?
 
-Nothing is published. Omodroid has no code yet, and the project has not documented how the Omoda 5 head unit is wired or what it runs.
+Nothing is published. The launcher has no code yet, and the project has not documented how the Omoda 5 head unit is wired or which CAN messages it uses.
 
 ### Is it safe to connect directly to CAN bus?
 

@@ -1,31 +1,31 @@
 ---
 title: Project status and how to contribute
-description: "Where Omodroid stands today: no source code and no release. How to get notified about the first build, open a useful issue and send a pull request."
-sheet: 2
+description: "Where Omodroid stands today: the launcher is planned and two prototype apps can be installed. How to get notified about releases, open a useful issue and send a pull request."
+sheet: 3
 ---
 
 # Project status and how to follow or contribute
 
-Omodroid is planned. The repository has documentation, a license and a formatting check. It has no source code, no release and no install steps.
+The Omodroid launcher is planned and has no code yet. The repository has documentation, head unit research notes, prototype apps from that research, a license and a formatting check. Two of the prototype apps, an app tray and a wallpaper app, can be installed today with the [install guide](/install).
 
 ## Where the project stands
 
-| Item          | State                                                                         |
-| ------------- | ----------------------------------------------------------------------------- |
-| Goal          | An Android launcher and overlay for the Omoda 5 (2023) infotainment head unit |
-| Source code   | None yet                                                                      |
-| Releases      | None yet                                                                      |
-| Install steps | Planned to be added to the README together with the first build               |
-| Roadmap       | None published                                                                |
-| License       | MIT                                                                           |
+| Item          | State                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Goal          | An Android launcher and overlay for the Omoda 5 (2023) infotainment head unit                                     |
+| Source code   | Prototype apps in `apps/`. None yet for the launcher                                                              |
+| Releases      | The [app package](https://github.com/halitsever/omodroid/releases/latest) with the app tray and the wallpaper app |
+| Install steps | The [install guide](/install)                                                                                     |
+| Roadmap       | None published                                                                                                    |
+| License       | MIT                                                                                                               |
 
 The goal line comes from the README. The project is meant for owners who want to customize that screen. Nothing else about the launcher has been published, so there is no feature list or schedule to show here.
 
-::: warning Nothing to install
-You cannot use Omodroid to put apps on the head unit today. Any file that claims to be an Omodroid download does not come from this project.
+::: warning Download only from this repository
+Omodroid files come only from this repository's [releases](https://github.com/halitsever/omodroid/releases). Any other file that claims to be an Omodroid download does not come from this project.
 :::
 
-## Get notified about the first release
+## Get notified about new releases
 
 The README suggests watching or starring the repository.
 
@@ -48,11 +48,11 @@ The contributing guide asks you to start with the problem and then describe the 
 
 The project has not published a list of head unit details it needs from owners. Until it does, a clear description of the problem is the most useful thing you can send. Leave personal data out of a public issue, for example a VIN, a licence plate or account details that show up in a photo of the screen.
 
-For a question, open a [blank issue](https://github.com/halitsever/omodroid/issues/new) and describe what you are trying to do. A bug report template exists as well, but it will only become useful once there is a build to test.
+For a question, open a [blank issue](https://github.com/halitsever/omodroid/issues/new) and describe what you are trying to do. For a problem with the prototype apps, use the [bug report template](https://github.com/halitsever/omodroid/issues/new?template=bug_report.md) and say which app and which step of the [install guide](/install) it concerns.
 
 ## Send a pull request
 
-There is no code to change yet, so pull requests are limited to documentation for now. The steps in the contributing guide are:
+The launcher has no code yet, so pull requests change the documentation or the prototype apps in `apps/`. The steps in the contributing guide are:
 
 1. Fork the repository and create a branch from `main`.
 2. Keep the change focused on one fix or feature.
@@ -68,4 +68,4 @@ Report security problems privately through [GitHub's private vulnerability repor
 
 ## Türkçe
 
-README'de Omoda 5 sahipleri için kısa bir Türkçe bölüm var. Özeti: proje erken aşamada, depoda kaynak kodu ya da sürüm yok ve kurulum adımları ilk sürümle birlikte eklenecek.
+Başlatıcı henüz planlanıyor ve kodu yok. Ama projenin araştırmasından çıkan iki prototip uygulamayı bugün kurabilirsin: uygulama tepsisi ve duvar kağıdı. Adımlar Türkçe olarak [kurulum rehberinde](/tr/install).

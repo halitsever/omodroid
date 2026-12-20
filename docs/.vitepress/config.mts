@@ -5,7 +5,8 @@ import { join } from "node:path";
 const site = "https://projects.halit.org/omodroid/";
 const repo = "https://github.com/halitsever/omodroid";
 const homeTitle = "Omodroid: planned Android launcher for Omoda 5 head unit";
-const description = "Omodroid is a planned open source Android car launcher and overlay for the Omoda 5 (2023) head unit. Early stage: no code and nothing to download yet.";
+const description =
+  "Open source apps for the Omoda 5 (2023) head unit: an app tray and a wallpaper app with installers for Windows, macOS and Linux. A launcher and overlay are planned.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -21,10 +22,12 @@ const jsonLd = {
 
 const author = { "@type": "Person", name: "Halit Sever", url: "https://github.com/halitsever" };
 
-/** The English and Turkish launcher pages are the only translated pair. */
+/** Pages that exist in both English and Turkish. */
 const pairs: Record<string, { en: string; tr: string }> = {
   "omoda-5-launcher.md": { en: "omoda-5-launcher", tr: "tr/omoda-5-launcher" },
   "tr/omoda-5-launcher.md": { en: "omoda-5-launcher", tr: "tr/omoda-5-launcher" },
+  "install.md": { en: "install", tr: "tr/install" },
+  "tr/install.md": { en: "install", tr: "tr/install" },
 };
 
 /** BlogPosting and breadcrumbs for posts, FAQPage for any page that shows its FAQ. */

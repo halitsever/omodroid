@@ -66,7 +66,7 @@ A launcher is the app Android shows when you press Home. On a head unit that run
 
 ## Where Omodroid fits
 
-Omodroid is planned as a launcher and overlay for the Omoda 5 (2023) head unit. It is not an Android Auto app and not a replacement head unit. The repository has no code yet; see the [project status](/status) and the [Omoda 5 launcher page](/omoda-5-launcher).
+Omodroid is planned as a launcher and overlay for the Omoda 5 (2023) head unit. It is not an Android Auto app and not a replacement head unit. The launcher has no code yet. Two prototype apps from the project's research can be installed today; see the [install guide](/install), the [project status](/status) and the [Omoda 5 launcher page](/omoda-5-launcher).
 
 ## FAQ
 

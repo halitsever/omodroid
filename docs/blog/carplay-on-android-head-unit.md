@@ -15,7 +15,10 @@ faq:
       "q": "Does Apple list aftermarket Android units?",
       "a": "Apple's CarPlay models list covers car makers and models. For a specific aftermarket unit, its manufacturer is the source.",
     },
-    { "q": "Will Omodroid add CarPlay?", "a": "No such feature is planned or published. Omodroid is a planned launcher and overlay; the repository has no code yet." },
+    {
+      "q": "Will Omodroid add CarPlay?",
+      "a": "No such feature is planned or published. Omodroid is a planned launcher and overlay; the launcher has no code yet, and neither of the project's prototype apps deals with CarPlay.",
+    },
   ]
 ---
 
@@ -70,7 +73,7 @@ Apple's CarPlay models list covers car makers and models. For a specific afterma
 
 ### Will Omodroid add CarPlay?
 
-No such feature is planned or published. Omodroid is a planned launcher and overlay; the repository has no code yet.
+No such feature is planned or published. Omodroid is a planned launcher and overlay; the launcher has no code yet, and neither of the project's prototype apps deals with CarPlay.
 
 ## Related posts
 

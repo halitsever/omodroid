@@ -12,23 +12,23 @@ defineProps<{ compact?: boolean; sheet?: number }>();
     </div>
     <div v-if="!compact" class="cell full">
       <dt>Title</dt>
-      <dd>Android launcher and overlay for the Omoda 5 (2023) infotainment head unit</dd>
+      <dd>Apps, a launcher and an overlay for the Omoda 5 (2023) infotainment head unit</dd>
     </div>
     <div class="cell">
       <dt>Status</dt>
-      <dd class="planned">PLANNED</dd>
+      <dd class="planned">PROTOTYPE</dd>
     </div>
     <div class="cell">
       <dt>Revision</dt>
-      <dd>none, no release</dd>
+      <dd>app tray 0.9.1, wallpaper 0.1.0</dd>
     </div>
     <div v-if="!compact" class="cell">
       <dt>Source code</dt>
-      <dd>none yet</dd>
+      <dd>apps only, launcher planned</dd>
     </div>
     <div v-if="!compact" class="cell">
       <dt>Scale</dt>
-      <dd>not to scale</dd>
+      <dd>car to published dimensions</dd>
     </div>
     <div v-if="!compact" class="cell">
       <dt>License</dt>

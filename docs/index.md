@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "Omodroid: planned Android launcher for Omoda 5 head unit"
+title: "Omodroid: open source apps for the Omoda 5 head unit"
 titleTemplate: false
-description: "Omodroid is a planned open source Android car launcher and overlay for the Omoda 5 (2023) head unit. Early stage: no code and nothing to download yet."
+description: "Open source apps for the Omoda 5 (2023) head unit: an app tray and a wallpaper app with installers for Windows, macOS and Linux. A launcher and overlay are planned."
 ---

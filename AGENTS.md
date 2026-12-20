@@ -11,7 +11,8 @@ omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infota
 
 - The project website is a VitePress site in `docs/`, published to https://projects.halit.org/omodroid/ by `.github/workflows/docs.yml`.
 - Build it with `cd docs && npm ci && npm run build`. `npm run dev` starts a local server.
-- The site follows the same rule as the README: it says the project is planned and lists no features, install steps or head unit details.
+- The site and the README describe what the repo contains: the planned launcher, with no feature list or release date, and the prototype apps with their install guide (`docs/install.md`, in Turkish `docs/tr/install.md`). Neither carries private details from the research.
+- The home page's 3D car is drawn in code in `docs/.vitepress/theme/car/`. There is no model file.
 
 ## Head unit research
 
@@ -22,7 +23,7 @@ omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infota
 
 ## Gotchas
 
-- Describe only what the repo contains. Until code lands, README and docs say the project is at an early stage and list no features.
+- Describe only what the repo contains. The launcher has no code yet, so README and docs list no launcher features, and they present the prototype apps as unofficial and say which of them has run on a unit.
 - `apps/` builds with each app's `build.sh`, not Gradle, and CI does not build it. Recordings for the exhaust app stay out of the repo (`.gitignore`).
 
 ## Conventions
