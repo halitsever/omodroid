@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Apps brought to the front since boot, newest first, without the launcher and without apps closed from the overlay since. */
+/** The owner's own apps brought to the front since boot, newest first, without ones closed from the overlay since. */
 final class Recents {
     static final String CLOSED_AT = "closed_at_";
 
@@ -81,16 +81,19 @@ final class Recents {
             if (activity == null) {
                 continue;
             }
-            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
             ApplicationInfo app = activity.activityInfo.applicationInfo;
+            // Chery's own apps come to the front on their own all the time, so they would crowd out the owner's.
+            if ((app.flags & ApplicationInfo.FLAG_SYSTEM) != 0) {
+                continue;
+            }
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
             long updated;
             try {
                 updated = pm.getPackageInfo(pkg, 0).lastUpdateTime;
             } catch (PackageManager.NameNotFoundException e) {
                 continue;
             }
-            boolean sideloaded = (app.flags & ApplicationInfo.FLAG_SYSTEM) == 0;
-            recents.entries.add(new Entry(pkg, launch, activity, activity.loadLabel(pm), sideloaded, pkg + "@" + updated));
+            recents.entries.add(new Entry(pkg, launch, activity, activity.loadLabel(pm), true, pkg + "@" + updated));
         }
         return recents;
     }
