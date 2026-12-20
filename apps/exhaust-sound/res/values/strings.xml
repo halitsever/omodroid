@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Egzoz Sesi</string>
+    <string name="on">Egzoz sesi açık</string>
+    <string name="off">Egzoz sesi kapalı</string>
+    <string name="speed">%1$d km/s</string>
+    <string name="engine">%1$d devir · %2$d. vites</string>
+    <string name="engine_off">Ses kapalı</string>
+    <string name="waiting_gps">GPS sinyali bekleniyor</string>
+    <string name="learning">%1$s · ivmeölçer yönü öğreniyor</string>
+    <string name="hint">Hız GPS\'ten, hızlanma ivmeölçerden gelir. Devir ve vites bunlardan hesaplanır. İvmeölçer aracın yönünü ilk birkaç kalkış ve frenlemede öğrenir. RS6 ve M4 gerçek motor kayıtlarından, devre göre çalınır. Ses, medya ses düzeyiyle birlikte değişir.</string>
+    <string name="profile_rs6">RS6</string>
+    <string name="profile_m4">M4</string>
+    <string name="channel_name">Egzoz sesi</string>
+    <string name="notification_title">Egzoz sesi açık</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A 40 dp badge inside a 56 dp touch area, the list's stop badge in a smaller size. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="8dp">
+    <selector>
+        <item android:state_pressed="true">
+            <shape android:shape="oval">
+                <solid android:color="#FFA82A2A" />
+                <stroke
+                    android:width="2dp"
+                    android:color="#FFFFFFFF" />
+            </shape>
+        </item>
+        <item>
+            <shape android:shape="oval">
+                <solid android:color="#FFD93636" />
+                <stroke
+                    android:width="2dp"
+                    android:color="#FFFFFFFF" />
+            </shape>
+        </item>
+    </selector>
+</inset>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A rev counter over a sound level, drawn on the launcher's 160 px tile grid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <!-- Scaled about the drawing's centre to leave the margin the launcher's own icons have. -->
+    <group
+        android:pivotX="80"
+        android:pivotY="84.5"
+        android:scaleX="0.8"
+        android:scaleY="0.8">
+        <path
+            android:pathData="M47.47,116.53 A46,46 0 1 1 124.43,72.09"
+            android:strokeWidth="12"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M126,84 A46,46 0 0 1 112.53,116.53"
+            android:strokeWidth="12"
+            android:strokeColor="#6EFFFFFF"
+            android:strokeLineCap="round" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M75.25,94.66 L113.92,62.7 L111.62,59.42 L68.37,84.82 Z M69,84 a11,11 0 1 0 22,0 a11,11 0 1 0 -22,0 Z" />
+        <path
+            android:fillColor="#3C000000"
+            android:pathData="M75.5,84 a4.5,4.5 0 1 0 9,0 a4.5,4.5 0 1 0 -9,0 Z" />
+        <path
+            android:pathData="M62,127 L62,129 M71,123 L71,133 M80,119 L80,137 M89,123 L89,133 M98,127 L98,129"
+            android:strokeWidth="6"
+            android:strokeColor="#EBFFFFFF"
+            android:strokeLineCap="round" />
+    </group>
+</vector>
