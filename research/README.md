@@ -5,9 +5,20 @@ Notes from inspecting the Omoda 5 (2023) head unit over ADB. This folder is not 
 - [head-unit.md](head-unit.md): what is known about the unit so far
 - [runs/](runs/): one file per inspection session
 
-| Date       | Run                                                             |
-| ---------- | --------------------------------------------------------------- |
-| 2026-12-20 | [Read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md) |
+| Date       | Run                                                                          |
+| ---------- | ---------------------------------------------------------------------------- |
+| 2026-12-20 | [Read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md)              |
+| 2026-12-20 | [Overlay feasibility](runs/2026-12-20-overlay-feasibility.md)                |
+| 2026-12-20 | [Overlay prototype on the unit](runs/2026-12-20-overlay-prototype.md)        |
+| 2026-12-20 | [Hiding the side bars](runs/2026-12-20-hiding-side-bars.md)                  |
+| 2026-12-20 | [Performance and Google Play](runs/2026-12-20-performance-and-play-store.md) |
+| 2026-12-20 | [Speed tweaks](runs/2026-12-20-speed-tweaks.md)                              |
+| 2026-12-20 | [Closing apps from the list](runs/2026-12-20-closing-apps.md)                |
+| 2026-12-20 | [Exhaust sound through the cabin speakers](runs/2026-12-20-exhaust-sound.md) |
+| 2026-12-20 | [Launcher look for our apps](runs/2026-12-20-launcher-look.md)               |
+| 2026-12-20 | [Video in the browser](runs/2026-12-20-browser-video.md)                     |
+| 2026-12-20 | [Google apps](runs/2026-12-20-google-apps.md)                                |
+| 2026-12-20 | [Compiled code](runs/2026-12-20-compiled-code.md)                            |
 
 ## Private data stays out
 
