@@ -149,16 +149,17 @@ Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
 ## Vehicle data and audio for apps
 
-| Item              | Value                                                                                                                                              |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Speed             | `PERF_VEHICLE_SPEED`, behind `CAR_SPEED` (`dangerous`), which `pm grant` sets over ADB                                                             |
-| Standard values   | Speed, gear, parking brake and ignition are set once and never update; Chery's apps read vendor IDs such as `0x21602023` (speed) instead           |
-| GPS speed         | On by default, with speed in each fix; the one road speed a sideloaded app can rely on                                                             |
-| Engine speed      | `ENGINE_RPM`, behind `CAR_ENGINE_DETAILED` (`signature\|privileged`): not readable for sideloaded apps                                             |
-| Gear and ignition | `GEAR_SELECTION`, `CURRENT_GEAR`, `IGNITION_STATE`, behind `CAR_POWERTRAIN` (`normal`)                                                             |
-| Car library       | `android.car.jar` on the boot classpath, not a declared shared library                                                                             |
-| Audio             | `CarAudioService` with dynamic routing; media plays on `bus0_media_out`                                                                            |
-| DSP channel       | The maker's `vendor.yfve.hardware.audiocontrol` HAL opens a bus's DSP source only for the app holding audio focus; a player without focus is muted |
+| Item              | Value                                                                                                                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Speed             | `PERF_VEHICLE_SPEED`, behind `CAR_SPEED` (`dangerous`), which `pm grant` sets over ADB                                                                                                          |
+| Standard values   | Speed, gear, parking brake and ignition are set once and never update; Chery's apps read vendor IDs such as `0x21602023` (speed), which need `CAR_VENDOR_EXTENSION` and refuse a sideloaded app |
+| GPS speed         | On by default, with speed in each fix; the one road speed a sideloaded app can rely on                                                                                                          |
+| Motion sensors    | Bosch accelerometer and gyroscope, fused gravity sensor, no permission needed; the GPS receiver gives one fix a second                                                                          |
+| Engine speed      | `ENGINE_RPM`, behind `CAR_ENGINE_DETAILED` (`signature\|privileged`): not readable for sideloaded apps                                                                                          |
+| Gear and ignition | `GEAR_SELECTION`, `CURRENT_GEAR`, `IGNITION_STATE`, behind `CAR_POWERTRAIN` (`normal`)                                                                                                          |
+| Car library       | `android.car.jar` on the boot classpath, not a declared shared library                                                                                                                          |
+| Audio             | `CarAudioService` with dynamic routing; media plays on `bus0_media_out`                                                                                                                         |
+| DSP channel       | The maker's `vendor.yfve.hardware.audiocontrol` HAL opens a bus's DSP source only for the app holding audio focus; a player without focus is muted                                              |
 
 Source: [2026-12-20 exhaust sound](runs/2026-12-20-exhaust-sound.md).
 
@@ -191,4 +192,4 @@ Source: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-and
 - What `com.chery.icm` does.
 - Whether ADB over TCP stays on after the car is switched off and on again.
 - Whether turning voice wake-up off makes `natp` idle.
-- Whether a sideloaded app may read the vendor speed and gear properties, and what the gear position values mean.
+- What the vendor gear position values mean.

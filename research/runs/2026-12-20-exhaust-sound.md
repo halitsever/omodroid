@@ -16,8 +16,10 @@ adb shell cmd package compile -m speed -f com.halitsever.exhaustsound
 1.2.0 reads speed from GPS and asks for no car permission. `install -g` grants its location permission before the package-replaced broadcast restarts the service:
 
 ```sh
-adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0
+adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0, later 1.3.0
 ```
+
+1.2.1 was a one-off probe build that logged which vehicle properties the app may read, then 1.3.0 removed the probe.
 
 To remove it: `adb uninstall com.halitsever.exhaustsound`.
 
@@ -111,7 +113,7 @@ The vehicle HAL fills the standard speed, gear and ignition properties once and 
 | Manual gear position | `0x2140203f` | int   | `0`               |
 
 - The vendor properties also show timestamp `0`, so on this HAL a zero timestamp does not mean a value is stale.
-- Vendor properties fall under `CAR_VENDOR_EXTENSION`, which is `signature|privileged`. No sideloaded app was tried against them.
+- Vendor properties fall under `CAR_VENDOR_EXTENSION`, which is `signature|privileged`. A probe in the exhaust app (1.2.1, with `CAR_SPEED` granted) confirmed it: `getPropertyList()` returned 2 properties and no vendor ones, every read of the IDs above threw `SecurityException: requires android.car.permission.CAR_VENDOR_EXTENSION`, and `registerCallback` for the vendor speed returned `false`.
 - The gear position's values other than `1` are not mapped yet.
 
 ### GPS
@@ -119,12 +121,29 @@ The vehicle HAL fills the standard speed, gear and ignition properties once and 
 - Location mode is `3` (high accuracy) and the GPS provider is on. The Chery settings app and the Cerence voice assistant (`com.chery.cerence`) already request it.
 - A fix carries a speed (`0.0` while parked), so an app with `ACCESS_FINE_LOCATION` gets the road speed without any car permission.
 - The unit also has a Bosch accelerometer and gyroscope.
+  - The GPS receiver is a u-blox chip running at 1 Hz: the driver logs `CFG-RATE rate=1000` and caps faster requests, so a 500 ms request still gets one fix a second.
 
-  1.2.0 reads `LocationManager.GPS_PROVIDER` every 500 ms from its foreground service, which declares the `location` service type so it keeps the updates in the background. After the install it requested GPS and took audio focus.
+- Sensors: Bosch accelerometer and gyroscope (5 to 200 Hz, no permission needed), and AOSP's fused gravity and game rotation vector sensors on top of them.
+
+  1.2.0 reads `LocationManager.GPS_PROVIDER` from its foreground service, which declares the `location` service type so it keeps the updates in the background. After the install it requested GPS and took audio focus.
+
+### Delay with GPS alone (1.2.0)
+
+The owner found the sound late and artificial. With GPS alone the sound follows the pedal by about two seconds: the speed arrives once a second and lags inside the receiver, the app smoothed the steps over about a second more, and road speed only changes after the engine has already revved. The virtual gearbox also shifts at other moments than the car's own gearbox.
+
+### Accelerometer (1.3.0)
+
+1.3.0 adds the accelerometer, so the sound follows the car's acceleration within a fifth of a second:
+
+- Horizontal acceleration is the accelerometer reading minus the fused gravity vector, with its vertical part removed.
+- The head unit's mounting angle is unknown, so the app learns the car's forward axis: for each pair of GPS fixes, the mean horizontal acceleration between them is weighted by the GPS speed change. Sideways forces in bends average out. After a few firm starts or stops (a summed squared acceleration of 8 (m/s²)² with the vectors lined up) it trusts the axis and saves it for the next drive.
+- Once the axis is known, the forward acceleration (filtered over 0.15 s against vibration) carries the speed between fixes. Each fix pulls the estimate halfway back to GPS, compared at the fix's own timestamp, and slowly corrects the accelerometer's bias. The speed snaps to zero when GPS reads standstill and the car is not accelerating.
+- The engine load comes straight from that acceleration, and the revs now take 0.12 s to swing across a shift.
+- Until the axis is learned, the app runs on GPS alone as in 1.2.0, and the screen says the accelerometer is still learning.
 
 ## Not tested yet
 
 - GPS speed on the road, and so how the virtual gearbox sounds while driving.
-- Whether a sideloaded app can read the vendor speed and gear properties.
+- How many starts and stops 1.3.0 needs to learn the forward axis, and how well the accelerometer then tracks GPS (the app logs the slope and correlation once a minute).
 - Mixing with music from the Chery media app or Bluetooth, and with the radio, whose tuner may not show up as an Android player.
 - What the instrument cluster shows as the source while the exhaust app holds focus.
