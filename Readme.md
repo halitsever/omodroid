@@ -1,5 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/NrPh9xP/image.png" height="80" width="80" alt="omodroid logo"/>
+<img src=".github/logo.svg" height="80" width="80" alt="omodroid logo"/>
 </br>
 <img src="https://halitsever-api.vercel.app/api/repo-title?title=Omodroid">
 
@@ -18,7 +18,7 @@ Android launcher and overlay for the Omoda 5 (2023) infotainment head unit<br>
 <img src="https://halitsever-api.vercel.app/api/details"/>
 </p>
 
-- **Early stage**: the repository does not contain source code yet. Watch or star it to follow the first release.
+- **Early stage**: the launcher has no code yet. The repository holds head unit research notes and two prototype apps from that research in `apps/`. Watch or star it to follow the first release.
 
 <p align="center" >
 <img src="https://halitsever-api.vercel.app/api/installation"/>
@@ -26,11 +26,11 @@ Android launcher and overlay for the Omoda 5 (2023) infotainment head unit<br>
 
 There is no release yet. Install steps will be added together with the first build.
 
-## Omoda 5 multimedya ekranına uygulama yükleme
+## Installing apps on the Omoda 5 head unit
 
-Chery Omoda 5 (2023) multimedya ekranına uygulama yüklemenin bir yolunu arıyorsanız: omodroid, bu ekran için planlanan bir Android başlatıcı (launcher) ve ekran katmanı (overlay) projesi. Proje henüz erken aşamada. Depoda şu an kaynak kodu, sürüm ya da kurulum adımı yok, bu yüzden bugün ekrana uygulama yüklemek için kullanılamaz.
+If you are looking for a way to install apps on the Chery Omoda 5 (2023) infotainment screen: omodroid is a planned Android launcher and overlay for that screen. It is at an early stage and has no release or install guide yet, so it is not a way to install apps on the screen today.
 
-Kurulum adımları ilk sürümle birlikte buraya eklenecek. Gelişmeleri takip etmek için depoyu izleyebilir (Watch) ya da yıldızlayabilirsiniz. Soru ve önerileriniz için bir [issue](https://github.com/halitsever/omodroid/issues) açabilirsiniz.
+Watch or star the repository to follow progress, and open an [issue](https://github.com/halitsever/omodroid/issues) for questions or ideas.
 
 <p align="center" href="https://github.com/halitsever/omodroid/issues">
 <img src="https://halitsever-api.vercel.app/api/issue"/>
