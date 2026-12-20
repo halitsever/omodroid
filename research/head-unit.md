@@ -144,16 +144,17 @@ Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
 ## Performance
 
-| Item             | Value                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| CPU              | 4 x Cortex-A55 at up to 1.6 GHz, `ondemand` governor                                        |
-| Memory           | 2.9 GB, with 1.4 GB swap                                                                    |
-| Steady CPU users | Cerence speech engine `natp` (61 to 77 % of one core), surround view `avm` (about 25 %)     |
-| JIT              | Off (`dalvik.vm.usejit=false`)                                                              |
-| Compiler filters | `speed` for system apps, `speed-profile` for sideloaded apps, which leaves them interpreted |
-| Animation scales | `1.0`                                                                                       |
+| Item             | Value                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------- |
+| CPU              | 4 x Cortex-A55 at up to 1.6 GHz, `ondemand` governor                                                    |
+| Memory           | 2.9 GB, with 1.4 GB swap                                                                                |
+| Steady CPU users | Cerence speech engine `natp` (61 to 77 % of one core), surround view `avm` (about 25 %)                 |
+| JIT              | Off (`dalvik.vm.usejit=false`)                                                                          |
+| Compiler filters | `speed` for system apps, `speed-profile` for sideloaded apps, which leaves them interpreted             |
+| Sideloaded apps  | Firefox and the test app compiled with `speed` by hand; any new install starts at `speed-profile` again |
+| Animation scales | `0.5` since the [speed tweaks](runs/2026-12-20-speed-tweaks.md), `1.0` before                           |
 
-Source: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-and-play-store.md).
+Sources: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-and-play-store.md), [2026-12-20 speed tweaks](runs/2026-12-20-speed-tweaks.md).
 
 ## Google Play
 

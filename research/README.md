@@ -12,6 +12,7 @@ Notes from inspecting the Omoda 5 (2023) head unit over ADB. This folder is not 
 | 2026-12-20 | [Overlay prototype on the unit](runs/2026-12-20-overlay-prototype.md)        |
 | 2026-12-20 | [Hiding the side bars](runs/2026-12-20-hiding-side-bars.md)                  |
 | 2026-12-20 | [Performance and Google Play](runs/2026-12-20-performance-and-play-store.md) |
+| 2026-12-20 | [Speed tweaks](runs/2026-12-20-speed-tweaks.md)                              |
 
 ## Private data stays out
 
