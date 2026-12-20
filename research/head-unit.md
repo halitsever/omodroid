@@ -65,7 +65,9 @@ The grid is fixed in the launcher's code. Each tile starts one named package and
 
 The launcher does more than draw the home screen. It runs as the system user (`android.uid.system`), its `LauncherService` starts services of the Upgrade, HVAC, Media, Settings, ICM and voice assistant apps, and it handles steering wheel buttons. Replacing it as home could stop some of those.
 
-Sources: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md), [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md).
+Apps meant for the car copy its look so they do not stand out: the wallpaper behind a transparent window, a five-column grid starting 300 dp from the left, 160 px tiles with a gradient rounded square, white 36 sp labels. The measurements are in [launcher look](runs/2026-12-20-launcher-look.md).
+
+Sources: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md), [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md), [2026-12-20 launcher look](runs/2026-12-20-launcher-look.md).
 
 ## Installed packages
 
@@ -150,6 +152,8 @@ Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 | Item              | Value                                                                                                                                              |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Speed             | `PERF_VEHICLE_SPEED`, behind `CAR_SPEED` (`dangerous`), which `pm grant` sets over ADB                                                             |
+| Standard values   | Speed, gear, parking brake and ignition are set once and never update; Chery's apps read vendor IDs such as `0x21602023` (speed) instead           |
+| GPS speed         | On by default, with speed in each fix; the one road speed a sideloaded app can rely on                                                             |
 | Engine speed      | `ENGINE_RPM`, behind `CAR_ENGINE_DETAILED` (`signature\|privileged`): not readable for sideloaded apps                                             |
 | Gear and ignition | `GEAR_SELECTION`, `CURRENT_GEAR`, `IGNITION_STATE`, behind `CAR_POWERTRAIN` (`normal`)                                                             |
 | Car library       | `android.car.jar` on the boot classpath, not a declared shared library                                                                             |
@@ -187,3 +191,4 @@ Source: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-and
 - What `com.chery.icm` does.
 - Whether ADB over TCP stays on after the car is switched off and on again.
 - Whether turning voice wake-up off makes `natp` idle.
+- Whether a sideloaded app may read the vendor speed and gear properties, and what the gear position values mean.

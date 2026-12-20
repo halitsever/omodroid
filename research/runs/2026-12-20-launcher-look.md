@@ -1,0 +1,66 @@
+# 2026-12-20: launcher look for our apps
+
+The owner asked for every app made for the unit to look like the built-in Chery launcher, so that nothing in the car looks out of place. They also asked for a home button on the overlay, then for the overlay to be a single floating button that opens a small menu with Ana sayfa and Uygulamalar.
+
+## Where the look comes from
+
+The launcher's resources were decoded with jadx. The values below come from its layouts, styles and tile images.
+
+```sh
+adb pull /system/priv-app/launcher/launcher.apk
+jadx --no-src -d launcher-res launcher.apk
+```
+
+| Item           | Value                                                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Window         | `Theme.NoTitleBar` with a transparent `windowBackground` and `windowShowWallpaper`: the system wallpaper is the background         |
+| Grid           | `DraggableViewPager`, 1520 dp wide, 300 dp from the left (past the 235 dp left bar), 94 dp from the top, 34 dp left padding, 5 × 2 |
+| Tile cell      | 180 dp high: a 160 px image, then the label 12 dp below                                                                            |
+| Tile image     | A 140 px rounded square inset 10 px in a 160 px image, about 31 px corners, a vertical gradient and a white glyph                  |
+| Tile states    | Separate images for normal, pressed and activated                                                                                  |
+| Label          | 36 sp white, at most two lines and 270 dp wide, line spacing −4 dp; 60% white when pressed, `#666666` when activated               |
+| Popup          | Solid `#20222E` panel                                                                                                              |
+| Popup buttons  | 220 × 64 px with a 50% white outline, filled 50% white when pressed; the long accent button is cyan `#01F0E0`                      |
+| Page indicator | 20 dp high, 40 dp above the bottom                                                                                                 |
+
+Tile gradients, sampled near the top and bottom of each image:
+
+| Tile                         | Top       | Bottom    |
+| ---------------------------- | --------- | --------- |
+| Medya                        | `#E9464A` | `#F8605E` |
+| Yerel Ayarlar                | `#4D76BA` | `#7D8AA4` |
+| Araba Ayarları               | `#3099FF` | `#0246FF` |
+| Görseller                    | `#6EDCFF` | `#315EFF` |
+| Elektronik Kullanım Kılavuzu | `#8554D3` | `#9E6DEC` |
+| Sistem Güncellemesi          | `#FA900F` | `#FFD079` |
+
+## Changes made on the unit
+
+```sh
+adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, then 0.6.0
+adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0
+```
+
+### Overlay test app
+
+- The app list shows the wallpaper and uses the launcher's grid position and five columns. Each app is drawn as a launcher tile: an adaptive icon fills the rounded square, any other icon sits on the Yerel Ayarlar gradient. Hepsini kapat and Kapat are outline buttons like the launcher's popup buttons. The red ✕ badge for closing an app stays.
+- The app's own icon is a tile with the Araba Ayarları gradient.
+- 0.5.0 put a home button above the list button. 0.6.0 replaces both with one round button, styled like the round buttons on the Chery left bar. A tap opens a menu over it with Ana sayfa and Uygulamalar as launcher tiles on the popup colour. A touch anywhere else, or 6 s without one, closes it. The button still drags and keeps its place, and starts at the middle of the right edge, clear of the list's buttons.
+- Ana sayfa shows the side bars again and sends the HOME intent, which only the Chery launcher answers.
+- The menu is a second overlay window with `FLAG_NOT_TOUCH_MODAL` and `FLAG_WATCH_OUTSIDE_TOUCH`, so a touch outside it reaches the app underneath and arrives at the menu as `ACTION_OUTSIDE`.
+
+### Egzoz Sesi
+
+- The on/off switch is a launcher tile with the exhaust glyph: the Sistem Güncellemesi gradient when on, Yerel Ayarlar when off, with "Egzoz sesi açık" or "kapalı" under it at 36 sp.
+- Beside it: the speed at 96 sp, and the engine speed and virtual gear below it, or a note while GPS has no fix.
+- The app icon is the same orange tile.
+
+## Results
+
+- After each install the overlay service came back on its own, its window was on screen and the crash buffer stayed empty.
+- With 0.5.0 the two round buttons sat in the top right corner over the launcher, next to the launcher's own tiles.
+- Egzoz Sesi 1.2.0 started its foreground service, requested GPS updates and took audio focus.
+
+## Not tested yet
+
+- The 0.6.0 menu, the restyled app list and the Egzoz Sesi screen as seen on the unit.
