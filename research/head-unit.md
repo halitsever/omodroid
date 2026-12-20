@@ -142,6 +142,25 @@ SystemUI hides both bars only for a fixed list of apps (CarPlay, Android Auto, T
 
 Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
+## Performance
+
+| Item             | Value                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| CPU              | 4 x Cortex-A55 at up to 1.6 GHz, `ondemand` governor                                        |
+| Memory           | 2.9 GB, with 1.4 GB swap                                                                    |
+| Steady CPU users | Cerence speech engine `natp` (61 to 77 % of one core), surround view `avm` (about 25 %)     |
+| JIT              | Off (`dalvik.vm.usejit=false`)                                                              |
+| Compiler filters | `speed` for system apps, `speed-profile` for sideloaded apps, which leaves them interpreted |
+| Animation scales | `1.0`                                                                                       |
+
+Source: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-and-play-store.md).
+
+## Google Play
+
+No Google package is installed. Play services would need privileged permissions in the system partition (the allowlist is enforced, 433 MB free), and an automotive device gets the Android Automotive catalogue. The package installer works, but the unknown sources screen is a stub, so an app store app needs `REQUEST_INSTALL_PACKAGES` set over ADB.
+
+Source: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-and-play-store.md).
+
 ## Open questions
 
 - What selects the `thd` or the `two` overlay of each Chery app.
@@ -150,3 +169,4 @@ Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 - Whether an overlay app started by `BOOT_COMPLETED` comes up every time the car starts.
 - What `com.chery.icm` does.
 - Whether ADB over TCP stays on after the car is switched off and on again.
+- Whether turning voice wake-up off makes `natp` idle.
