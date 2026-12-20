@@ -22,10 +22,12 @@ Read with `ps -A`, `cat /proc/<pid>/oom_score_adj`, `dumpsys activity processes 
 | -------------------------------------------------------- | ------------------------ | ------------------------------------------- |
 | Firefox in the background for minutes, badge tapped once | 4                        | 0                                           |
 | Badge tapped about 1 s after leaving Firefox (0.3.0)     | 4                        | 3: only the GPU process (adj 900) was ended |
+| Badge tapped about 1 s after leaving Firefox (0.3.1)     | 4                        | 0                                           |
 
-In the second case the main process was still ranked as recently visible when the request came. Half a minute later all three Firefox processes sat at adj 900 and would have been ended. Version 0.3.1 adds the retries for this case; it is not tested yet.
+In the second case the main process was still ranked as recently visible when the request came. Half a minute later all three Firefox processes sat at adj 900 and would have been ended.
+
+With the retries in 0.3.1 the first request again ended only the GPU process. The retry 2 s later found the main, tab and crash helper processes at adj 700 and ended them.
 
 ## Not tested yet
 
-- The retries in 0.3.1.
 - An app that plays media in a foreground service.
