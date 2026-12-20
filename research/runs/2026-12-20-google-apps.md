@@ -56,10 +56,34 @@ The unit has `ro.control_privapp_permissions=enforce`: a privileged app that ask
 | Play services      | 57                                        | 0                          |
 | Services Framework | 19                                        | 0                          |
 
-The plan, not yet run: put the three apps under `/system/priv-app` with the allowlist, OpenGApps' default permissions and sysconfig files, and `com.google.android.maps.jar` with its permissions file, then restart. A restart that fails stops the system server before Wi-Fi comes up, which would also cut ADB over Wi-Fi, so it waits for a time when the owner is at the car.
+## In priv-app
+
+With the owner at the parked car, the user installs of Play services and Services Framework were removed and all three apps went under `/system/priv-app`, with the allowlist, OpenGApps' default permissions and sysconfig files (not the Pixel feature file), and `com.google.android.maps.jar` with its permissions file:
+
+```sh
+adb shell pm uninstall com.google.android.gms
+adb shell pm uninstall com.google.android.gsf
+adb shell mount -o rw,remount /
+adb shell mv /system/app/Phonesky /system/priv-app/Phonesky
+# Play Store's arm64 libraries into priv-app/Phonesky/lib/arm64: a system app's libraries are not extracted
+adb push PrebuiltGmsCore.apk /system/priv-app/PrebuiltGmsCore/
+adb push GoogleServicesFramework.apk /system/priv-app/GoogleServicesFramework/
+# then the etc and framework files, chmod 755/644, chcon u:object_r:system_file:s0, read-only again
+```
+
+The MD5 of each APK matched. The unit booted normally in about 20 seconds, with all three apps privileged and no Google crashes.
+
+The Play Store then opens to "This version of the app is not compatible with your device". It refuses devices with `android.hardware.type.automotive`, and Google Play offers such devices only apps built for Android Automotive. Removing the feature is not an option: `Car.createCar` returns null without it, which would break the Chery apps. At the owner's request the Play Store was disabled and `/system/priv-app/Phonesky` deleted. Processes still held the deleted APK open, so `/` could not go back to read-only until the next restart, which mounts it read-only again.
+
+## Aurora Store
+
+Apps come from Aurora Store instead, an open source Google Play client:
+
+- 4.8.6 from the project's GitLab release, 10,003,920 bytes, SHA-256 `2d8af441…7e75045`.
+- Signer CN=Rahul Patel, certificate SHA-256 `4c626157…41aa280f`, which matches the fingerprint in the project's README.
+- `adb install`, then `appops set com.aurora.store REQUEST_INSTALL_PACKAGES allow`. Each install shows Android's own confirmation.
 
 ## Not tested yet
 
-- Whether the Play Store starts from `/system/priv-app`.
-- Signing in. The unit is not Google certified, so the account sign-in may need the device registered on Google's uncertified device page first.
-- Which catalogue the Play Store shows on a device that reports `android.hardware.type.automotive`, and whether Google Maps for phones runs.
+- Whether Aurora's default device profile, which reports the automotive feature, lists phone apps, or a phone profile from its spoof settings is needed.
+- Whether Google Maps and YouTube for phones run on the unit.
