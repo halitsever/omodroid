@@ -16,7 +16,7 @@ adb shell cmd package compile -m speed -f com.halitsever.exhaustsound
 1.2.0 reads speed from GPS and asks for no car permission. `install -g` grants its location permission before the package-replaced broadcast restarts the service:
 
 ```sh
-adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0, later 1.3.0
+adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0, later 1.3.0, 1.4.0 and 1.4.1
 ```
 
 1.2.1 was a one-off probe build that logged which vehicle properties the app may read, then 1.3.0 removed the probe.
@@ -141,9 +141,24 @@ The owner found the sound late and artificial. With GPS alone the sound follows 
 - The engine load comes straight from that acceleration, and the revs now take 0.12 s to swing across a shift.
 - Until the axis is learned, the app runs on GPS alone as in 1.2.0, and the screen says the accelerometer is still learning.
 
+### Rev limit and a V8 profile (1.4.0)
+
+The owner asked for a V8 sound like the big performance estates, and noted that their engines rev to 7,000 or 8,000 rpm while the Omoda 5 stays around 4,000 to 5,000 on the road. 1.4.0:
+
+- caps the virtual engine at 4,800 rpm and upshifts between 1,800 rpm (light throttle) and 4,400 rpm (full throttle);
+- adds a second profile, picked with two buttons styled like the launcher's popup buttons: "4 silindir", the turbocharged four from before, and "V8 biturbo";
+- crossfades when the profile changes while the sound plays.
+
+The V8 is synthesized like the four, with no recordings:
+
+- Firing order 1-5-4-8-6-3-7-2, cylinders 1 to 4 on one bank. Each bank gets its own pulses, so each pipe sees uneven intervals (90°, 180°, 270° apart), the cross-plane pattern.
+- The two banks have pipes tuned to 88 and 101 Hz, the second 1.6 ms later and a little quieter. That asymmetry is what turns even overall firing into the burble. In the preview's idle, energy at the cycle's harmonics between the firing harmonics is 27% of the firing harmonics, against 5% for the four.
+- Idle at 650 rpm, a lower filter, a turbo whoosh that spools up with throttle and revs, clusters of crackles on a closed throttle, and a 60 ms ignition cut with a bark on full-throttle upshifts, like a dual-clutch box.
+
 ## Not tested yet
 
 - GPS speed on the road, and so how the virtual gearbox sounds while driving.
+- How the V8 profile sounds through the car's speakers.
 - How many starts and stops 1.3.0 needs to learn the forward axis, and how well the accelerometer then tracks GPS (the app logs the slope and correlation once a minute).
 - Mixing with music from the Chery media app or Bluetooth, and with the radio, whose tuner may not show up as an Android player.
 - What the instrument cluster shows as the source while the exhaust app holds focus.

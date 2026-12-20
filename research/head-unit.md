@@ -65,7 +65,7 @@ The grid is fixed in the launcher's code. Each tile starts one named package and
 
 The launcher does more than draw the home screen. It runs as the system user (`android.uid.system`), its `LauncherService` starts services of the Upgrade, HVAC, Media, Settings, ICM and voice assistant apps, and it handles steering wheel buttons. Replacing it as home could stop some of those.
 
-Apps meant for the car copy its look so they do not stand out: the wallpaper behind a transparent window, a five-column grid starting 300 dp from the left, 160 px tiles with a gradient rounded square, white 36 sp labels. The measurements are in [launcher look](runs/2026-12-20-launcher-look.md).
+Apps meant for the car copy its look so they do not stand out: the launcher's own background picture (there is no wallpaper service), a five-column grid starting 300 dp from the left, 160 px tiles with a gradient rounded square, white 36 sp labels. The measurements are in [launcher look](runs/2026-12-20-launcher-look.md).
 
 Sources: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md), [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md), [2026-12-20 launcher look](runs/2026-12-20-launcher-look.md).
 

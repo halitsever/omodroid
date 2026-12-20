@@ -11,17 +11,17 @@ adb pull /system/priv-app/launcher/launcher.apk
 jadx --no-src -d launcher-res launcher.apk
 ```
 
-| Item           | Value                                                                                                                              |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Window         | `Theme.NoTitleBar` with a transparent `windowBackground` and `windowShowWallpaper`: the system wallpaper is the background         |
-| Grid           | `DraggableViewPager`, 1520 dp wide, 300 dp from the left (past the 235 dp left bar), 94 dp from the top, 34 dp left padding, 5 × 2 |
-| Tile cell      | 180 dp high: a 160 px image, then the label 12 dp below                                                                            |
-| Tile image     | A 140 px rounded square inset 10 px in a 160 px image, about 31 px corners, a vertical gradient and a white glyph                  |
-| Tile states    | Separate images for normal, pressed and activated                                                                                  |
-| Label          | 36 sp white, at most two lines and 270 dp wide, line spacing −4 dp; 60% white when pressed, `#666666` when activated               |
-| Popup          | Solid `#20222E` panel                                                                                                              |
-| Popup buttons  | 220 × 64 px with a 50% white outline, filled 50% white when pressed; the long accent button is cyan `#01F0E0`                      |
-| Page indicator | 20 dp high, 40 dp above the bottom                                                                                                 |
+| Item           | Value                                                                                                                                                                                                                                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Window         | The theme asks for the system wallpaper behind a transparent window, but the unit has no wallpaper service (`dumpsys wallpaper`: `Can't find service`). `MainActivity` sets its own picture instead: `bg_1` or `bg_2`, 1920 × 720, chosen by the system setting `com.chery.launcher.wallpaper` (`bg_right_*` on right-hand-drive layouts) |
+| Grid           | `DraggableViewPager`, 1520 dp wide, 300 dp from the left (past the 235 dp left bar), 94 dp from the top, 34 dp left padding, 5 × 2                                                                                                                                                                                                        |
+| Tile cell      | 180 dp high: a 160 px image, then the label 12 dp below                                                                                                                                                                                                                                                                                   |
+| Tile image     | A 140 px rounded square inset 10 px in a 160 px image, about 31 px corners, a vertical gradient and a white glyph                                                                                                                                                                                                                         |
+| Tile states    | Separate images for normal, pressed and activated                                                                                                                                                                                                                                                                                         |
+| Label          | 36 sp white, at most two lines and 270 dp wide, line spacing −4 dp; 60% white when pressed, `#666666` when activated                                                                                                                                                                                                                      |
+| Popup          | Solid `#20222E` panel                                                                                                                                                                                                                                                                                                                     |
+| Popup buttons  | 220 × 64 px with a 50% white outline, filled 50% white when pressed; the long accent button is cyan `#01F0E0`                                                                                                                                                                                                                             |
+| Page indicator | 20 dp high, 40 dp above the bottom                                                                                                                                                                                                                                                                                                        |
 
 Tile gradients, sampled near the top and bottom of each image:
 
@@ -37,17 +37,22 @@ Tile gradients, sampled near the top and bottom of each image:
 ## Changes made on the unit
 
 ```sh
-adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, then 0.6.0
-adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0
+adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, 0.6.0, then 0.7.0
+adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1
 ```
 
 ### Overlay test app
 
-- The app list shows the wallpaper and uses the launcher's grid position and five columns. Each app is drawn as a launcher tile: an adaptive icon fills the rounded square, any other icon sits on the Yerel Ayarlar gradient. Hepsini kapat and Kapat are outline buttons like the launcher's popup buttons. The red ✕ badge for closing an app stays.
+- The app list uses the launcher's grid position and five columns. Each app is drawn as a launcher tile: an adaptive icon fills the rounded square, any other icon sits on the Yerel Ayarlar gradient. Hepsini kapat and Kapat are outline buttons like the launcher's popup buttons. The red ✕ badge for closing an app stays.
 - The app's own icon is a tile with the Araba Ayarları gradient.
+- 0.7.0 renames the app and its list from Diğer uygulamalar to Kullanıcı Uygulamaları, at the owner's request.
 - 0.5.0 put a home button above the list button. 0.6.0 replaces both with one round button, styled like the round buttons on the Chery left bar. A tap opens a menu over it with Ana sayfa and Uygulamalar as launcher tiles on the popup colour. A touch anywhere else, or 6 s without one, closes it. The button still drags and keeps its place, and starts at the middle of the right edge, clear of the list's buttons.
 - Ana sayfa shows the side bars again and sends the HOME intent, which only the Chery launcher answers.
 - The menu is a second overlay window with `FLAG_NOT_TOUCH_MODAL` and `FLAG_WATCH_OUTSIDE_TOUCH`, so a touch outside it reaches the app underneath and arrives at the menu as `ACTION_OUTSIDE`.
+
+### Background
+
+0.5.0 and 1.2.0 asked for the wallpaper like the launcher's theme does and got black, since there is no wallpaper service. Overlay 0.7.0 and Egzoz Sesi 1.4.1 read `com.chery.launcher.wallpaper` from `Settings.System` and load the matching `bg_1` or `bg_2` from the launcher's own resources at runtime (`getResourcesForApplication`), so the picture is not copied into either app and follows the setting. The window background is the picture's dark navy, `#10121D`, until it loads.
 
 ### Egzoz Sesi
 
@@ -63,4 +68,4 @@ adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0
 
 ## Not tested yet
 
-- The 0.6.0 menu, the restyled app list and the Egzoz Sesi screen as seen on the unit.
+- The 0.6.0 menu, the restyled app list, the borrowed background and the Egzoz Sesi screen as seen on the unit.
