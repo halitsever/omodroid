@@ -16,6 +16,7 @@ Notes from inspecting the Omoda 5 (2023) head unit over ADB. This folder is not 
 | 2026-12-20 | [Closing apps from the list](runs/2026-12-20-closing-apps.md)                |
 | 2026-12-20 | [Exhaust sound through the cabin speakers](runs/2026-12-20-exhaust-sound.md) |
 | 2026-12-20 | [Launcher look for our apps](runs/2026-12-20-launcher-look.md)               |
+| 2026-12-20 | [Video in the browser](runs/2026-12-20-browser-video.md)                     |
 
 ## Private data stays out
 

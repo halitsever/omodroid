@@ -130,6 +130,12 @@ A sideloaded app can close other apps only as far as `killBackgroundProcesses` g
 
 Sources: [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md), [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md), [2026-12-20 closing apps](runs/2026-12-20-closing-apps.md).
 
+## Video playback
+
+The VPU decodes AVC, HEVC, VP8 and VP9 among others, but not AV1, and the four Cortex-A55 cores are too slow to decode YouTube's AV1 in software. Firefox did not use the hardware decoders, so YouTube stuttered there. Chromium browsers decode through `MediaCodec`; Cromite is installed for that. There is no Widevine, only ClearKey, so Widevine-protected services do not play.
+
+Source: [2026-12-20 video in the browser](runs/2026-12-20-browser-video.md).
+
 ## Side bars
 
 The Chery SystemUI draws its bars as separate windows of type `STATUS_BAR_PANEL`, stacked above apps and overlay windows:

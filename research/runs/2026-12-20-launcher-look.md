@@ -38,7 +38,7 @@ Tile gradients, sampled near the top and bottom of each image:
 
 ```sh
 adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, 0.6.0, then 0.7.0 to 0.7.2
-adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1 to 1.5.1
+adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1 to 1.7.2
 ```
 
 ### Overlay test app
@@ -58,7 +58,7 @@ adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1 to 1.5.1
 
 - The on/off switch is a launcher tile with the exhaust glyph: the Sistem Güncellemesi gradient when on, Yerel Ayarlar when off, with "Egzoz sesi açık" or "kapalı" under it at 36 sp.
 - Beside it: the speed at 96 sp, and the engine speed and virtual gear below it, or a note while GPS has no fix.
-- The app icon is the same orange tile.
+- The app icon is the same orange tile. From 1.7.1, at the owner's request, both are a rev counter over a sound level, drawn as bold white shapes with a faded red zone like the launcher's own icons, on an orange to red gradient (`#FF6B3D` to `#D91E3C`) that no launcher tile uses. 1.7.2 draws it at 80% for the margin the launcher's icons keep around their shapes.
 - 1.5.0 hides the left bar while the app is in front and shows it again when it leaves, through the same SystemUI binder as the overlay. Hiding sets the bar's view to `GONE` and its window's width to 0, so the app's window takes the full 1,920 px.
 - With the left bar gone, the launcher picture's lit planet edge, drawn to sit under the bar at about 140 to 280 px, looked like a bar still on screen. 1.5.1 draws the picture from 300 px in, cropped to fill the screen.
 
