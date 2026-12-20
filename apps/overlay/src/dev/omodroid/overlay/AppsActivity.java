@@ -38,7 +38,7 @@ import java.util.Locale;
 import java.util.Map;
 
 public class AppsActivity extends Activity {
-    private static final String CLOSED_AT = "closed_at_";
+    private static final String CLOSED_AT = Recents.CLOSED_AT;
 
     private final List<App> apps = new ArrayList<>();
     private final AppAdapter adapter = new AppAdapter();

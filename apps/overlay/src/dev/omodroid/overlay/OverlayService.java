@@ -8,12 +8,14 @@ import android.app.NotificationManager;
 import android.app.Service;
 import android.app.usage.UsageEvents;
 import android.app.usage.UsageStatsManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.IBinder;
@@ -27,6 +29,12 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class OverlayService extends Service {
     static final String ACTION_APP_OPENED = "dev.omodroid.overlay.APP_OPENED";
@@ -39,12 +47,16 @@ public class OverlayService extends Service {
     private static final int SIZE = 72;
     private static final int MARGIN = 24;
     private static final float IDLE_ALPHA = 0.75f;
-    private static final long MENU_TIMEOUT_MS = 6000;
+    private static final long MENU_TIMEOUT_MS = 8000;
+    private static final int MAX_RECENTS = 5;
     private static final int TAP_SLOP = 12;
 
     private WindowManager windowManager;
     private ImageView button;
     private View menu;
+    private WindowManager.LayoutParams menuParams;
+    private int menuCenterX;
+    private final Map<String, Drawable> tiles = new HashMap<>();
     private int minX;
     private int maxX;
     private int maxY;
@@ -228,15 +240,17 @@ public class OverlayService extends Service {
             return;
         }
         menu = LayoutInflater.from(this).inflate(R.layout.overlay_menu, null);
+        fillRecents();
         menu.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
         int width = menu.getMeasuredWidth();
         int height = menu.getMeasuredHeight();
-        WindowManager.LayoutParams menuParams = new WindowManager.LayoutParams(width, height, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+        menuParams = new WindowManager.LayoutParams(width, height, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
                         | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH, PixelFormat.TRANSLUCENT);
         menuParams.gravity = Gravity.TOP | Gravity.START;
         int centerX = params.x + SIZE / 2;
         int centerY = params.y + SIZE / 2;
+        menuCenterX = centerX;
         menuParams.x = clamp(centerX - width / 2, minX, rightEdge - width);
         menuParams.y = clamp(centerY - height / 2, 0, screenHeight - height);
 
@@ -275,6 +289,105 @@ public class OverlayService extends Service {
         windowManager.addView(menu, menuParams);
         menu.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(160).start();
         handler.postDelayed(autoClose, MENU_TIMEOUT_MS);
+    }
+
+    private void fillRecents() {
+        if (!hasUsageAccess()) {
+            return;
+        }
+        Recents recents = Recents.load(this, prefs, MAX_RECENTS);
+        LinearLayout row = menu.findViewById(R.id.recents);
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (final Recents.Entry entry : recents.entries) {
+            final View cell = inflater.inflate(R.layout.item_recent, row, false);
+            ((ImageView) cell.findViewById(R.id.icon)).setImageDrawable(tileFor(entry));
+            ((TextView) cell.findViewById(R.id.label)).setText(entry.label);
+            View tile = cell.findViewById(R.id.tile);
+            tile.setContentDescription(entry.label);
+            tile.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    closeMenu();
+                    openRecent(entry);
+                }
+            });
+            // Closing a Chery app could stop music or navigation, so only the owner's own apps get the badge.
+            if (entry.sideloaded) {
+                final boolean inFront = entry.packageName.equals(recents.front);
+                View close = cell.findViewById(R.id.close);
+                close.setVisibility(View.VISIBLE);
+                close.setContentDescription(getString(R.string.close_app, entry.label));
+                close.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        v.setEnabled(false);
+                        closeFromTray(cell, entry, inFront);
+                    }
+                });
+            }
+            row.addView(cell);
+        }
+        showRecentsRow(row.getChildCount() > 0);
+    }
+
+    private void showRecentsRow(boolean show) {
+        menu.findViewById(R.id.recents).setVisibility(show ? View.VISIBLE : View.GONE);
+        menu.findViewById(R.id.recents_divider).setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
+    private Drawable tileFor(Recents.Entry entry) {
+        Drawable tile = tiles.get(entry.cacheKey);
+        if (tile == null) {
+            tile = Tiles.tile(getResources(), entry.activity.loadIcon(getPackageManager()));
+            tiles.put(entry.cacheKey, tile);
+        }
+        return tile;
+    }
+
+    private void openRecent(Recents.Entry entry) {
+        try {
+            if (!entry.sideloaded) {
+                restoreBars();
+            }
+            startActivity(entry.launch);
+            if (entry.sideloaded) {
+                onAppOpened(entry.packageName);
+            }
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(this, R.string.launch_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** An app in front cannot be killed, so the launcher comes up first and the menu stays open over it. */
+    private void closeFromTray(final View cell, Recents.Entry entry, boolean inFront) {
+        handler.removeCallbacks(autoClose);
+        handler.postDelayed(autoClose, MENU_TIMEOUT_MS);
+        prefs.edit().putLong(Recents.CLOSED_AT + entry.packageName, System.currentTimeMillis()).apply();
+        if (inFront) {
+            goHome();
+        }
+        closeApp(entry.packageName);
+        cell.animate().alpha(0f).scaleX(0.6f).scaleY(0.6f).setDuration(150).withEndAction(new Runnable() {
+            @Override
+            public void run() {
+                if (menu == null) {
+                    return;
+                }
+                LinearLayout row = menu.findViewById(R.id.recents);
+                row.removeView(cell);
+                showRecentsRow(row.getChildCount() > 0);
+                resizeMenu();
+            }
+        }).start();
+    }
+
+    /** Keeps the menu centred on the button as it narrows. */
+    private void resizeMenu() {
+        menu.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        menuParams.width = menu.getMeasuredWidth();
+        menuParams.height = menu.getMeasuredHeight();
+        menuParams.x = clamp(menuCenterX - menuParams.width / 2, minX, rightEdge - menuParams.width);
+        windowManager.updateViewLayout(menu, menuParams);
     }
 
     private void closeMenu() {
