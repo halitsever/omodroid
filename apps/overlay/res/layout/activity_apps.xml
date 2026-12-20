@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="334dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="120dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFFFF"
+            android:textSize="36sp" />
+
+        <Button
+            android:id="@+id/close_all"
+            style="@style/OutlineButton"
+            android:layout_marginEnd="24dp"
+            android:text="@string/close_all" />
+
+        <Button
+            android:id="@+id/close"
+            style="@style/OutlineButton"
+            android:text="@string/close" />
+    </LinearLayout>
+
+    <GridView
+        android:id="@+id/grid"
+        android:layout_width="1520dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="300dp"
+        android:layout_marginTop="94dp"
+        android:layout_marginBottom="16dp"
+        android:columnWidth="297dp"
+        android:listSelector="@android:color/transparent"
+        android:numColumns="5"
+        android:paddingStart="34dp"
+        android:scrollbars="none"
+        android:stretchMode="none" />
+
+    <TextView
+        android:id="@+id/empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/empty"
+        android:textColor="#FFFFFFFF"
+        android:textSize="36sp"
+        android:visibility="gone" />
+</FrameLayout>

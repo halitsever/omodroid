@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gradients sampled from the launcher's own tiles: Sistem Güncellemesi for on, Yerel Ayarlar for off. -->
+    <color name="on_top">#FFFF6B3D</color>
+    <color name="on_bottom">#FFD91E3C</color>
+    <color name="off_top">#FF4D76BA</color>
+    <color name="off_bottom">#FF7D8AA4</color>
+    <color name="muted">#99FFFFFF</color>
+    <color name="launcher_background">#FF10121D</color>
+</resources>
