@@ -77,9 +77,13 @@ AudioControlImpl   releaseSource: bus[0] source[4]
 
 Taking focus also sends an `onSourceChanged` with the exhaust app's package to the Chery media app, the instrument cluster's `ICM.SourceManager`, the voice assistant and the CarPlay helper.
 
+### Silent in park (1.1.0)
+
+The owner switched 1.1.0 on with the gear lever in park (`GEAR_SELECTION` 4, speed 0, ignition on). The service ran in the foreground, its `AudioTrack` sat in state `paused`, the focus stack was empty and the app logged no focus request. The preview renderer gives zero output in park and a fade-in after leaving it.
+
 ## Not tested yet
 
-- Silence in park on the unit (checked only in the preview: zero output in park, fade-in after leaving it), and the sound coming back on a gear change.
+- The sound coming back on a gear change.
 - Speed values while driving, and so how the virtual gearbox sounds on the road.
 - Mixing with music from the Chery media app or Bluetooth, and with the radio, whose tuner may not show up as an Android player.
 - What the instrument cluster shows as the source while the exhaust app holds focus.
