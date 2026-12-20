@@ -1,16 +1,19 @@
 # 2026-12-20: exhaust sound through the cabin speakers
 
-The owner asked for an exhaust sound from the car that can be switched on and off. The head unit only drives the cabin speakers, so the sound plays inside the car. The findings are summed up in [head-unit.md](../head-unit.md).
+The owner asked for an exhaust sound from the car that can be switched on and off, then for it to be a separate app. The head unit only drives the cabin speakers, so the sound plays inside the car. The findings are summed up in [head-unit.md](../head-unit.md).
 
 ## Changes made on the unit
 
+The sound first lived in the overlay test app (0.4.0), with `CAR_SPEED` granted to it. It then moved to a separate app, and the overlay app went back to no sound (0.4.1, without the car permissions).
+
 ```sh
-adb install -r omodroid-overlay.apk    # test app 0.4.0
-adb shell pm grant dev.omodroid.overlay android.car.permission.CAR_SPEED
-adb shell cmd package compile -m speed -f dev.omodroid.overlay
+adb install -r omodroid-overlay.apk    # overlay test app 0.4.1
+adb install exhaust-sound.apk          # com.halitsever.exhaustsound 1.0.0
+adb shell pm grant com.halitsever.exhaustsound android.car.permission.CAR_SPEED
+adb shell cmd package compile -m speed -f com.halitsever.exhaustsound
 ```
 
-To undo the permission: `adb shell pm revoke dev.omodroid.overlay android.car.permission.CAR_SPEED`.
+To remove it: `adb uninstall com.halitsever.exhaustsound`.
 
 ## Vehicle data an app can read
 
@@ -36,22 +39,45 @@ adb shell dumpsys package com.android.car
 
 `dumpsys car_service` shows `CarAudioService` with dynamic routing: one primary zone with output buses such as `bus0_media_out`, `bus1_voice_command_out` and `bus2_phone_out`. An `AudioTrack` with `USAGE_MEDIA` goes to the media bus and follows the media volume.
 
-## What the test app does
+## What the exhaust app does
 
-- An "Egzoz sesi" (exhaust sound) button in the app list switches the sound on and off. The choice is saved and comes back after a restart.
-- The floating button's service listens to speed, gear lever and ignition, and turns speed into engine speed with a virtual seven-speed gearbox: idle at 800 rpm in park or neutral, a slipping clutch in first gear, upshifts later under load, no upshifts while slowing down.
+- `com.halitsever.exhaustsound`, labelled "Egzoz Sesi", has one screen with a large on/off button and the live speed, engine speed and gear. The choice is saved and a boot receiver brings the sound back after a restart. The Chery launcher's grid is fixed, so the app opens from the overlay's app list.
+- A foreground service listens to speed, gear lever and ignition, and turns speed into engine speed with a virtual seven-speed gearbox: idle at 800 rpm in park or neutral, a slipping clutch in first gear, upshifts later under load, no upshifts while slowing down.
 - The sound is synthesized, no recordings: one pulse per firing of a four-cylinder engine, two resonators for the pipe and the muffler, a low-pass filter that opens with revs and throttle, soft clipping, and occasional pops on a closed throttle above 1800 rpm. It fades out when the ignition goes off.
-- It does not ask for audio focus, so music keeps playing under it.
-- `tools/Preview.java` in the test app renders a simulated drive to a WAV file on a computer.
+- It takes audio focus (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`) only while no other media player is playing; see below for why.
+- `tools/Preview.java` in the exhaust app renders a simulated drive to a WAV file on a computer.
 
 ## Results
 
-The owner switched the sound on from the list. Read with `dumpsys audio`, `dumpsys media.audio_flinger` and `dumpsys media.audio_policy`:
+### Without audio focus: silent
 
-- The app's `AudioTrack` (`USAGE_MEDIA`) is in state `started`.
-- It plays on the primary mixer output, device `AUDIO_DEVICE_OUT_BUS` with address `bus0_media_out`, which runs at 48 kHz and resamples the 44.1 kHz track. The mixer was out of standby and the track's frame count kept rising.
-- `STREAM_MUSIC` was not muted, and the app logged no errors, so registering for speed, gear and ignition went through.
+The first version played without audio focus, so that music would keep running. The owner heard nothing, even after turning the media volume to its maximum (31 of 31, bus gain 3100). Read with `dumpsys audio`, `dumpsys media.audio_flinger`, `dumpsys media.audio_policy`, `dumpsys car_service` and `logcat`:
+
+- The app's `AudioTrack` (`USAGE_MEDIA`) was in state `started`, on the primary mixer output with address `bus0_media_out` (48 kHz, resampling the 44.1 kHz track). The frame count kept rising.
+- The audio HAL (`audio_hw_x9`) opened `bus0_media_out` on card 0, device 0 when the track started. The volume group was not muted.
+- Nothing held audio focus.
+
+The media bus feeds a DSP managed by the head unit maker's own HAL, `vendor.yfve.hardware.audiocontrol@1.0::IAudioControl` (`requestAudioSource`, `releaseAudioSource`, `setSourceMute`, `setHMIMute`, `setVolume`). In the car service (`CarService.apk`), only `CarAudioFocus` calls `CarAudioService.requestAudioDSPSource`, from `dispatchFocusGained` and `evaluateFocusRequestT19C`. So the DSP opens the media channel for the app that holds audio focus, and a player without focus stays muted at the DSP.
+
+### With audio focus: heard
+
+The exhaust app requests focus while no other media player is playing. Android 10 has no public player state, so the app reads `state:started` from `AudioPlaybackConfiguration.toString()`, and tells its own player apart by `CONTENT_TYPE_SONIFICATION`. When another app plays music, it holds focus, the channel is open and the exhaust mixes in.
+
+The owner heard the sound. The log showed the chain:
+
+```text
+CarAudioFocus      focus granted to the exhaust app (USAGE_MEDIA, GAIN_TRANSIENT_MAY_DUCK)
+AudioControlImpl   requestSource: bus[0] source[4]
+AudioDSP.HAL       open: Bus[0] DSPSource[4], Channel[PRIMARY]
+...                switched off from the app
+CAR.AUDIO          releaseAudioDSPSource
+AudioControlImpl   releaseSource: bus[0] source[4]
+```
+
+Taking focus also sends an `onSourceChanged` with the exhaust app's package to the Chery media app, the instrument cluster's `ICM.SourceManager`, the voice assistant and the CarPlay helper.
 
 ## Not tested yet
 
 - Speed values while driving, and so how the virtual gearbox sounds on the road.
+- Mixing with music from the Chery media app or Bluetooth, and with the radio, whose tuner may not show up as an Android player.
+- What the instrument cluster shows as the source while the exhaust app holds focus.

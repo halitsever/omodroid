@@ -147,13 +147,14 @@ Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
 ## Vehicle data and audio for apps
 
-| Item              | Value                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| Speed             | `PERF_VEHICLE_SPEED`, behind `CAR_SPEED` (`dangerous`), which `pm grant` sets over ADB                 |
-| Engine speed      | `ENGINE_RPM`, behind `CAR_ENGINE_DETAILED` (`signature\|privileged`): not readable for sideloaded apps |
-| Gear and ignition | `GEAR_SELECTION`, `CURRENT_GEAR`, `IGNITION_STATE`, behind `CAR_POWERTRAIN` (`normal`)                 |
-| Car library       | `android.car.jar` on the boot classpath, not a declared shared library                                 |
-| Audio             | `CarAudioService` with dynamic routing; media plays on `bus0_media_out`                                |
+| Item              | Value                                                                                                                                              |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Speed             | `PERF_VEHICLE_SPEED`, behind `CAR_SPEED` (`dangerous`), which `pm grant` sets over ADB                                                             |
+| Engine speed      | `ENGINE_RPM`, behind `CAR_ENGINE_DETAILED` (`signature\|privileged`): not readable for sideloaded apps                                             |
+| Gear and ignition | `GEAR_SELECTION`, `CURRENT_GEAR`, `IGNITION_STATE`, behind `CAR_POWERTRAIN` (`normal`)                                                             |
+| Car library       | `android.car.jar` on the boot classpath, not a declared shared library                                                                             |
+| Audio             | `CarAudioService` with dynamic routing; media plays on `bus0_media_out`                                                                            |
+| DSP channel       | The maker's `vendor.yfve.hardware.audiocontrol` HAL opens a bus's DSP source only for the app holding audio focus; a player without focus is muted |
 
 Source: [2026-12-20 exhaust sound](runs/2026-12-20-exhaust-sound.md).
 
