@@ -110,20 +110,35 @@ Source: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.m
 
 ## Overlays and driving restrictions
 
-| Item                      | Value                                                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Overlay permission screen | None: no activity handles `android.settings.action.MANAGE_OVERLAY_PERMISSION` or the app details screen                           |
-| Granting it over ADB      | Expected to work, not tried: the shell holds `MANAGE_APP_OPS_MODES`, which `appops set <package> SYSTEM_ALERT_WINDOW allow` needs |
-| Overlay windows in use    | Yes: the Android Auto projection app keeps a `TYPE_APPLICATION_OVERLAY` window ("Projection Panel")                               |
-| Activity blocking         | On (`mEnableActivityBlocking:true` in CarPackageManagerService)                                                                   |
-| Vehicle signals           | The vehicle HAL exposes `PERF_VEHICLE_SPEED`, `GEAR_SELECTION`, `PARKING_BRAKE_ON` and `IGNITION_STATE`                           |
-| UX restrictions, baseline | Parked and idling: none. Moving: distraction optimization required, all restrictions (`0x1ff`)                                    |
+| Item                      | Value                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Overlay permission screen | None: no activity handles `android.settings.action.MANAGE_OVERLAY_PERMISSION` or the app details screen |
+| Granting it over ADB      | Works: `appops set <package> SYSTEM_ALERT_WINDOW allow`, and the op survives an app update              |
+| Overlay windows in use    | Yes: the Android Auto projection app keeps a `TYPE_APPLICATION_OVERLAY` window ("Projection Panel")     |
+| Activity blocking         | On (`mEnableActivityBlocking:true` in CarPackageManagerService)                                         |
+| Vehicle signals           | The vehicle HAL exposes `PERF_VEHICLE_SPEED`, `GEAR_SELECTION`, `PARKING_BRAKE_ON` and `IGNITION_STATE` |
+| UX restrictions, baseline | Parked and idling: none. Moving: distraction optimization required, all restrictions (`0x1ff`)          |
 
-An app can draw over the Chery launcher and other apps once it holds the overlay app op. Since the unit has no settings screen for it, the op has to be set over ADB, once per install.
+An app can draw over the Chery launcher and other apps once it holds the overlay app op: a test app's floating button did, and opened Firefox from a list. Since the unit has no settings screen for it, the op has to be set over ADB, once per install.
 
 While the car moves, CarService replaces any activity that is not marked distraction optimized with a blocking screen. An overlay window is not an activity, but every app it opens is still subject to that rule. So a sideloaded browser or video app is expected to open only while the car is parked.
 
-Source: [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md).
+Sources: [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md), [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
+
+## Side bars
+
+The Chery SystemUI draws its bars as separate windows of type `STATUS_BAR_PANEL`, stacked above apps and overlay windows:
+
+| Window              | Frame                       |
+| ------------------- | --------------------------- |
+| `LeftNavigationBar` | 235 x 720 at the left edge  |
+| `RightStatusBar`    | 100 x 720 at the right edge |
+| `QuickSetting`      | 40 x 720 at the left edge   |
+| `HAVC`              | 1920 x 10 along the top     |
+
+None of them reports insets. Every app window is 1920 x 720, so the left bar covers the first 235 px of it. Chery apps keep that area empty on their own, while a sideloaded app such as Firefox draws under the bar. A service's display metrics give a width of 1685 px, the screen minus the left bar, but overlay coordinates start at the screen edge.
+
+Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
 ## Open questions
 
@@ -131,5 +146,6 @@ Source: [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md)
 - Whether a third-party launcher set as home stays the default after a reboot, or the Chery launcher takes the role back.
 - Whether CarService honours the `distractionOptimized` flag of a sideloaded app on this `userdebug` build.
 - Whether an overlay app started by `BOOT_COMPLETED` comes up every time the car starts.
+- How to keep the left bar from covering sideloaded apps without breaking the Chery apps' layout.
 - What `com.chery.icm` does.
 - Whether ADB over TCP stays on after the car is switched off and on again.

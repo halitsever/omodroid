@@ -5,10 +5,11 @@ Notes from inspecting the Omoda 5 (2023) head unit over ADB. This folder is not 
 - [head-unit.md](head-unit.md): what is known about the unit so far
 - [runs/](runs/): one file per inspection session
 
-| Date       | Run                                                             |
-| ---------- | --------------------------------------------------------------- |
-| 2026-12-20 | [Read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md) |
-| 2026-12-20 | [Overlay feasibility](runs/2026-12-20-overlay-feasibility.md)   |
+| Date       | Run                                                                   |
+| ---------- | --------------------------------------------------------------------- |
+| 2026-12-20 | [Read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md)       |
+| 2026-12-20 | [Overlay feasibility](runs/2026-12-20-overlay-feasibility.md)         |
+| 2026-12-20 | [Overlay prototype on the unit](runs/2026-12-20-overlay-prototype.md) |
 
 ## Private data stays out
 
