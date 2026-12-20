@@ -124,7 +124,9 @@ An app can draw over the Chery launcher and other apps once it holds the overlay
 
 While the car moves, CarService replaces any activity that is not marked distraction optimized with a blocking screen. An overlay window is not an activity, but every app it opens is still subject to that rule. So a sideloaded browser or video app is expected to open only while the car is parked.
 
-Sources: [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md), [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
+A sideloaded app can close other apps only as far as `killBackgroundProcesses` goes: it ends processes Android ranks as background, and an app that left the screen a second ago still has its main process protected.
+
+Sources: [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md), [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md), [2026-12-20 closing apps](runs/2026-12-20-closing-apps.md).
 
 ## Side bars
 
