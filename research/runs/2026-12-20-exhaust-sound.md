@@ -8,7 +8,7 @@ The sound first lived in the overlay test app (0.4.0), with `CAR_SPEED` granted 
 
 ```sh
 adb install -r omodroid-overlay.apk    # overlay test app 0.4.1
-adb install exhaust-sound.apk          # com.halitsever.exhaustsound 1.0.0
+adb install -r exhaust-sound.apk       # com.halitsever.exhaustsound 1.1.0
 adb shell pm grant com.halitsever.exhaustsound android.car.permission.CAR_SPEED
 adb shell cmd package compile -m speed -f com.halitsever.exhaustsound
 ```
@@ -45,6 +45,7 @@ adb shell dumpsys package com.android.car
 - A foreground service listens to speed, gear lever and ignition, and turns speed into engine speed with a virtual seven-speed gearbox: idle at 800 rpm in park or neutral, a slipping clutch in first gear, upshifts later under load, no upshifts while slowing down.
 - The sound is synthesized, no recordings: one pulse per firing of a four-cylinder engine, two resonators for the pipe and the muffler, a low-pass filter that opens with revs and throttle, soft clipping, and occasional pops on a closed throttle above 1800 rpm. It fades out when the ignition goes off.
 - It takes audio focus (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`) only while no other media player is playing; see below for why.
+- Since 1.1.0 it is silent in park, at the owner's request, because the app cannot tell whether the engine runs. Speed above 3 km/h also counts as out of park, in case `GEAR_SELECTION` never updates. In park the track fades out, pauses, and the app releases audio focus 2.5 s later, after the fade, which closes the DSP channel again.
 - `tools/Preview.java` in the exhaust app renders a simulated drive to a WAV file on a computer.
 
 ## Results
@@ -78,6 +79,7 @@ Taking focus also sends an `onSourceChanged` with the exhaust app's package to t
 
 ## Not tested yet
 
+- Silence in park on the unit (checked only in the preview: zero output in park, fade-in after leaving it), and the sound coming back on a gear change.
 - Speed values while driving, and so how the virtual gearbox sounds on the road.
 - Mixing with music from the Chery media app or Bluetooth, and with the radio, whose tuner may not show up as an Android player.
 - What the instrument cluster shows as the source while the exhaust app holds focus.
