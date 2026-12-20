@@ -424,6 +424,11 @@ main {
   pointer-events: none;
 }
 
+.car-card figcaption a {
+  color: var(--soft);
+  pointer-events: auto;
+}
+
 .car-name {
   display: block;
   font-size: 20px;

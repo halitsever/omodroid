@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import { withBase } from "vitepress";
 import type { CarView } from "./car/scene";
 
 /** Matches PAINTS in car/scene.ts; kept here so the buttons render before three.js loads. */
@@ -9,9 +10,11 @@ const paints = [
   { label: "Red", css: "#7d1218" },
 ];
 
+const source = "https://sketchfab.com/3d-models/chery-omoda-5-elegance-s-a66a5125e7e24aeb84b01ac829719f57";
+
 const stage = ref<HTMLElement>();
 const ready = ref(false);
-const unsupported = ref(false);
+const failed = ref("");
 const paint = ref(0);
 let view: CarView | undefined;
 
@@ -19,10 +22,13 @@ onMounted(async () => {
   try {
     const { mountCar } = await import("./car/scene");
     if (!stage.value) return;
-    view = mountCar(stage.value);
-    requestAnimationFrame(() => (ready.value = true));
+    view = mountCar(stage.value, {
+      model: withBase("/models/omoda-c5.glb"),
+      onReady: () => (ready.value = true),
+      onError: () => (failed.value = "The 3D model did not load. Reload the page to try again."),
+    });
   } catch {
-    unsupported.value = true;
+    failed.value = "This model needs WebGL, which this browser has turned off.";
   }
 });
 
@@ -36,12 +42,12 @@ function choose(i: number) {
 
 <template>
   <figure class="car-card" :class="{ ready }">
-    <div ref="stage" class="stage" role="img" aria-label="Three-dimensional Omoda 5 (2023) drawn by the project, turning slowly">
-      <p v-if="unsupported" class="unsupported">This drawing needs WebGL, which this browser has turned off.</p>
+    <div ref="stage" class="stage" role="img" aria-label="Three-dimensional Omoda 5 (2023), turning slowly">
+      <p v-if="failed" class="unsupported">{{ failed }}</p>
     </div>
     <figcaption>
       <span class="car-name">Omoda 5 (2023)</span>
-      <span class="car-size">4400 × 1830 × 1588 mm, drawn in code</span>
+      <span class="car-size"> Model: <a :href="source">DR1KING100K</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified </span>
     </figcaption>
     <span class="hint" aria-hidden="true">Drag to turn</span>
     <span class="paints" role="group" aria-label="Paint">

@@ -114,9 +114,14 @@ const closeTo = computed(() => withBase(inBlog.value && path.value !== blogLink 
     <footer class="foot">
       <p>
         Omodroid is an independent open source project by Halit Sever. It is not affiliated with, endorsed by or sponsored by Chery or Omoda. The model name appears only to say
-        which head unit the project is for. The car and the tiles on this site are drawn by the project; the tiles only borrow the launcher's style.
+        which head unit the project is for. The tiles on this site are drawn by the project and only borrow the launcher's style.
       </p>
-      <p>Released under the <a :href="repoUrl + '/blob/main/LICENSE'">MIT License</a>. Source and issues on <a :href="repoUrl">GitHub</a>.</p>
+      <p>
+        The 3D car is <a href="https://sketchfab.com/3d-models/chery-omoda-5-elegance-s-a66a5125e7e24aeb84b01ac829719f57">"CHERY OMODA С5 Elegance S"</a> by
+        <a href="https://sketchfab.com/DR1KING100K">DR1KING100K</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The site simplifies and
+        compresses it, and paints it with its own materials.
+      </p>
+      <p>The code is released under the <a :href="repoUrl + '/blob/main/LICENSE'">MIT License</a>. Source and issues on <a :href="repoUrl">GitHub</a>.</p>
     </footer>
   </div>
 </template>

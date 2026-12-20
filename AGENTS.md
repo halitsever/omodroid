@@ -12,7 +12,7 @@ omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infota
 - The project website is a VitePress site in `docs/`, published to https://projects.halit.org/omodroid/ by `.github/workflows/docs.yml`.
 - Build it with `cd docs && npm ci && npm run build`. `npm run dev` starts a local server.
 - The site and the README describe what the repo contains: the planned launcher, with no feature list or release date, and the prototype apps with their install guide (`docs/install.md`, in Turkish `docs/tr/install.md`). Neither carries private details from the research.
-- The site looks like the head unit: the Chery launcher's navy screen, left bar, gradient tiles and cyan accent, all drawn by the project with no image taken from Chery. The home screen's 3D car is drawn in code in `docs/.vitepress/theme/car/`. There is no model file.
+- The site looks like the head unit: the Chery launcher's navy screen, left bar, gradient tiles and cyan accent, all drawn by the project with no image taken from Chery. The home screen's 3D car is DR1KING100K's Sketchfab model under CC BY 4.0, simplified into `docs/public/models/omoda-c5.glb` (credit and changes in `omoda-c5.LICENSE.txt` beside it) and staged in `docs/.vitepress/theme/car/scene.ts`. Keep its credit in the car card and the footer.
 
 ## Head unit research
 

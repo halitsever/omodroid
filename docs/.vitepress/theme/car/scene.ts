@@ -1,14 +1,12 @@
 import {
   ACESFilmicToneMapping,
   BackSide,
+  Box3,
   CanvasTexture,
   Color,
   DoubleSide,
   Fog,
-  Group,
   HalfFloatType,
-  LineBasicMaterial,
-  LineSegments,
   type Material,
   Mesh,
   MeshBasicMaterial,
@@ -27,17 +25,21 @@ import {
   WebGLRenderTarget,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { FRONT_AXLE, HALF_L, LENGTH, REAR_AXLE, buildBody } from "./body";
-import { buildDecals } from "./decals";
-import { buildParts, lineDrawing } from "./parts";
 
 /** The car card on the home screen; the scene fades into it. */
 const BACKGROUND = "#0c0f19";
-const LINE = "#8ff5ee";
+
+/** Chery's published length in metres. The model is drawn a little long, so it is scaled to this. */
+const LENGTH = 4.4;
+const HALF_L = LENGTH / 2;
+const FRONT_AXLE = 1.31;
+const REAR_AXLE = -1.28;
 
 export const PAINTS = [
   { label: "White", colour: "#dfe3e7", metalness: 0.12, roughness: 0.34 },
@@ -51,15 +53,15 @@ export interface CarView {
 }
 
 export interface Options {
-  /** Skip the drawing-to-paint sequence and the slow turn. */
-  still?: boolean;
-  /** Starting angle around the car in radians, 0 = straight from the right side. */
-  azimuth?: number;
+  /** URL of the GLB. */
+  model: string;
+  onReady?: () => void;
+  onError?: (error: unknown) => void;
 }
 
 /** Shader hook shared by every car material: hide what the sweep has not reached and light the sweep edge. */
 const reveal = { value: 10 };
-function revealing<T extends Material>(m: T, glow = true, zoned = false): T {
+function revealing<T extends Material>(m: T): T {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uReveal = reveal;
     shader.vertexShader = shader.vertexShader
@@ -69,43 +71,55 @@ function revealing<T extends Material>(m: T, glow = true, zoned = false): T {
       .replace("#include <common>", "#include <common>\nvarying vec2 vReveal;\nuniform float uReveal;")
       .replace("void main() {", "void main() {\n  if (vReveal.x < uReveal) discard;")
       // The copy under the floor fades with depth, like a reflection on a polished floor.
-      .replace("#include <fog_fragment>", "gl_FragColor.rgb *= vReveal.y < 0.0 ? smoothstep(-1.0, 0.0, vReveal.y) : 1.0;\n#include <fog_fragment>");
-    if (glow)
-      shader.fragmentShader = shader.fragmentShader.replace(
+      .replace("#include <fog_fragment>", "gl_FragColor.rgb *= vReveal.y < 0.0 ? smoothstep(-1.0, 0.0, vReveal.y) : 1.0;\n#include <fog_fragment>")
+      .replace(
         "#include <emissivemap_fragment>",
         "#include <emissivemap_fragment>\n  totalEmissiveRadiance += vec3(0.0, 0.94, 0.88) * 6.0 * smoothstep(0.07, 0.0, vReveal.x - uReveal);",
       );
-    if (zoned) {
-      shader.vertexShader = shader.vertexShader
-        .replace("#include <common>", "#include <common>\nattribute vec2 zone;\nvarying vec2 vZone;")
-        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvZone = zone;");
-      shader.fragmentShader = shader.fragmentShader
-        .replace("#include <common>", "#include <common>\nvarying vec2 vZone;\nfloat edge(float d) { return clamp(d / max(fwidth(d), 1e-5) + 0.5, 0.0, 1.0); }")
-        .replace(
-          "#include <color_fragment>",
-          "#include <color_fragment>\n  float glassMask = edge(vZone.x);\n  float blackMask = edge(vZone.y) * (1.0 - glassMask);\n  diffuseColor.rgb = mix(mix(diffuseColor.rgb, vec3(0.0024, 0.0027, 0.0032), glassMask), vec3(0.0026, 0.0028, 0.0033), blackMask);",
-        )
-        .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = mix(mix(roughnessFactor, 0.03, glassMask), 0.18, blackMask);")
-        .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\n  metalnessFactor = mix(mix(metalnessFactor, 0.0, glassMask), 0.25, blackMask);");
-    }
   };
-  m.customProgramCacheKey = () => `reveal-${glow}-${zoned}`;
+  m.customProgramCacheKey = () => "reveal";
   return m;
 }
 
-/** The drawing waits for the sweep the other way round: lines show only where the paint has not arrived yet. */
-function unrevealed(m: LineBasicMaterial) {
-  m.onBeforeCompile = (shader) => {
-    shader.uniforms.uReveal = reveal;
-    shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying float vRevealX;")
-      .replace("#include <project_vertex>", "#include <project_vertex>\nvRevealX = (modelMatrix * vec4(transformed, 1.0)).x;");
-    shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vRevealX;\nuniform float uReveal;")
-      .replace("void main() {", "void main() {\n  if (vRevealX > uReveal) discard;");
+/** The model ships untextured grey, so every surface gets a material picked by the name its author gave it. */
+function finishes() {
+  const paint = new MeshPhysicalMaterial({ color: PAINTS[0].colour, metalness: PAINTS[0].metalness, roughness: PAINTS[0].roughness, clearcoat: 1, clearcoatRoughness: 0.03 });
+  const glass = new MeshPhysicalMaterial({ color: "#05070a", roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.86, envMapIntensity: 1.6 });
+  const lampGlass = new MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.16, depthWrite: false });
+  const chrome = new MeshStandardMaterial({ color: "#e6eaee", metalness: 1, roughness: 0.08 });
+  const gloss = new MeshPhysicalMaterial({ color: "#090a0c", metalness: 0.2, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.1 });
+  const matte = new MeshStandardMaterial({ color: "#111214", roughness: 0.72 });
+  const interior = new MeshStandardMaterial({ color: "#141518", roughness: 0.85, envMapIntensity: 0.35 });
+  const byName: Record<string, Material> = {
+    carpaint: paint,
+    body2: paint,
+    body_color: paint,
+    windowglass: glass,
+    rear_glass: glass,
+    clearglass: lampGlass,
+    chrome,
+    rim_chrome: chrome,
+    omo_logo: chrome,
+    c5_logo: chrome,
+    mirror: new MeshStandardMaterial({ color: "#a7b0b8", metalness: 1, roughness: 0.02 }),
+    black: gloss,
+    material: matte,
+    wiper: matte,
+    EXT_mechanics: matte,
+    rim_color: new MeshStandardMaterial({ color: "#2b2f34", metalness: 0.8, roughness: 0.35 }),
+    EXT_Tyre: new MeshStandardMaterial({ color: "#101112", roughness: 0.9 }),
+    EXT_Disc: new MeshStandardMaterial({ color: "#6b7075", metalness: 0.9, roughness: 0.45 }),
+    EXT_Caliper: new MeshStandardMaterial({ color: "#3a3e44", metalness: 0.6, roughness: 0.4 }),
+    red_tail: new MeshStandardMaterial({ color: "#3a0204", emissive: "#ff2a1f", emissiveIntensity: 2.4, roughness: 0.3 }),
+    redglass: new MeshPhysicalMaterial({ color: "#8c0d12", roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.7 }),
+    linza: new MeshStandardMaterial({ color: "#ffffff", emissive: "#eef4ff", emissiveIntensity: 2.2, roughness: 0.1 }),
   };
-  m.customProgramCacheKey = () => "unrevealed";
-  return m;
+  // The model's panels face either way, as its own materials were double sided.
+  for (const m of [...Object.values(byName), interior]) {
+    m.side = DoubleSide;
+    revealing(m);
+  }
+  return { paint, pick: (name: string) => byName[name] ?? interior };
 }
 
 /** A dark studio with long soft boxes, so the paint reflects light strips and a blue edge like the launcher's background. */
@@ -181,7 +195,7 @@ function contactShadow() {
     blob(256, 128, 250, 110, 0.75);
     const sx = 512 / 5.2;
     const sz = 256 / 2.6;
-    for (const x of [FRONT_AXLE, REAR_AXLE]) for (const z of [-0.78, 0.78]) blob(256 + x * sx, 128 + z * sz, 26, 14, 0.9);
+    for (const x of [FRONT_AXLE, REAR_AXLE]) for (const z of [-0.8, 0.8]) blob(256 + x * sx, 128 + z * sz, 26, 14, 0.9);
   });
   const m = new Mesh(new PlaneGeometry(5.2, 2.6), new MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
   m.rotation.x = -Math.PI / 2;
@@ -190,7 +204,7 @@ function contactShadow() {
   return m;
 }
 
-export function mountCar(host: HTMLElement, options: Options = {}): CarView {
+export function mountCar(host: HTMLElement, options: Options): CarView {
   const renderer = new WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = SRGBColorSpace;
@@ -203,47 +217,43 @@ export function mountCar(host: HTMLElement, options: Options = {}): CarView {
   scene.fog = new Fog(BACKGROUND, 9, 19);
   scene.environment = studio(renderer);
 
-  const paint = revealing(
-    new MeshPhysicalMaterial({ color: PAINTS[0].colour, metalness: PAINTS[0].metalness, roughness: PAINTS[0].roughness, clearcoat: 1, clearcoatRoughness: 0.035 }),
-    true,
-    true,
-  );
-  const trim = revealing(
-    new MeshPhysicalMaterial({ color: PAINTS[0].colour, metalness: PAINTS[0].metalness, roughness: PAINTS[0].roughness, clearcoat: 1, clearcoatRoughness: 0.035 }),
-  );
-  const m = {
-    paint: trim,
-    glass: revealing(new MeshPhysicalMaterial({ color: "#06080a", roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.5 })),
-    black: revealing(new MeshPhysicalMaterial({ color: "#08090b", metalness: 0.3, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 })),
-    plastic: revealing(new MeshStandardMaterial({ color: "#0f1113", roughness: 0.72 })),
-    chrome: revealing(new MeshStandardMaterial({ color: "#e4e8ec", metalness: 1, roughness: 0.07 })),
-    tire: revealing(new MeshStandardMaterial({ color: "#0c0d0f", roughness: 0.88 })),
-    rim: revealing(new MeshStandardMaterial({ color: "#dde2e7", metalness: 0.75, roughness: 0.26 })),
-    rimDark: revealing(new MeshStandardMaterial({ color: "#202327", metalness: 0.8, roughness: 0.45, side: DoubleSide })),
-    brake: revealing(new MeshStandardMaterial({ color: "#686d73", metalness: 0.9, roughness: 0.5 })),
-    mirror: revealing(new MeshStandardMaterial({ color: "#9aa4ad", metalness: 1, roughness: 0.02 })),
-    liner: revealing(new MeshStandardMaterial({ color: "#040506", roughness: 1, side: DoubleSide }), false),
-  };
-
-  const body = buildBody();
-  const shell = new Mesh(body.geometry, paint);
-  shell.updateMatrixWorld();
-  const car = new Group();
-  car.add(shell, buildParts(body, m));
-  const decals = buildDecals(shell);
-  decals.traverse((o) => {
-    if (o instanceof Mesh) revealing(o.material as Material);
-  });
-  car.add(decals);
-
-  const reflection = car.clone();
-  reflection.scale.y = -1;
   const floor = new Mesh(new PlaneGeometry(60, 60), new MeshBasicMaterial({ color: BACKGROUND, transparent: true, opacity: 0.8, depthWrite: false }));
   floor.rotation.x = -Math.PI / 2;
   floor.renderOrder = 1;
-  const drawingMaterial = unrevealed(new LineBasicMaterial({ color: LINE, transparent: true, opacity: 0, toneMapped: false }));
-  const drawing = lineDrawing(body, drawingMaterial);
-  scene.add(car, reflection, floor, floorGlow(), contactShadow(), drawing);
+  scene.add(floor, floorGlow(), contactShadow());
+
+  const { paint, pick } = finishes();
+  let start = 0;
+
+  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
+    options.model,
+    (gltf) => {
+      const model = gltf.scene;
+      model.traverse((o) => {
+        if (!(o instanceof Mesh)) return;
+        const original = o.material as Material;
+        o.userData.part = original.name;
+        for (const value of Object.values(original)) if (value && (value as { isTexture?: boolean }).isTexture) (value as CanvasTexture).dispose();
+        original.dispose();
+        o.material = pick(o.userData.part);
+      });
+      // The model's front faces +Z; the scene's camera and sweep expect it along +X.
+      model.rotation.y = Math.PI / 2;
+      // Measured from the vertices: some parts' boxes are loose and would lift the car off the floor.
+      const size = new Box3().setFromObject(model, true).getSize(new Vector3());
+      model.scale.setScalar(LENGTH / Math.max(size.x, size.z));
+      const box = new Box3().setFromObject(model, true);
+      model.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+      const reflection = model.clone();
+      reflection.scale.y *= -1;
+      reflection.position.y = -model.position.y;
+      scene.add(model, reflection);
+      start = performance.now();
+      options.onReady?.();
+    },
+    undefined,
+    (error) => options.onError?.(error),
+  );
 
   const camera = new PerspectiveCamera(26, 1, 0.1, 60);
   const target = new Vector3(0, 0.62, 0);
@@ -270,8 +280,7 @@ export function mountCar(host: HTMLElement, options: Options = {}): CarView {
   const buffer = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
   const composer = new EffectComposer(renderer, buffer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new Vector2(256, 256), 0.42, 0.35, 1.0);
-  composer.addPass(bloom);
+  composer.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.42, 0.35, 1.0));
   composer.addPass(new OutputPass());
 
   let distance = 9;
@@ -296,8 +305,8 @@ export function mountCar(host: HTMLElement, options: Options = {}): CarView {
     const offset = camera.position.clone().sub(target).setLength(distance);
     camera.position.copy(target).add(offset);
   };
-  const still = options.still || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  place(options.azimuth ?? (still ? 0.72 : 1.18));
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  place(still ? 0.72 : 1.18);
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(host);
@@ -308,29 +317,25 @@ export function mountCar(host: HTMLElement, options: Options = {}): CarView {
   });
   seen.observe(host);
 
-  const start = performance.now();
   const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const span = (t: number, a: number, b: number) => ease((t - a) / (b - a));
   let paintTarget = new Color(PAINTS[0].colour);
   let frame = 0;
-  let last = start;
+  let last = performance.now();
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
     if (!visible || document.hidden) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const t = (now - start) / 1000;
+    const t = start ? (now - start) / 1000 : 0;
 
     if (still) {
       reveal.value = -10;
-      drawing.visible = false;
-    } else {
-      drawingMaterial.opacity = 0.7 * span(t, 0, 0.9);
-      reveal.value = HALF_L + 0.3 - (LENGTH + 0.6) * span(t, 0.7, 2.6);
-      drawing.visible = t < 2.7;
-      if (t < 2.6 && !touched) place(1.18 - 0.42 * span(t, 0, 2.6));
-      else if (t < 2.7 && !touched) controls.autoRotate = true;
+    } else if (start) {
+      reveal.value = HALF_L + 0.3 - (LENGTH + 0.6) * span(t, 0.2, 2.1);
+      if (t < 2.4 && !touched) place(1.18 - 0.42 * span(t, 0, 2.4));
+      else if (t < 2.5 && !touched) controls.autoRotate = true;
       if (!controls.autoRotate && idleSince && now - idleSince > 6000) {
         controls.autoRotate = true;
         idleSince = 0;
@@ -338,8 +343,6 @@ export function mountCar(host: HTMLElement, options: Options = {}): CarView {
     }
     controls.update(dt);
     paint.color.lerp(paintTarget, Math.min(1, dt * 6));
-    trim.color.copy(paint.color);
-
     composer.render(dt);
   };
   frame = requestAnimationFrame(tick);
@@ -348,8 +351,8 @@ export function mountCar(host: HTMLElement, options: Options = {}): CarView {
     setPaint(index) {
       const p = PAINTS[index];
       paintTarget = new Color(p.colour);
-      paint.metalness = trim.metalness = p.metalness;
-      paint.roughness = trim.roughness = p.roughness;
+      paint.metalness = p.metalness;
+      paint.roughness = p.roughness;
     },
     dispose() {
       cancelAnimationFrame(frame);
@@ -358,16 +361,17 @@ export function mountCar(host: HTMLElement, options: Options = {}): CarView {
       controls.dispose();
       composer.dispose();
       buffer.dispose();
+      const materials = new Set<Material>();
       scene.traverse((o: Object3D) => {
-        if (o instanceof Mesh || o instanceof LineSegments) {
+        if (o instanceof Mesh) {
           o.geometry.dispose();
-          const mats = Array.isArray(o.material) ? o.material : [o.material];
-          for (const mat of mats) {
-            for (const value of Object.values(mat)) if (value && (value as { isTexture?: boolean }).isTexture) (value as CanvasTexture).dispose();
-            mat.dispose();
-          }
+          for (const mat of Array.isArray(o.material) ? o.material : [o.material]) materials.add(mat);
         }
       });
+      for (const mat of materials) {
+        for (const value of Object.values(mat)) if (value && (value as { isTexture?: boolean }).isTexture) (value as CanvasTexture).dispose();
+        mat.dispose();
+      }
       scene.environment?.dispose();
       renderer.dispose();
       renderer.domElement.remove();

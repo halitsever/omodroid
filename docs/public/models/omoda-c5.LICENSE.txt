@@ -1,0 +1,12 @@
+omoda-c5.glb is based on "CHERY OMODA С5 Elegance S"
+(https://sketchfab.com/3d-models/chery-omoda-5-elegance-s-a66a5125e7e24aeb84b01ac829719f57)
+by DR1KING100K (https://sketchfab.com/DR1KING100K),
+licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+Changes: the meshes were joined and simplified from about 1.5 million to about
+555,000 triangles, keeping the paint and glass whole, then compressed with
+meshopt. The textures were resized to 512 px and converted to WebP. The site
+replaces the model's grey materials with its own paint, glass and trim at
+runtime.
+
+This file and the model are not covered by the repository's MIT License.
