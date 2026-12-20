@@ -16,7 +16,7 @@ adb shell cmd package compile -m speed -f com.halitsever.exhaustsound
 1.2.0 reads speed from GPS and asks for no car permission. `install -g` grants its location permission before the package-replaced broadcast restarts the service:
 
 ```sh
-adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0, later 1.3.0 to 1.6.0
+adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0, later 1.3.0 to 1.7.0
 ```
 
 1.2.1 was a one-off probe build that logged which vehicle properties the app may read, then 1.3.0 removed the probe.
@@ -173,9 +173,17 @@ Playing it, in `RecordedEngine`:
 
 In the preview drive the heard pitch matched the virtual revs within a few percent at idle and from 3,000 rpm up.
 
+### An M4 and no synthesized profiles (1.7.0)
+
+The owner asked for an M4 next to the RS6, from a demo clip by the same publisher (22.5 s), and to drop the two synthesized profiles. 1.7.0 has two buttons, RS6 and M4, and an older saved choice plays the RS6.
+
+The M4 clip is a better fit than the RS6 one: a pull-away from idle and four upshifts between about 2,400 and 3,800 rpm, then a closed throttle at 2,000 to 2,600 rpm with two blipped downshifts. Its engine is an inline six, so the strongest line is order 3, and the revs come from a comb at orders 3, 6 and 9 instead of every half order. The full-throttle part has five stretches between the shifts, the overrun three between the blips, and the idle is the first 0.35 s, lifted to about a third of the full-throttle level since the video fades in over it.
+
+Where coasting switches from the idle part to the overrun part now follows each recording's lowest overrun revs. In the preview drive the M4's firing line sat within a few percent of the virtual revs, apart from moments around a shift.
+
 ## Not tested yet
 
-- How the recorded RS6 sounds in the car, especially between 1,700 and 3,500 rpm.
+- How the recorded RS6 and M4 sound in the car, the RS6 especially between 1,700 and 3,500 rpm.
 - GPS speed on the road, and so how the virtual gearbox sounds while driving.
 - How the V8 profile sounds through the car's speakers.
 - How many starts and stops 1.3.0 needs to learn the forward axis, and how well the accelerometer then tracks GPS (the app logs the slope and correlation once a minute).
