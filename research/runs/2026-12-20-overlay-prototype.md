@@ -38,6 +38,15 @@ The app was updated twice with `adb install -r` while fixing the layout. Nothing
 
 Screenshots were taken with `adb exec-out screencap` and kept out of the repo. One showed the owner's browser history and was deleted.
 
+## How SystemUI hides the side bars
+
+SystemUI (`/system/product/priv-app/systemui/systemui.apk`) was pulled with `adb pull` and decompiled locally to see whether the left bar can be hidden for a sideloaded app. The decompiled code stays out of this repo.
+
+- SystemUI hides both bars for a fixed list of packages and activities when they come to the front: CarPlay, Android Auto, TurboDog, QDLink, the camera, the help app's picture view, the media app's video player and `com.iflytek.demo`, which is not installed on this unit. The list is in the code, with no setting to extend it.
+- `com.android.systemui/.SystemUIService` is exported without a permission. Bound with the action `com.android.systemui.action.uivisibility`, it returns a binder for the interface `com.chery.window.IWindowUiVisibility`. Its `setUiVisibility(flag, visibility, ...)` call reaches the code that shows and hides the bars: flag `1` is the left bar, `2` the right bar, visibility `0` hides and `2` shows. The binder does not check who calls it.
+
+So an app of our own could hide the bars while it opens a sideloaded app and show them again afterwards, without changing a display setting. Nothing was called yet.
+
 ## Not tested yet
 
 - Whether the service starts when the car starts (`BOOT_COMPLETED`). That needs a restart of the unit.

@@ -138,6 +138,8 @@ The Chery SystemUI draws its bars as separate windows of type `STATUS_BAR_PANEL`
 
 None of them reports insets. Every app window is 1920 x 720, so the left bar covers the first 235 px of it. Chery apps keep that area empty on their own, while a sideloaded app such as Firefox draws under the bar. A service's display metrics give a width of 1685 px, the screen minus the left bar, but overlay coordinates start at the screen edge.
 
+SystemUI hides both bars only for a fixed list of apps (CarPlay, Android Auto, TurboDog, QDLink, the camera, two media and help views, and `com.iflytek.demo`, which is not installed). It also exports `SystemUIService` without a permission: with the action `com.android.systemui.action.uivisibility` it returns a `com.chery.window.IWindowUiVisibility` binder whose `setUiVisibility` shows or hides each bar for any caller. Not tried yet.
+
 Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
 ## Open questions
