@@ -37,7 +37,7 @@ Tile gradients, sampled near the top and bottom of each image:
 ## Changes made on the unit
 
 ```sh
-adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, 0.6.0, then 0.7.0 to 0.7.2
+adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, 0.6.0, then 0.7.0 to 0.8.0
 adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1 to 1.7.2
 ```
 
@@ -46,6 +46,7 @@ adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1 to 1.7.2
 - The app list uses the launcher's grid position and five columns. Each app is drawn as a launcher tile: an adaptive icon fills the rounded square, any other icon sits on the Yerel Ayarlar gradient. Uygulamaları kapat (Hepsini kapat until 0.7.2) and Kapat are outline buttons like the launcher's popup buttons. From 0.7.2 they grow past 220 dp to keep their text on one line. The red ✕ badge for closing an app stays.
 - The app's own icon is a tile with the Araba Ayarları gradient.
 - 0.7.0 renames the app and its list from Diğer uygulamalar to Kullanıcı Uygulamaları, at the owner's request.
+- 0.8.0 adds uninstalling: a long press on an app opens a popup with Kaldır under its tile, then a dialog asks "… kaldırılsın mı?" with İptal and a red Kaldır. Android then shows its own uninstall confirmation, since only a privileged app may remove another without it.
 - 0.5.0 put a home button above the list button. 0.6.0 replaces both with one round button, styled like the round buttons on the Chery left bar. A tap opens a menu over it with Ana sayfa and Uygulamalar as launcher tiles on the popup colour. A touch anywhere else, or 6 s without one, closes it. The button still drags and keeps its place, and starts at the middle of the right edge, clear of the list's buttons.
 - Ana sayfa shows both side bars again, whoever hid them (0.7.1), and sends the HOME intent, which only the Chery launcher answers.
 - The menu is a second overlay window with `FLAG_NOT_TOUCH_MODAL` and `FLAG_WATCH_OUTSIDE_TOUCH`, so a touch outside it reaches the app underneath and arrives at the menu as `ACTION_OUTSIDE`.

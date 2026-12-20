@@ -18,7 +18,7 @@ Firmware inspected: Chery version `03.09.03`, built 2023-12-18.
 | Storage          | Not encrypted (`ro.crypto.state=unsupported`)                                                                                                      |
 | Partitions       | A/B slots (`ro.build.ab_update=true`, slot `_b` active during the run), among them `system`, `safety_os`, `speech` and a separate `fota` partition |
 | Users            | One user, user 0                                                                                                                                   |
-| Google services  | None: no Play Store (`com.android.vending`) and no Play services (`com.google.android.gms`)                                                        |
+| Google services  | Play services and Services Framework as normal apps, the Play Store in `/system/app` ([Google apps](runs/2026-12-20-google-apps.md))               |
 
 Sources: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md), [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md).
 
