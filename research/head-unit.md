@@ -6,18 +6,19 @@ Firmware inspected: Chery version `03.09.03`, built 2023-12-18.
 
 ## Platform
 
-| Item             | Value                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| SoC platform     | SemiDrive X9 (`ro.board.platform=x9`, `ro.hardware=x9m_ref`)                                |
-| Manufacturer     | `SEMIDRIVE` (`ro.product.manufacturer`)                                                     |
-| Brand            | `yfve`, the same prefix as the supplier's packages (`com.yfve.*`)                           |
-| Model            | `x9 for arm64`                                                                              |
-| Product / device | `chery_t19c`                                                                                |
-| OS flavour       | Android Automotive: `android.hardware.type.automotive`, CarService and vehicle HAL 2.0      |
-| CPU ABIs         | `arm64-v8a`, `armeabi-v7a`, `armeabi`                                                       |
-| Storage          | Not encrypted (`ro.crypto.state=unsupported`)                                               |
-| Users            | One user, user 0                                                                            |
-| Google services  | None: no Play Store (`com.android.vending`) and no Play services (`com.google.android.gms`) |
+| Item             | Value                                                                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC platform     | SemiDrive X9 (`ro.board.platform=x9`, `ro.hardware=x9m_ref`)                                                                                       |
+| Manufacturer     | `SEMIDRIVE` (`ro.product.manufacturer`)                                                                                                            |
+| Brand            | `yfve`, the same prefix as the supplier's packages (`com.yfve.*`)                                                                                  |
+| Model            | `x9 for arm64`                                                                                                                                     |
+| Product / device | `chery_t19c`                                                                                                                                       |
+| OS flavour       | Android Automotive: `android.hardware.type.automotive`, CarService and vehicle HAL 2.0                                                             |
+| CPU ABIs         | `arm64-v8a`, `armeabi-v7a`, `armeabi`                                                                                                              |
+| Storage          | Not encrypted (`ro.crypto.state=unsupported`)                                                                                                      |
+| Partitions       | A/B slots (`ro.build.ab_update=true`, slot `_b` active during the run), among them `system`, `safety_os`, `speech` and a separate `fota` partition |
+| Users            | One user, user 0                                                                                                                                   |
+| Google services  | None: no Play Store (`com.android.vending`) and no Play services (`com.google.android.gms`)                                                        |
 
 Sources: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md), [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md).
 
@@ -158,7 +159,7 @@ Sources: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-an
 
 ## Google Play
 
-No Google package is installed. Play services would need privileged permissions in the system partition (the allowlist is enforced, 433 MB free), and an automotive device gets the Android Automotive catalogue. The package installer works, but the unknown sources screen is a stub, so an app store app needs `REQUEST_INSTALL_PACKAGES` set over ADB.
+No Google package is installed, and no GApps files are in the system image. Play services would need privileged permissions in the system partition (the allowlist is enforced, 433 MB free), and an automotive device gets the Android Automotive catalogue. The package installer works, but the unknown sources screen is a stub, so an app store app needs `REQUEST_INSTALL_PACKAGES` set over ADB.
 
 Source: [2026-12-20 performance and Google Play](runs/2026-12-20-performance-and-play-store.md).
 
