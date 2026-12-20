@@ -11,7 +11,7 @@ JDK="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}"
 rm -rf build && mkdir -p build/gen build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --min-sdk-version 29 --target-sdk-version 29 \
-  --version-code 12 --version-name 0.8.0 --java build/gen -o build/unsigned.apk build/res.zip
+  --version-code 13 --version-name 0.8.1 --java build/gen -o build/unsigned.apk build/res.zip
 "$JDK/bin/javac" -source 8 -target 8 -Xlint:-options -bootclasspath "$JAR" -d build/classes $(find src build/gen -name '*.java')
 "$BT/d8" --min-api 29 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
 (cd build/dex && zip -q ../unsigned.apk classes.dex)
