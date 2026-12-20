@@ -1,83 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <title>omodroid</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1a2f55"/>
-      <stop offset="1" stop-color="#0a1428"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22E4D8"/>
+      <stop offset="1" stop-color="#1677FF"/>
     </linearGradient>
-    <filter id="glow" x="-40%" y="-120%" width="180%" height="340%">
-      <feGaussianBlur stdDeviation="6"/>
-    </filter>
+    <linearGradient id="grille" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+    </linearGradient>
+    <mask id="car" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <g transform="translate(128 126) scale(1.1) translate(-128 -137)">
+      <path fill="#fff" d="M98 66 H158 Q172 66 178 79 L194 114 H202 Q210 114 210 122 V174 Q210 188 196 188 H60 Q46 188 46 174 V122 Q46 114 54 114 H62 L78 79 Q84 66 98 66 Z"/>
+      <rect fill="#fff" x="58" y="178" width="32" height="30" rx="9"/>
+      <rect fill="#fff" x="166" y="178" width="32" height="30" rx="9"/>
+      <path fill="#000" d="M101 80 H155 Q161 80 164 86 L176 112 H80 L92 86 Q95 80 101 80 Z"/>
+      <g stroke="#000" stroke-width="8" stroke-linecap="round" fill="none">
+        <path d="M62 132 L102 142"/>
+        <path d="M194 132 L154 142"/>
+      </g>
+      <path fill="url(#grille)" d="M104 150 H152 Q158 150 160 156 L166 172 Q168 178 162 178 H94 Q88 178 90 172 L96 156 Q98 150 104 150 Z"/>
+      </g>
+    </mask>
   </defs>
-  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#4cc3ff" stroke-width="16" opacity="0.75" filter="url(#glow)">
-      <path d="M100 122 L52 104 L44 114"/>
-      <path d="M100 122 L52 104 L44 114" transform="matrix(-1 0 0 1 256 0)"/>
-    </g>
-    <g stroke="#f4fbff" stroke-width="7">
-      <path d="M100 122 L52 104 L44 114"/>
-      <path d="M100 122 L52 104 L44 114" transform="matrix(-1 0 0 1 256 0)"/>
-    </g>
-    
-  </g>
-  <g>
-    <rect x="95.5" y="137.5" width="5" height="5" transform="rotate(45 98 140)" fill="#8fb4e0" opacity="0.6"/>
-    <rect x="107.5" y="137.5" width="5" height="5" transform="rotate(45 110 140)" fill="#8fb4e0" opacity="0.6"/>
-    <rect x="119.5" y="137.5" width="5" height="5" transform="rotate(45 122 140)" fill="#8fb4e0" opacity="0.6"/>
-    <rect x="131.5" y="137.5" width="5" height="5" transform="rotate(45 134 140)" fill="#8fb4e0" opacity="0.6"/>
-    <rect x="143.5" y="137.5" width="5" height="5" transform="rotate(45 146 140)" fill="#8fb4e0" opacity="0.6"/>
-    <rect x="155.5" y="137.5" width="5" height="5" transform="rotate(45 158 140)" fill="#8fb4e0" opacity="0.6"/>
-    <rect x="89.5" y="149.5" width="5" height="5" transform="rotate(45 92 152)" fill="#8fb4e0" opacity="0.52"/>
-    <rect x="101.5" y="149.5" width="5" height="5" transform="rotate(45 104 152)" fill="#8fb4e0" opacity="0.52"/>
-    <rect x="113.5" y="149.5" width="5" height="5" transform="rotate(45 116 152)" fill="#8fb4e0" opacity="0.52"/>
-    <rect x="125.5" y="149.5" width="5" height="5" transform="rotate(45 128 152)" fill="#8fb4e0" opacity="0.52"/>
-    <rect x="137.5" y="149.5" width="5" height="5" transform="rotate(45 140 152)" fill="#8fb4e0" opacity="0.52"/>
-    <rect x="149.5" y="149.5" width="5" height="5" transform="rotate(45 152 152)" fill="#8fb4e0" opacity="0.52"/>
-    <rect x="161.5" y="149.5" width="5" height="5" transform="rotate(45 164 152)" fill="#8fb4e0" opacity="0.52"/>
-    <rect x="77.5" y="161.5" width="5" height="5" transform="rotate(45 80 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="89.5" y="161.5" width="5" height="5" transform="rotate(45 92 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="101.5" y="161.5" width="5" height="5" transform="rotate(45 104 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="113.5" y="161.5" width="5" height="5" transform="rotate(45 116 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="125.5" y="161.5" width="5" height="5" transform="rotate(45 128 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="137.5" y="161.5" width="5" height="5" transform="rotate(45 140 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="149.5" y="161.5" width="5" height="5" transform="rotate(45 152 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="161.5" y="161.5" width="5" height="5" transform="rotate(45 164 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="173.5" y="161.5" width="5" height="5" transform="rotate(45 176 164)" fill="#8fb4e0" opacity="0.44"/>
-    <rect x="71.5" y="173.5" width="5" height="5" transform="rotate(45 74 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="83.5" y="173.5" width="5" height="5" transform="rotate(45 86 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="95.5" y="173.5" width="5" height="5" transform="rotate(45 98 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="107.5" y="173.5" width="5" height="5" transform="rotate(45 110 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="119.5" y="173.5" width="5" height="5" transform="rotate(45 122 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="131.5" y="173.5" width="5" height="5" transform="rotate(45 134 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="143.5" y="173.5" width="5" height="5" transform="rotate(45 146 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="155.5" y="173.5" width="5" height="5" transform="rotate(45 158 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="167.5" y="173.5" width="5" height="5" transform="rotate(45 170 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="179.5" y="173.5" width="5" height="5" transform="rotate(45 182 176)" fill="#8fb4e0" opacity="0.36"/>
-    <rect x="59.5" y="185.5" width="5" height="5" transform="rotate(45 62 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="71.5" y="185.5" width="5" height="5" transform="rotate(45 74 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="83.5" y="185.5" width="5" height="5" transform="rotate(45 86 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="95.5" y="185.5" width="5" height="5" transform="rotate(45 98 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="107.5" y="185.5" width="5" height="5" transform="rotate(45 110 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="119.5" y="185.5" width="5" height="5" transform="rotate(45 122 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="131.5" y="185.5" width="5" height="5" transform="rotate(45 134 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="143.5" y="185.5" width="5" height="5" transform="rotate(45 146 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="155.5" y="185.5" width="5" height="5" transform="rotate(45 158 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="167.5" y="185.5" width="5" height="5" transform="rotate(45 170 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="179.5" y="185.5" width="5" height="5" transform="rotate(45 182 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="191.5" y="185.5" width="5" height="5" transform="rotate(45 194 188)" fill="#8fb4e0" opacity="0.28"/>
-    <rect x="53.5" y="197.5" width="5" height="5" transform="rotate(45 56 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="65.5" y="197.5" width="5" height="5" transform="rotate(45 68 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="77.5" y="197.5" width="5" height="5" transform="rotate(45 80 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="89.5" y="197.5" width="5" height="5" transform="rotate(45 92 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="101.5" y="197.5" width="5" height="5" transform="rotate(45 104 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="113.5" y="197.5" width="5" height="5" transform="rotate(45 116 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="125.5" y="197.5" width="5" height="5" transform="rotate(45 128 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="137.5" y="197.5" width="5" height="5" transform="rotate(45 140 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="149.5" y="197.5" width="5" height="5" transform="rotate(45 152 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="161.5" y="197.5" width="5" height="5" transform="rotate(45 164 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="173.5" y="197.5" width="5" height="5" transform="rotate(45 176 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="185.5" y="197.5" width="5" height="5" transform="rotate(45 188 200)" fill="#8fb4e0" opacity="0.2"/>
-    <rect x="197.5" y="197.5" width="5" height="5" transform="rotate(45 200 200)" fill="#8fb4e0" opacity="0.2"/>
-  </g>
+  <rect width="256" height="256" rx="56" fill="url(#tile)"/>
+  <rect width="256" height="256" fill="#fff" mask="url(#car)"/>
 </svg>
