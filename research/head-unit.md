@@ -138,7 +138,7 @@ The Chery SystemUI draws its bars as separate windows of type `STATUS_BAR_PANEL`
 
 None of them reports insets. Every app window is 1920 x 720, so the left bar covers the first 235 px of it. Chery apps keep that area empty on their own, while a sideloaded app such as Firefox draws under the bar. A service's display metrics give a width of 1685 px, the screen minus the left bar, but overlay coordinates start at the screen edge.
 
-SystemUI hides both bars only for a fixed list of apps (CarPlay, Android Auto, TurboDog, QDLink, the camera, two media and help views, and `com.iflytek.demo`, which is not installed). It also exports `SystemUIService` without a permission: with the action `com.android.systemui.action.uivisibility` it returns a `com.chery.window.IWindowUiVisibility` binder whose `setUiVisibility` shows or hides each bar for any caller. Not tried yet.
+SystemUI hides both bars only for a fixed list of apps (CarPlay, Android Auto, TurboDog, QDLink, the camera, two media and help views, and `com.iflytek.demo`, which is not installed). It also exports `SystemUIService` without a permission: with the action `com.android.systemui.action.uivisibility` it returns a `com.chery.window.IWindowUiVisibility` binder whose `setUiVisibility` shows or hides each bar for any caller. A test app now uses it to hide both bars while a sideloaded app is in front and to show them again when a system app returns, with usage access granted over ADB to see which app is in front. Source: [2026-12-20 hiding the side bars](runs/2026-12-20-hiding-side-bars.md).
 
 Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
@@ -148,6 +148,5 @@ Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 - Whether a third-party launcher set as home stays the default after a reboot, or the Chery launcher takes the role back.
 - Whether CarService honours the `distractionOptimized` flag of a sideloaded app on this `userdebug` build.
 - Whether an overlay app started by `BOOT_COMPLETED` comes up every time the car starts.
-- How to keep the left bar from covering sideloaded apps without breaking the Chery apps' layout.
 - What `com.chery.icm` does.
 - Whether ADB over TCP stays on after the car is switched off and on again.
