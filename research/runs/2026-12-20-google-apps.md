@@ -83,7 +83,14 @@ Apps come from Aurora Store instead, an open source Google Play client:
 - Signer CN=Rahul Patel, certificate SHA-256 `4c626157…41aa280f`, which matches the fingerprint in the project's README.
 - `adb install`, then `appops set com.aurora.store REQUEST_INSTALL_PACKAGES allow`. Each install shows Android's own confirmation.
 
+## Installing YouTube with Aurora
+
+- With Aurora's own device profile, which reports the automotive feature, YouTube's page showed version 0 and "no version of this app for this device".
+- With the Google Pixel Tablet profile (Android 13), Aurora downloaded YouTube 21.50.522 as a base APK and three splits (arm64, Turkish, xhdpi). Android's installer stopped with "Parse error when parsing manifest": the base declares `minSdkVersion` 32.
+- With the Xiaomi Mi A1 profile (Android 10) and a new anonymous login, Aurora downloaded the same version code with a different base (69.8 MB, xxhdpi split) that declares `minSdkVersion` 29. The installer still stopped with the same message. The log lines before it were not read before the connection dropped.
+- Aurora draws its phone layout at the unit's 160 dpi, so its text and buttons look much smaller than the launcher's. It has no size setting.
+
 ## Not tested yet
 
-- Whether Aurora's default device profile, which reports the automotive feature, lists phone apps, or a phone profile from its spoof settings is needed.
+- Why the Android 10 build of YouTube fails to parse. Next: pull the four APKs from Aurora's cache and run `adb install-multiple`, which reports the package manager's own error.
 - Whether Google Maps and YouTube for phones run on the unit.

@@ -18,6 +18,7 @@ Notes from inspecting the Omoda 5 (2023) head unit over ADB. This folder is not 
 | 2026-12-20 | [Launcher look for our apps](runs/2026-12-20-launcher-look.md)               |
 | 2026-12-20 | [Video in the browser](runs/2026-12-20-browser-video.md)                     |
 | 2026-12-20 | [Google apps](runs/2026-12-20-google-apps.md)                                |
+| 2026-12-20 | [Compiled code](runs/2026-12-20-compiled-code.md)                            |
 
 ## Private data stays out
 
