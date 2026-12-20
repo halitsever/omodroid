@@ -16,7 +16,7 @@ adb shell cmd package compile -m speed -f com.halitsever.exhaustsound
 1.2.0 reads speed from GPS and asks for no car permission. `install -g` grants its location permission before the package-replaced broadcast restarts the service:
 
 ```sh
-adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0, later 1.3.0, 1.4.0 and 1.4.1
+adb install -r -g exhaust-sound.apk    # com.halitsever.exhaustsound 1.2.0, later 1.3.0 to 1.6.0
 ```
 
 1.2.1 was a one-off probe build that logged which vehicle properties the app may read, then 1.3.0 removed the probe.
@@ -155,8 +155,27 @@ The V8 is synthesized like the four, with no recordings:
 - The two banks have pipes tuned to 88 and 101 Hz, the second 1.6 ms later and a little quieter. That asymmetry is what turns even overall firing into the burble. In the preview's idle, energy at the cycle's harmonics between the firing harmonics is 27% of the firing harmonics, against 5% for the four.
 - Idle at 650 rpm, a lower filter, a turbo whoosh that spools up with throttle and revs, clusters of crackles on a closed throttle, and a 60 ms ignition cut with a bark on full-throttle upshifts, like a dual-clutch box.
 
+### A recorded engine (1.6.0)
+
+The owner asked for the sound of an RS6 from a short demo clip (18.5 s), and its publisher allowed the use. The clip stays inside the app on the unit and is not in this repo. It is one drive, not a set of steady loops: a pull-away at 1,200 to 1,900 rpm, a full-throttle run from 3,500 to 6,600 rpm, a slow fall on a closed throttle down to 3,900 rpm, then about three seconds of idle near 900 rpm.
+
+Preparing it, off the unit:
+
+- The audio track becomes 44.1 kHz mono. The idle part is brought to a steady level, since the clip fades out there.
+- The revs are measured every 10 ms by fitting a comb of half-order harmonics to the spectrum (a cross-plane V8 shows lines every half order, strongest at order 4, the firing frequency), with a 9-frame median against octave slips. The results go into an index of sample position and rpm for each of the three parts.
+
+Playing it, in `RecordedEngine`:
+
+- Three voices, one each for the full-throttle, overrun and idle parts, mixed by the virtual engine's load and revs. Below 2,400 rpm, coasting uses the idle part pitched up, since the overrun part starts near 3,900 rpm.
+- Every 23 ms each voice reads a 46 ms grain from where the recording's revs match the wanted revs, resampled to the exact revs, and overlaps it by half under a Hann window. A voice plays on through the recording until the spot drifts 6% further from the wanted revs than the best match, then jumps to one of the closest matches at random, so a steady speed does not loop the same few milliseconds.
+- Resampling is kept between 0.55 and 1.8 times. The full-throttle part has no revs between 1,700 and 3,500 rpm, so that range is the pull-away pitched up or the run pitched down.
+- A third profile button, RS6, picks it. The synthesized profiles stay, and the V8 stands in if the recording cannot be read.
+
+In the preview drive the heard pitch matched the virtual revs within a few percent at idle and from 3,000 rpm up.
+
 ## Not tested yet
 
+- How the recorded RS6 sounds in the car, especially between 1,700 and 3,500 rpm.
 - GPS speed on the road, and so how the virtual gearbox sounds while driving.
 - How the V8 profile sounds through the car's speakers.
 - How many starts and stops 1.3.0 needs to learn the forward axis, and how well the accelerometer then tracks GPS (the app logs the slope and correlation once a minute).

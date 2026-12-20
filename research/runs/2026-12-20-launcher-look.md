@@ -37,17 +37,17 @@ Tile gradients, sampled near the top and bottom of each image:
 ## Changes made on the unit
 
 ```sh
-adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, 0.6.0, then 0.7.0
-adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1
+adb install -r omodroid-overlay.apk    # overlay test app 0.5.0, 0.6.0, then 0.7.0 to 0.7.2
+adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1 to 1.5.1
 ```
 
 ### Overlay test app
 
-- The app list uses the launcher's grid position and five columns. Each app is drawn as a launcher tile: an adaptive icon fills the rounded square, any other icon sits on the Yerel Ayarlar gradient. Hepsini kapat and Kapat are outline buttons like the launcher's popup buttons. The red ✕ badge for closing an app stays.
+- The app list uses the launcher's grid position and five columns. Each app is drawn as a launcher tile: an adaptive icon fills the rounded square, any other icon sits on the Yerel Ayarlar gradient. Uygulamaları kapat (Hepsini kapat until 0.7.2) and Kapat are outline buttons like the launcher's popup buttons. From 0.7.2 they grow past 220 dp to keep their text on one line. The red ✕ badge for closing an app stays.
 - The app's own icon is a tile with the Araba Ayarları gradient.
 - 0.7.0 renames the app and its list from Diğer uygulamalar to Kullanıcı Uygulamaları, at the owner's request.
 - 0.5.0 put a home button above the list button. 0.6.0 replaces both with one round button, styled like the round buttons on the Chery left bar. A tap opens a menu over it with Ana sayfa and Uygulamalar as launcher tiles on the popup colour. A touch anywhere else, or 6 s without one, closes it. The button still drags and keeps its place, and starts at the middle of the right edge, clear of the list's buttons.
-- Ana sayfa shows the side bars again and sends the HOME intent, which only the Chery launcher answers.
+- Ana sayfa shows both side bars again, whoever hid them (0.7.1), and sends the HOME intent, which only the Chery launcher answers.
 - The menu is a second overlay window with `FLAG_NOT_TOUCH_MODAL` and `FLAG_WATCH_OUTSIDE_TOUCH`, so a touch outside it reaches the app underneath and arrives at the menu as `ACTION_OUTSIDE`.
 
 ### Background
@@ -59,6 +59,8 @@ adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1
 - The on/off switch is a launcher tile with the exhaust glyph: the Sistem Güncellemesi gradient when on, Yerel Ayarlar when off, with "Egzoz sesi açık" or "kapalı" under it at 36 sp.
 - Beside it: the speed at 96 sp, and the engine speed and virtual gear below it, or a note while GPS has no fix.
 - The app icon is the same orange tile.
+- 1.5.0 hides the left bar while the app is in front and shows it again when it leaves, through the same SystemUI binder as the overlay. Hiding sets the bar's view to `GONE` and its window's width to 0, so the app's window takes the full 1,920 px.
+- With the left bar gone, the launcher picture's lit planet edge, drawn to sit under the bar at about 140 to 280 px, looked like a bar still on screen. 1.5.1 draws the picture from 300 px in, cropped to fill the screen.
 
 ## Results
 
@@ -68,4 +70,5 @@ adb install -r -g exhaust-sound.apk    # Egzoz Sesi 1.2.0, then 1.4.1
 
 ## Not tested yet
 
+- The cropped background and the wider outline buttons as seen on the unit.
 - The 0.6.0 menu, the restyled app list, the borrowed background and the Egzoz Sesi screen as seen on the unit.
