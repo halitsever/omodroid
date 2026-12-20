@@ -145,6 +145,18 @@ SystemUI hides both bars only for a fixed list of apps (CarPlay, Android Auto, T
 
 Source: [2026-12-20 overlay prototype](runs/2026-12-20-overlay-prototype.md).
 
+## Vehicle data and audio for apps
+
+| Item              | Value                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| Speed             | `PERF_VEHICLE_SPEED`, behind `CAR_SPEED` (`dangerous`), which `pm grant` sets over ADB                 |
+| Engine speed      | `ENGINE_RPM`, behind `CAR_ENGINE_DETAILED` (`signature\|privileged`): not readable for sideloaded apps |
+| Gear and ignition | `GEAR_SELECTION`, `CURRENT_GEAR`, `IGNITION_STATE`, behind `CAR_POWERTRAIN` (`normal`)                 |
+| Car library       | `android.car.jar` on the boot classpath, not a declared shared library                                 |
+| Audio             | `CarAudioService` with dynamic routing; media plays on `bus0_media_out`                                |
+
+Source: [2026-12-20 exhaust sound](runs/2026-12-20-exhaust-sound.md).
+
 ## Performance
 
 | Item             | Value                                                                                                   |

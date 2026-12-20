@@ -14,6 +14,7 @@ Notes from inspecting the Omoda 5 (2023) head unit over ADB. This folder is not 
 | 2026-12-20 | [Performance and Google Play](runs/2026-12-20-performance-and-play-store.md) |
 | 2026-12-20 | [Speed tweaks](runs/2026-12-20-speed-tweaks.md)                              |
 | 2026-12-20 | [Closing apps from the list](runs/2026-12-20-closing-apps.md)                |
+| 2026-12-20 | [Exhaust sound through the cabin speakers](runs/2026-12-20-exhaust-sound.md) |
 
 ## Private data stays out
 
