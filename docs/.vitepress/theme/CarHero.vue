@@ -35,17 +35,19 @@ function choose(i: number) {
 </script>
 
 <template>
-  <figure class="viewport" :class="{ ready }">
-    <div ref="stage" class="stage" role="img" aria-label="Three-dimensional drawing of an Omoda 5 (2023) with its length, wheelbase, width and height in millimetres">
+  <figure class="car-card" :class="{ ready }">
+    <div ref="stage" class="stage" role="img" aria-label="Three-dimensional Omoda 5 (2023) drawn by the project, turning slowly">
       <p v-if="unsupported" class="unsupported">This drawing needs WebGL, which this browser has turned off.</p>
     </div>
     <figcaption>
-      <span>Omoda 5 (2023) drawn in code from Chery's published dimensions, in millimetres. Not a photo or a scan. Drag to turn it.</span>
-      <span class="paints" role="group" aria-label="Paint">
-        <button v-for="(p, i) in paints" :key="p.label" type="button" :aria-pressed="paint === i" @click="choose(i)">
-          <span class="chip" :style="{ background: p.css }" aria-hidden="true"></span>{{ p.label }}
-        </button>
-      </span>
+      <span class="car-name">Omoda 5 (2023)</span>
+      <span class="car-size">4400 × 1830 × 1588 mm, drawn in code</span>
     </figcaption>
+    <span class="hint" aria-hidden="true">Drag to turn</span>
+    <span class="paints" role="group" aria-label="Paint">
+      <button v-for="(p, i) in paints" :key="p.label" type="button" class="swatch" :style="{ background: p.css }" :title="p.label" :aria-pressed="paint === i" @click="choose(i)">
+        <span class="sr">{{ p.label }}</span>
+      </button>
+    </span>
   </figure>
 </template>

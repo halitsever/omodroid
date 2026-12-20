@@ -2,7 +2,6 @@
 title: "Omoda 5 Launcher: Planned Android Home Screen"
 titleTemplate: false
 description: Omodroid is a planned open source launcher and overlay for the Omoda 5 (2023) head unit. What is known, what is not, and how to follow the first release.
-sheet: 5
 faq:
   - q: Can I install an Omoda 5 launcher today?
     a: Not the launcher. It has no code or release yet. Two prototype apps from the project's research, an app tray and a wallpaper app, can be installed today from a computer over Wi-Fi; the install guide on this site shows how.

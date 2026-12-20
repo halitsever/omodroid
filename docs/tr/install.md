@@ -2,7 +2,6 @@
 title: Omoda 5 multimedya ekranına omodroid uygulamalarını kurma
 description: omodroid'in uygulama tepsisini ve duvar kağıdı uygulamasını Omoda 5 (2023) multimedya ekranına Windows, macOS ya da Linux bir bilgisayardan Wi-Fi ile kurma ve kaldırma adımları.
 lang: tr
-sheet: 2
 ---
 
 # Omoda 5 multimedya ekranına omodroid uygulamalarını kurma

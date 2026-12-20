@@ -1,7 +1,6 @@
 ---
 title: What is an Android car launcher?
 description: "What an Android car launcher and an overlay are on an Android head unit, how they differ from Android Auto, and where the planned Omodroid project fits."
-sheet: 4
 ---
 
 # What is an Android car launcher?

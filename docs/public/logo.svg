@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>omodroid</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22E4D8"/>
+      <stop offset="1" stop-color="#1677FF"/>
+    </linearGradient>
+    <mask id="car" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <g transform="translate(128 128) scale(1.08) translate(-128 -132)">
+        <path fill="#fff" d="M96 62 Q128 56 160 62 Q172 64 176 76 L188 112 Q206 114 208 132 V176 Q208 188 196 188 H60 Q48 188 48 176 V132 Q50 114 68 112 L80 76 Q84 64 96 62 Z"/>
+        <rect fill="#fff" x="58" y="178" width="30" height="28" rx="9"/>
+        <rect fill="#fff" x="168" y="178" width="30" height="28" rx="9"/>
+        <path fill="#fff" fill-opacity="0.6" d="M60 108 L48 109 Q40 110 40 118 Q40 124 47 124 L58 122 Z"/>
+        <path fill="#fff" fill-opacity="0.6" d="M60 108 L48 109 Q40 110 40 118 Q40 124 47 124 L58 122 Z" transform="matrix(-1 0 0 1 256 0)"/>
+        <path fill="#000" d="M101 75 Q128 70 155 75 Q162 76 165 84 L173 108 Q128 114 83 108 L91 84 Q94 76 101 75 Z"/>
+        <path fill="#000" d="M58 142 Q58 131 71 132 Q89 134 101 143 Q92 152 73 152 Q58 153 58 142 Z"/>
+        <path fill="#000" d="M58 142 Q58 131 71 132 Q89 134 101 143 Q92 152 73 152 Q58 153 58 142 Z" transform="matrix(-1 0 0 1 256 0)"/>
+        
+      </g>
+    </mask>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#tile)"/>
+  <rect width="256" height="256" fill="#fff" mask="url(#car)"/>
+</svg>

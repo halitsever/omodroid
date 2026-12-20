@@ -8,9 +8,7 @@
     "preview": "vitepress preview"
   },
   "devDependencies": {
-    "@fontsource/barlow": "5.3.0",
-    "@fontsource/barlow-semi-condensed": "5.3.0",
-    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/roboto": "5.3.1",
     "@types/three": "0.187.0",
     "three": "0.187.0",
     "vitepress": "1.6.4"

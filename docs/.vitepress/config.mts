@@ -1,10 +1,11 @@
 import { defineConfig } from "vitepress";
 import { copyFileSync } from "node:fs";
 import { join } from "node:path";
+import { translated } from "./theme/site";
 
 const site = "https://projects.halit.org/omodroid/";
 const repo = "https://github.com/halitsever/omodroid";
-const homeTitle = "Omodroid: planned Android launcher for Omoda 5 head unit";
+const homeTitle = "Omodroid: open source apps for the Omoda 5 head unit";
 const description =
   "Open source apps for the Omoda 5 (2023) head unit: an app tray and a wallpaper app with installers for Windows, macOS and Linux. A launcher and overlay are planned.";
 
@@ -22,13 +23,8 @@ const jsonLd = {
 
 const author = { "@type": "Person", name: "Halit Sever", url: "https://github.com/halitsever" };
 
-/** Pages that exist in both English and Turkish. */
-const pairs: Record<string, { en: string; tr: string }> = {
-  "omoda-5-launcher.md": { en: "omoda-5-launcher", tr: "tr/omoda-5-launcher" },
-  "tr/omoda-5-launcher.md": { en: "omoda-5-launcher", tr: "tr/omoda-5-launcher" },
-  "install.md": { en: "install", tr: "tr/install" },
-  "tr/install.md": { en: "install", tr: "tr/install" },
-};
+/** Each translated page and its Turkish copy point at each other. */
+const pairs = Object.fromEntries(translated.flatMap((name) => [`${name}.md`, `tr/${name}.md`].map((file) => [file, { en: name, tr: `tr/${name}` }])));
 
 /** BlogPosting and breadcrumbs for posts, FAQPage for any page that shows its FAQ. */
 function pageJsonLd(fm: Record<string, any>, url: string) {

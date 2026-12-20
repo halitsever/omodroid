@@ -1,7 +1,6 @@
 ---
 title: Project status and how to contribute
 description: "Where Omodroid stands today: the launcher is planned and two prototype apps can be installed. How to get notified about releases, open a useful issue and send a pull request."
-sheet: 3
 ---
 
 # Project status and how to follow or contribute

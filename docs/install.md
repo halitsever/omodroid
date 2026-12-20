@@ -1,7 +1,6 @@
 ---
 title: Install the omodroid apps on the Omoda 5 head unit
 description: How to install omodroid's app tray and wallpaper app on the Omoda 5 (2023) head unit from a Windows, macOS or Linux computer over Wi-Fi, and how to remove them.
-sheet: 2
 ---
 
 # Install the omodroid apps on the Omoda 5 head unit
