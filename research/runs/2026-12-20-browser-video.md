@@ -34,6 +34,14 @@ adb install arm64_ChromePublic.apk    # org.cromite.cromite 153.0.8010.37
 - To remove it: `adb uninstall org.cromite.cromite`.
 - About 15 minutes later Cromite was removed through Android's uninstall screen, the path the overlay's new Kaldır takes (0.8.0), so that flow ran end to end on the unit.
 
+## 64-bit Firefox
+
+The installed Firefox 151.0.4 runs as 32-bit code (`primaryCpuAbi=armeabi-v7a`) on the 64-bit cores. Mozilla publishes a build per ABI:
+
+- `fenix-151.0.4.multi.android-arm64-v8a.apk` from `archive.mozilla.org/pub/fenix/releases/151.0.4/`, 129,579,659 bytes, SHA-256 `bc75c0496b04eff55121ff08f974ad2f7f9c603ec7d3f376f4e2f3d3e158d11b`.
+- Signed by `CN=Release Engineering, O=Mozilla Corporation`, certificate SHA-256 `a78b62a5165b4494b2fead9e76a280d22d937fee6251aece599446b2ea319b04`, `native-code: 'arm64-v8a'`, version code 2016165786.
+- Downloaded, not installed yet. With the same signer it installs over the 32-bit build as an update and keeps the profile.
+
 ## Not tested yet
 
 - Whether YouTube plays smoothly in Cromite, and whether it takes a hardware decoder (`dumpsys media.resource_manager` while a video plays).
