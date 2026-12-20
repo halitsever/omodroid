@@ -139,3 +139,4 @@ apps/*/build/
 apps/*/*.keystore
 apps/*/*.pem
 apps/exhaust-sound/res/raw/
+apps/dist/

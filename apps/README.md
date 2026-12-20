@@ -19,6 +19,12 @@ adb install -r apps/overlay/build/omodroid-overlay.apk
 
 The overlay needs the overlay and usage access app ops, set over ADB once per install, as the [overlay prototype run](../research/runs/2026-12-20-overlay-prototype.md) describes. Install the exhaust app with `adb install -r -g` so it gets location access.
 
+## Package
+
+`bash apps/package.sh` builds the overlay and wallpaper apps and zips them with the installers in [install/](install/) into `apps/dist/omodroid-apps.zip`, the file a release carries. The exhaust app stays out because its recordings may not be shared. The installers connect over Wi-Fi ADB, check that the unit runs Android 10 with the Chery launcher, install each app the owner says yes to with the app ops it needs, and set up the wallpaper layer below when asked: `install.sh` for macOS and Linux, `install.cmd` (which runs `install.ps1`) for Windows. Users follow the [install guide](https://projects.halit.org/omodroid/install).
+
+`install.sh` has been run against a stand-in adb that answers like the unit; neither installer has been run against the unit itself, and `install.ps1` has not been run on Windows yet.
+
 ## Wallpaper
 
 The Chery launcher draws one of its own two pictures and cannot load a file, so the app replaces both through a runtime resource overlay, the way Chery's own themes in `/vendor/overlay` change it. Android 10 accepts an overlay for another vendor's app only from a system partition or as an update of one there. So `build.sh` also writes `build/omodroid-wallpaper-overlay.apk`, an overlay that changes nothing, to preinstall once; after that the app rebuilds the overlay with the picked picture, signs it with APK Signature Scheme v2 on the unit and installs it as an update. The overlay key, `wallpaper/overlay.key.pem`, stays out of the repo like the test keys: the preinstalled overlay and every update must carry the same one.

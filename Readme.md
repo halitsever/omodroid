@@ -24,11 +24,11 @@ Android launcher and overlay for the Omoda 5 (2023) infotainment head unit<br>
 <img src="https://halitsever-api.vercel.app/api/installation"/>
 </p>
 
-There is no release yet. Install steps will be added together with the first build.
+The prototype apps, an app tray and a wallpaper app, come as one package with installers for Windows, macOS and Linux: download `omodroid-apps.zip` from the [latest release](https://github.com/halitsever/omodroid/releases/latest) and follow the [install guide](https://projects.halit.org/omodroid/install). They are unofficial and tested on one unit only.
 
 ## Installing apps on the Omoda 5 head unit
 
-If you are looking for a way to install apps on the Chery Omoda 5 (2023) infotainment screen: omodroid is a planned Android launcher and overlay for that screen. It is at an early stage and has no release or install guide yet, so it is not a way to install apps on the screen today.
+If you are looking for a way to install apps on the Chery Omoda 5 (2023) infotainment screen: omodroid is a planned Android launcher and overlay for that screen. Its prototype apps install over Wi-Fi ADB from a computer, and the [install guide](https://projects.halit.org/omodroid/install) shows how. The same way works for other APKs: the [research notes](research/head-unit.md) describe the unit.
 
 Watch or star the repository to follow progress, and open an [issue](https://github.com/halitsever/omodroid/issues) for questions or ideas.
 
