@@ -8,6 +8,7 @@ Notes from inspecting the Omoda 5 (2023) head unit over ADB. This folder is not 
 | Date       | Run                                                             |
 | ---------- | --------------------------------------------------------------- |
 | 2026-12-20 | [Read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md) |
+| 2026-12-20 | [Overlay feasibility](runs/2026-12-20-overlay-feasibility.md)   |
 
 ## Private data stays out
 

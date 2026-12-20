@@ -13,12 +13,13 @@ Firmware inspected: Chery version `03.09.03`, built 2023-12-18.
 | Brand            | `yfve`, the same prefix as the supplier's packages (`com.yfve.*`)                           |
 | Model            | `x9 for arm64`                                                                              |
 | Product / device | `chery_t19c`                                                                                |
+| OS flavour       | Android Automotive: `android.hardware.type.automotive`, CarService and vehicle HAL 2.0      |
 | CPU ABIs         | `arm64-v8a`, `armeabi-v7a`, `armeabi`                                                       |
 | Storage          | Not encrypted (`ro.crypto.state=unsupported`)                                               |
 | Users            | One user, user 0                                                                            |
 | Google services  | None: no Play Store (`com.android.vending`) and no Play services (`com.google.android.gms`) |
 
-Source: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md).
+Sources: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md), [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md).
 
 ## Display
 
@@ -59,7 +60,11 @@ Its app grid shows five icons in each of two rows and has two pages. The first p
 
 Most Chery apps, the launcher included, come with two resource overlays under `/vendor/overlay`: `<package>thdoverlay` and `<package>twooverlay` (for example `com.chery.launcherthdoverlay`). What turns one or the other on is not known yet.
 
-Source: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md).
+The grid is fixed in the launcher's code. Each tile starts one named package and activity, and the optional entries (TurboDog navigation, Android Auto, CarPlay, QDLink and the surround view camera) appear or hide according to the car's configuration. The launcher never asks the package manager for installed apps, so a sideloaded app gets no tile, and no setting adds one.
+
+The launcher does more than draw the home screen. It runs as the system user (`android.uid.system`), its `LauncherService` starts services of the Upgrade, HVAC, Media, Settings, ICM and voice assistant apps, and it handles steering wheel buttons. Replacing it as home could stop some of those.
+
+Sources: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md), [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md).
 
 ## Installed packages
 
@@ -103,9 +108,28 @@ ADB without the key check on a TCP port means any device on the same network as 
 
 Source: [2026-12-20 read-only ADB survey](runs/2026-12-20-read-only-adb-survey.md).
 
+## Overlays and driving restrictions
+
+| Item                      | Value                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Overlay permission screen | None: no activity handles `android.settings.action.MANAGE_OVERLAY_PERMISSION` or the app details screen                           |
+| Granting it over ADB      | Expected to work, not tried: the shell holds `MANAGE_APP_OPS_MODES`, which `appops set <package> SYSTEM_ALERT_WINDOW allow` needs |
+| Overlay windows in use    | Yes: the Android Auto projection app keeps a `TYPE_APPLICATION_OVERLAY` window ("Projection Panel")                               |
+| Activity blocking         | On (`mEnableActivityBlocking:true` in CarPackageManagerService)                                                                   |
+| Vehicle signals           | The vehicle HAL exposes `PERF_VEHICLE_SPEED`, `GEAR_SELECTION`, `PARKING_BRAKE_ON` and `IGNITION_STATE`                           |
+| UX restrictions, baseline | Parked and idling: none. Moving: distraction optimization required, all restrictions (`0x1ff`)                                    |
+
+An app can draw over the Chery launcher and other apps once it holds the overlay app op. Since the unit has no settings screen for it, the op has to be set over ADB, once per install.
+
+While the car moves, CarService replaces any activity that is not marked distraction optimized with a blocking screen. An overlay window is not an activity, but every app it opens is still subject to that rule. So a sideloaded browser or video app is expected to open only while the car is parked.
+
+Source: [2026-12-20 overlay feasibility](runs/2026-12-20-overlay-feasibility.md).
+
 ## Open questions
 
 - What selects the `thd` or the `two` overlay of each Chery app.
 - Whether a third-party launcher set as home stays the default after a reboot, or the Chery launcher takes the role back.
+- Whether CarService honours the `distractionOptimized` flag of a sideloaded app on this `userdebug` build.
+- Whether an overlay app started by `BOOT_COMPLETED` comes up every time the car starts.
 - What `com.chery.icm` does.
 - Whether ADB over TCP stays on after the car is switched off and on again.
