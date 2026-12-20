@@ -1,10 +1,10 @@
 # AGENTS.md
 
-omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit, for owners who want to customize it. The repo has no source code yet, only docs, license and CI.
+omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infotainment head unit, for owners who want to customize it. The repo has no source code yet, only docs, head unit research notes, license and CI.
 
 ## Verify a change
 
-- CI (`.github/workflows/ci.yml`) runs one check: `npx -y prettier@3.6.2 --check .`
+- CI (`.github/workflows/ci.yml`) runs two checks: `npx -y prettier@3.6.2 --check .` and `bash scripts/check-private-data.sh`.
 - Prettier reads `.prettierrc` (`printWidth: 180`) and covers Markdown and YAML too. Run `npx -y prettier@3.6.2 --write <file>` on every file you add or edit before pushing.
 
 ## Docs site
@@ -12,6 +12,13 @@ omodroid is a planned Android launcher and overlay for the Omoda 5 (2023) infota
 - The project website is a VitePress site in `docs/`, published to https://projects.halit.org/omodroid/ by `.github/workflows/docs.yml`.
 - Build it with `cd docs && npm ci && npm run build`. `npm run dev` starts a local server.
 - The site follows the same rule as the README: it says the project is planned and lists no features, install steps or head unit details.
+
+## Head unit research
+
+- `research/` holds notes from inspecting the head unit over ADB: `head-unit.md` for what is known, `runs/` for one file per session. It is not part of the docs site, so the site rule above still holds.
+- The repo is public. Never write a serial number, VIN, licence plate, MAC address, IMEI, Android ID, display unique ID, IP address, owner-set name or account data into it, in notes, output, screenshots or commit messages. `research/README.md` has the full list.
+- `scripts/check-private-data.sh` catches the common identifier shapes. It cannot recognise a serial number, so read every pasted output before committing.
+- Inspection is read-only unless the owner asks for a change, and each run file states what changed on the unit.
 
 ## Gotchas
 
