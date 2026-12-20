@@ -44,7 +44,14 @@ adb shell dumpsys package com.android.car
 - It does not ask for audio focus, so music keeps playing under it.
 - `tools/Preview.java` in the test app renders a simulated drive to a WAV file on a computer.
 
+## Results
+
+The owner switched the sound on from the list. Read with `dumpsys audio`, `dumpsys media.audio_flinger` and `dumpsys media.audio_policy`:
+
+- The app's `AudioTrack` (`USAGE_MEDIA`) is in state `started`.
+- It plays on the primary mixer output, device `AUDIO_DEVICE_OUT_BUS` with address `bus0_media_out`, which runs at 48 kHz and resamples the 44.1 kHz track. The mixer was out of standby and the track's frame count kept rising.
+- `STREAM_MUSIC` was not muted, and the app logged no errors, so registering for speed, gear and ignition went through.
+
 ## Not tested yet
 
-- Playback on the unit.
-- Speed values while driving.
+- Speed values while driving, and so how the virtual gearbox sounds on the road.
