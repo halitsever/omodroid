@@ -32,6 +32,7 @@ adb install arm64_ChromePublic.apk    # org.cromite.cromite 153.0.8010.37
 - Taken from the project's GitHub release. Its SHA-256 matched the digest GitHub publishes for the asset, the signer is `CN=CromiteOrg` and the minimum SDK is 29.
 - The APK is 324 MB, and the install over the hotspot took about 6.5 minutes.
 - To remove it: `adb uninstall org.cromite.cromite`.
+- About 15 minutes later Cromite was removed through Android's uninstall screen, the path the overlay's new Kaldır takes (0.8.0), so that flow ran end to end on the unit.
 
 ## Not tested yet
 
