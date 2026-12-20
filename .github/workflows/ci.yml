@@ -15,3 +15,9 @@ jobs:
         with:
           node-version: lts/*
       - run: npx -y prettier@3.6.2 --check .
+
+  private-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/check-private-data.sh
