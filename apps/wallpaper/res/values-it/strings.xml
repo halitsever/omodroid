@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sfondo</string>
+    <string name="title">Sfondo</string>
+    <string name="hint_current">Lo sfondo attuale della schermata Home. Scegli un\'immagine per cambiarlo.</string>
+    <string name="hint_drag">Trascina l\'immagine per posizionarla. Tocca l\'immagine per nascondere questo pannello.</string>
+    <string name="dim">Oscuramento</string>
+    <string name="dim_none">No</string>
+    <string name="dim_low">Leggero</string>
+    <string name="dim_high">Forte</string>
+    <string name="pick">Scegli immagine</string>
+    <string name="reset">Predefinito</string>
+    <string name="apply">Applica</string>
+    <string name="busy_load">Apertura dell\'immagine…</string>
+    <string name="busy_prepare">Preparazione…</string>
+    <string name="busy_install">Applicazione…</string>
+    <string name="done">Sfondo cambiato.</string>
+    <string name="reset_done">Ripristinato lo sfondo predefinito.</string>
+    <string name="cancelled">Modifica annullata.</string>
+    <string name="failed">Impossibile applicare: %1$s</string>
+    <string name="load_failed">Impossibile aprire questa immagine.</string>
+    <string name="no_picker">Nessun selettore di file trovato.</string>
+    <string name="setup_missing">Il livello dello sfondo non è installato su questa unità. Va configurato una volta tramite ADB.</string>
+</resources>

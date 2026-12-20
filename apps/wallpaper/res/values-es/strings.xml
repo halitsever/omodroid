@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fondo de pantalla</string>
+    <string name="title">Fondo de pantalla</string>
+    <string name="hint_current">El fondo actual de la pantalla de inicio. Elige una imagen para cambiarlo.</string>
+    <string name="hint_drag">Arrastra la imagen para colocarla. Toca la imagen para ocultar este panel.</string>
+    <string name="dim">Oscurecer</string>
+    <string name="dim_none">No</string>
+    <string name="dim_low">Leve</string>
+    <string name="dim_high">Fuerte</string>
+    <string name="pick">Elegir imagen</string>
+    <string name="reset">Predeterminado</string>
+    <string name="apply">Aplicar</string>
+    <string name="busy_load">Abriendo la imagen…</string>
+    <string name="busy_prepare">Preparando…</string>
+    <string name="busy_install">Aplicando…</string>
+    <string name="done">Fondo de pantalla cambiado.</string>
+    <string name="reset_done">Se restauró el fondo predeterminado.</string>
+    <string name="cancelled">Cambio cancelado.</string>
+    <string name="failed">No se pudo aplicar: %1$s</string>
+    <string name="load_failed">No se pudo abrir esta imagen.</string>
+    <string name="no_picker">No se encontró un selector de archivos.</string>
+    <string name="setup_missing">La capa del fondo no está instalada en esta unidad. Hay que configurarla una vez por ADB.</string>
+</resources>

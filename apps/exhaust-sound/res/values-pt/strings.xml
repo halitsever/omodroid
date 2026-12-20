@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Som do escape</string>
+    <string name="on">Som do escape ligado</string>
+    <string name="off">Som do escape desligado</string>
+    <string name="speed">%1$d km/h</string>
+    <string name="engine">%1$d rpm · %2$dª marcha</string>
+    <string name="engine_off">Som desligado</string>
+    <string name="waiting_gps">Aguardando sinal de GPS</string>
+    <string name="learning">%1$s · o acelerômetro está aprendendo a direção</string>
+    <string name="hint">A velocidade vem do GPS e a aceleração, do acelerômetro. A rotação e a marcha são calculadas a partir delas. O acelerômetro aprende a orientação do carro nas primeiras arrancadas e frenagens. RS6 e M4 são tocados a partir de gravações reais de motor, de acordo com a rotação. O volume acompanha o volume de mídia.</string>
+    <string name="channel_name">Som do escape</string>
+    <string name="notification_title">Som do escape ligado</string>
+</resources>

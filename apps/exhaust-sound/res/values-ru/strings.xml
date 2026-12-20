@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Звук выхлопа</string>
+    <string name="on">Звук выхлопа включён</string>
+    <string name="off">Звук выхлопа выключен</string>
+    <string name="speed">%1$d км/ч</string>
+    <string name="engine">%1$d об/мин · %2$d-я передача</string>
+    <string name="engine_off">Звук выключен</string>
+    <string name="waiting_gps">Ожидание сигнала GPS</string>
+    <string name="learning">%1$s · акселерометр определяет направление</string>
+    <string name="hint">Скорость берётся из GPS, ускорение из акселерометра. Обороты и передача рассчитываются по ним. Акселерометр определяет положение автомобиля за первые несколько разгонов и торможений. RS6 и M4 воспроизводятся из настоящих записей двигателя в зависимости от оборотов. Громкость меняется вместе с громкостью мультимедиа.</string>
+    <string name="channel_name">Звук выхлопа</string>
+    <string name="notification_title">Звук выхлопа включён</string>
+</resources>

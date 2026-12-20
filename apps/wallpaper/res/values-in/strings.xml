@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wallpaper</string>
+    <string name="title">Wallpaper</string>
+    <string name="hint_current">Wallpaper layar utama saat ini. Pilih gambar untuk menggantinya.</string>
+    <string name="hint_drag">Seret gambar untuk menempatkannya. Ketuk gambar untuk menyembunyikan panel ini.</string>
+    <string name="dim">Redupkan</string>
+    <string name="dim_none">Tidak</string>
+    <string name="dim_low">Sedikit</string>
+    <string name="dim_high">Banyak</string>
+    <string name="pick">Pilih gambar</string>
+    <string name="reset">Default</string>
+    <string name="apply">Terapkan</string>
+    <string name="busy_load">Membuka gambar…</string>
+    <string name="busy_prepare">Menyiapkan…</string>
+    <string name="busy_install">Menerapkan…</string>
+    <string name="done">Wallpaper diganti.</string>
+    <string name="reset_done">Kembali ke wallpaper default.</string>
+    <string name="cancelled">Perubahan dibatalkan.</string>
+    <string name="failed">Tidak dapat diterapkan: %1$s</string>
+    <string name="load_failed">Gambar ini tidak dapat dibuka.</string>
+    <string name="no_picker">Pemilih file tidak ditemukan.</string>
+    <string name="setup_missing">Lapisan wallpaper belum terpasang di unit ini. Perlu disiapkan sekali lewat ADB.</string>
+</resources>

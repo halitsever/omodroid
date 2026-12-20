@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Suara Knalpot</string>
+    <string name="on">Suara knalpot aktif</string>
+    <string name="off">Suara knalpot mati</string>
+    <string name="speed">%1$d km/jam</string>
+    <string name="engine">%1$d rpm · gigi %2$d</string>
+    <string name="engine_off">Suara mati</string>
+    <string name="waiting_gps">Menunggu sinyal GPS</string>
+    <string name="learning">%1$s · akselerometer sedang mempelajari arah</string>
+    <string name="hint">Kecepatan berasal dari GPS dan percepatan dari akselerometer. Putaran mesin dan gigi dihitung dari keduanya. Akselerometer mempelajari arah mobil pada beberapa kali mulai jalan dan pengereman pertama. RS6 dan M4 diputar dari rekaman mesin asli sesuai putaran. Volume mengikuti volume media.</string>
+    <string name="channel_name">Suara knalpot</string>
+    <string name="notification_title">Suara knalpot aktif</string>
+</resources>

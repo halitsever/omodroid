@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">วอลเปเปอร์</string>
+    <string name="title">วอลเปเปอร์</string>
+    <string name="hint_current">วอลเปเปอร์ปัจจุบันของหน้าจอหลัก เลือกรูปภาพเพื่อเปลี่ยน</string>
+    <string name="hint_drag">ลากรูปภาพเพื่อจัดตำแหน่ง แตะรูปภาพเพื่อซ่อนแผงนี้</string>
+    <string name="dim">ลดความสว่าง</string>
+    <string name="dim_none">ไม่มี</string>
+    <string name="dim_low">น้อย</string>
+    <string name="dim_high">มาก</string>
+    <string name="pick">เลือกรูปภาพ</string>
+    <string name="reset">ค่าเริ่มต้น</string>
+    <string name="apply">ใช้</string>
+    <string name="busy_load">กำลังเปิดรูปภาพ…</string>
+    <string name="busy_prepare">กำลังเตรียม…</string>
+    <string name="busy_install">กำลังใช้…</string>
+    <string name="done">เปลี่ยนวอลเปเปอร์แล้ว</string>
+    <string name="reset_done">กลับไปใช้วอลเปเปอร์เริ่มต้นแล้ว</string>
+    <string name="cancelled">ยกเลิกการเปลี่ยนแปลงแล้ว</string>
+    <string name="failed">ใช้ไม่ได้: %1$s</string>
+    <string name="load_failed">เปิดรูปภาพนี้ไม่ได้</string>
+    <string name="no_picker">ไม่พบตัวเลือกไฟล์</string>
+    <string name="setup_missing">ยังไม่ได้ติดตั้งเลเยอร์วอลเปเปอร์ในเครื่องนี้ ต้องตั้งค่าผ่าน ADB หนึ่งครั้ง</string>
+</resources>

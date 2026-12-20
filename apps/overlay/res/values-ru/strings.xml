@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Приложения пользователя</string>
+    <string name="close">Закрыть</string>
+    <string name="home">Главная</string>
+    <string name="apps_short">Приложения</string>
+    <string name="menu">Меню быстрого доступа</string>
+    <string name="close_all">Закрыть приложения</string>
+    <string name="close_app">Закрыть %1$s</string>
+    <string name="closed_one">Приложение %1$s закрыто</string>
+    <string name="closed_all">Приложения закрыты</string>
+    <string name="empty">Других приложений нет</string>
+    <string name="launch_failed">Не удалось открыть приложение</string>
+    <string name="uninstall">Удалить</string>
+    <string name="cancel">Отмена</string>
+    <string name="uninstall_title">Удалить %1$s?</string>
+    <string name="uninstall_message">Приложение и его данные будут удалены с этого устройства.</string>
+    <string name="uninstall_failed">Не удалось открыть экран удаления</string>
+    <string name="channel_name">Плавающая кнопка</string>
+    <string name="notification_title">Плавающая кнопка включена</string>
+</resources>

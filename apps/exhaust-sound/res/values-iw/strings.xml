@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">צליל אגזוז</string>
+    <string name="on">צליל האגזוז פועל</string>
+    <string name="off">צליל האגזוז כבוי</string>
+    <string name="speed">%1$d קמ״ש</string>
+    <string name="engine">%1$d סל״ד · הילוך %2$d</string>
+    <string name="engine_off">הצליל כבוי</string>
+    <string name="waiting_gps">ממתין לאות GPS</string>
+    <string name="learning">%1$s · מד התאוצה לומד את הכיוון</string>
+    <string name="hint">המהירות מגיעה מה-GPS והתאוצה ממד התאוצה. הסל״ד וההילוך מחושבים מהם. מד התאוצה לומד את כיוון הרכב בכמה ההאצות והבלימות הראשונות. RS6 ו-M4 מושמעים מהקלטות אמיתיות של מנוע, לפי הסל״ד. עוצמת הקול משתנה יחד עם עוצמת המדיה.</string>
+    <string name="channel_name">צליל אגזוז</string>
+    <string name="notification_title">צליל האגזוז פועל</string>
+</resources>

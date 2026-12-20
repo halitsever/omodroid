@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Suono di scarico</string>
+    <string name="on">Suono di scarico attivo</string>
+    <string name="off">Suono di scarico spento</string>
+    <string name="speed">%1$d km/h</string>
+    <string name="engine">%1$d giri · %2$dª marcia</string>
+    <string name="engine_off">Audio spento</string>
+    <string name="waiting_gps">In attesa del segnale GPS</string>
+    <string name="learning">%1$s · l\'accelerometro sta imparando l\'orientamento</string>
+    <string name="hint">La velocità arriva dal GPS e l\'accelerazione dall\'accelerometro. Giri e marcia vengono calcolati da questi dati. L\'accelerometro impara l\'orientamento dell\'auto nelle prime partenze e frenate. RS6 e M4 vengono riprodotti da registrazioni reali del motore, in base ai giri. Il volume segue quello dei contenuti multimediali.</string>
+    <string name="channel_name">Suono di scarico</string>
+    <string name="notification_title">Suono di scarico attivo</string>
+</resources>

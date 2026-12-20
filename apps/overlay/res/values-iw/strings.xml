@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">אפליקציות משתמש</string>
+    <string name="close">סגירה</string>
+    <string name="home">בית</string>
+    <string name="apps_short">אפליקציות</string>
+    <string name="menu">תפריט קיצורים</string>
+    <string name="close_all">סגירת האפליקציות</string>
+    <string name="close_app">סגירת %1$s</string>
+    <string name="closed_one">האפליקציה %1$s נסגרה</string>
+    <string name="closed_all">האפליקציות נסגרו</string>
+    <string name="empty">אין אפליקציות נוספות</string>
+    <string name="launch_failed">לא ניתן לפתוח את האפליקציה</string>
+    <string name="uninstall">הסרה</string>
+    <string name="cancel">ביטול</string>
+    <string name="uninstall_title">להסיר את %1$s?</string>
+    <string name="uninstall_message">האפליקציה והנתונים שלה יימחקו מהיחידה הזו.</string>
+    <string name="uninstall_failed">לא ניתן לפתוח את מסך ההסרה</string>
+    <string name="channel_name">לחצן צף</string>
+    <string name="notification_title">הלחצן הצף פועל</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Програми користувача</string>
+    <string name="close">Закрити</string>
+    <string name="home">Головна</string>
+    <string name="apps_short">Програми</string>
+    <string name="menu">Меню швидкого доступу</string>
+    <string name="close_all">Закрити програми</string>
+    <string name="close_app">Закрити %1$s</string>
+    <string name="closed_one">Програму %1$s закрито</string>
+    <string name="closed_all">Програми закрито</string>
+    <string name="empty">Інших програм немає</string>
+    <string name="launch_failed">Не вдалося відкрити програму</string>
+    <string name="uninstall">Видалити</string>
+    <string name="cancel">Скасувати</string>
+    <string name="uninstall_title">Видалити %1$s?</string>
+    <string name="uninstall_message">Програму та її дані буде видалено з цього пристрою.</string>
+    <string name="uninstall_failed">Не вдалося відкрити екран видалення</string>
+    <string name="channel_name">Плаваюча кнопка</string>
+    <string name="notification_title">Плаваючу кнопку ввімкнено</string>
+</resources>

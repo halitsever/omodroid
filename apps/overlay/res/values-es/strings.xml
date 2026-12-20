@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Apps del usuario</string>
+    <string name="close">Cerrar</string>
+    <string name="home">Inicio</string>
+    <string name="apps_short">Apps</string>
+    <string name="menu">Menú de accesos directos</string>
+    <string name="close_all">Cerrar apps</string>
+    <string name="close_app">Cerrar %1$s</string>
+    <string name="closed_one">Se cerró %1$s</string>
+    <string name="closed_all">Se cerraron las apps</string>
+    <string name="empty">No hay otras apps</string>
+    <string name="launch_failed">No se pudo abrir la app</string>
+    <string name="uninstall">Desinstalar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="uninstall_title">¿Desinstalar %1$s?</string>
+    <string name="uninstall_message">La app y sus datos se borrarán de esta unidad.</string>
+    <string name="uninstall_failed">No se pudo abrir la pantalla de desinstalación</string>
+    <string name="channel_name">Botón flotante</string>
+    <string name="notification_title">Botón flotante activado</string>
+</resources>

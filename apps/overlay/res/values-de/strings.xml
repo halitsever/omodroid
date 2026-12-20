@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Eigene Apps</string>
+    <string name="close">Schließen</string>
+    <string name="home">Startseite</string>
+    <string name="apps_short">Apps</string>
+    <string name="menu">Schnellmenü</string>
+    <string name="close_all">Apps schließen</string>
+    <string name="close_app">%1$s schließen</string>
+    <string name="closed_one">%1$s geschlossen</string>
+    <string name="closed_all">Apps geschlossen</string>
+    <string name="empty">Keine weiteren Apps</string>
+    <string name="launch_failed">App konnte nicht geöffnet werden</string>
+    <string name="uninstall">Deinstallieren</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="uninstall_title">%1$s deinstallieren?</string>
+    <string name="uninstall_message">Die App und ihre Daten werden von diesem Gerät entfernt.</string>
+    <string name="uninstall_failed">Deinstallationsbildschirm konnte nicht geöffnet werden</string>
+    <string name="channel_name">Schwebende Taste</string>
+    <string name="notification_title">Schwebende Taste ist an</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Papel de parede</string>
+    <string name="title">Papel de parede</string>
+    <string name="hint_current">O papel de parede atual da tela inicial. Escolha uma imagem para trocá-lo.</string>
+    <string name="hint_drag">Arraste a imagem para posicioná-la. Toque na imagem para ocultar este painel.</string>
+    <string name="dim">Escurecer</string>
+    <string name="dim_none">Não</string>
+    <string name="dim_low">Leve</string>
+    <string name="dim_high">Forte</string>
+    <string name="pick">Escolher imagem</string>
+    <string name="reset">Padrão</string>
+    <string name="apply">Aplicar</string>
+    <string name="busy_load">Abrindo a imagem…</string>
+    <string name="busy_prepare">Preparando…</string>
+    <string name="busy_install">Aplicando…</string>
+    <string name="done">Papel de parede alterado.</string>
+    <string name="reset_done">Papel de parede padrão restaurado.</string>
+    <string name="cancelled">Alteração cancelada.</string>
+    <string name="failed">Não foi possível aplicar: %1$s</string>
+    <string name="load_failed">Não foi possível abrir esta imagem.</string>
+    <string name="no_picker">Nenhum seletor de arquivos encontrado.</string>
+    <string name="setup_missing">A camada do papel de parede não está instalada nesta unidade. Ela precisa ser configurada uma vez via ADB.</string>
+</resources>

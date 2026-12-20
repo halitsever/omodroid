@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">טפט</string>
+    <string name="title">טפט</string>
+    <string name="hint_current">הטפט הנוכחי של מסך הבית. בחרו תמונה כדי להחליף אותו.</string>
+    <string name="hint_drag">גררו את התמונה כדי למקם אותה. הקישו על התמונה כדי להסתיר את החלונית.</string>
+    <string name="dim">החשכה</string>
+    <string name="dim_none">ללא</string>
+    <string name="dim_low">קל</string>
+    <string name="dim_high">חזק</string>
+    <string name="pick">בחירת תמונה</string>
+    <string name="reset">ברירת מחדל</string>
+    <string name="apply">החלה</string>
+    <string name="busy_load">פותח את התמונה…</string>
+    <string name="busy_prepare">מכין…</string>
+    <string name="busy_install">מחיל…</string>
+    <string name="done">הטפט הוחלף.</string>
+    <string name="reset_done">הטפט חזר לברירת המחדל.</string>
+    <string name="cancelled">השינוי בוטל.</string>
+    <string name="failed">לא ניתן להחיל: %1$s</string>
+    <string name="load_failed">לא ניתן לפתוח את התמונה הזו.</string>
+    <string name="no_picker">לא נמצא בורר קבצים.</string>
+    <string name="setup_missing">שכבת הטפט אינה מותקנת ביחידה הזו. יש להגדיר אותה פעם אחת דרך ADB.</string>
+</resources>

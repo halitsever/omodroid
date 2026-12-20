@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Duvar Kağıdı</string>
-    <string name="title">Duvar kağıdı</string>
-    <string name="hint_current">Ana ekranın şu anki duvar kağıdı. Değiştirmek için bir resim seç.</string>
-    <string name="hint_drag">Resmi sürükleyerek yerleştir. Paneli gizlemek için resme dokun.</string>
-    <string name="dim">Karartma</string>
-    <string name="dim_none">Yok</string>
-    <string name="dim_low">Az</string>
-    <string name="dim_high">Çok</string>
-    <string name="pick">Resim seç</string>
-    <string name="reset">Varsayılan</string>
-    <string name="apply">Uygula</string>
-    <string name="busy_load">Resim açılıyor…</string>
-    <string name="busy_prepare">Hazırlanıyor…</string>
-    <string name="busy_install">Uygulanıyor…</string>
-    <string name="done">Duvar kağıdı değişti.</string>
-    <string name="reset_done">Varsayılan duvar kağıdına dönüldü.</string>
-    <string name="cancelled">Değişiklik iptal edildi.</string>
-    <string name="failed">Uygulanamadı: %1$s</string>
-    <string name="load_failed">Bu resim açılamadı.</string>
-    <string name="no_picker">Dosya seçici bulunamadı.</string>
-    <string name="setup_missing">Duvar kağıdı katmanı bu ünitede kurulu değil. İlk kurulum ADB ile bir kez yapılmalı.</string>
+    <string name="app_name">Wallpaper</string>
+    <string name="title">Wallpaper</string>
+    <string name="hint_current">The home screen\'s current wallpaper. Pick a picture to change it.</string>
+    <string name="hint_drag">Drag the picture to place it. Tap the picture to hide this panel.</string>
+    <string name="dim">Dimming</string>
+    <string name="dim_none">None</string>
+    <string name="dim_low">Light</string>
+    <string name="dim_high">Strong</string>
+    <string name="pick">Pick a picture</string>
+    <string name="reset">Default</string>
+    <string name="apply">Apply</string>
+    <string name="busy_load">Opening the picture…</string>
+    <string name="busy_prepare">Preparing…</string>
+    <string name="busy_install">Applying…</string>
+    <string name="done">Wallpaper changed.</string>
+    <string name="reset_done">Back to the default wallpaper.</string>
+    <string name="cancelled">Change cancelled.</string>
+    <string name="failed">Could not apply: %1$s</string>
+    <string name="load_failed">Could not open this picture.</string>
+    <string name="no_picker">No file picker found.</string>
+    <string name="setup_missing">The wallpaper overlay is not installed on this unit. It has to be set up once over ADB.</string>
 </resources>

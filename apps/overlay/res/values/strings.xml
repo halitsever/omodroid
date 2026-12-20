@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kullanıcı Uygulamaları</string>
-    <string name="close">Kapat</string>
-    <string name="home">Ana sayfa</string>
-    <string name="apps_short">Uygulamalar</string>
-    <string name="menu">Kısayol menüsü</string>
-    <string name="close_all">Uygulamaları kapat</string>
-    <string name="close_app">%1$s uygulamasını kapat</string>
-    <string name="closed_one">%1$s kapatıldı</string>
-    <string name="closed_all">Uygulamalar kapatıldı</string>
-    <string name="empty">Başka uygulama yok</string>
-    <string name="launch_failed">Uygulama açılamadı</string>
-    <string name="uninstall">Kaldır</string>
-    <string name="cancel">İptal</string>
-    <string name="uninstall_title">%1$s kaldırılsın mı?</string>
-    <string name="uninstall_message">Uygulama ve verileri bu üniteden silinir.</string>
-    <string name="uninstall_failed">Kaldırma ekranı açılamadı</string>
-    <string name="channel_name">Yüzen buton</string>
-    <string name="notification_title">Yüzen buton açık</string>
+    <string name="app_name">User Apps</string>
+    <string name="close">Close</string>
+    <string name="home">Home</string>
+    <string name="apps_short">Apps</string>
+    <string name="menu">Shortcut menu</string>
+    <string name="close_all">Close apps</string>
+    <string name="close_app">Close %1$s</string>
+    <string name="closed_one">%1$s closed</string>
+    <string name="closed_all">Apps closed</string>
+    <string name="empty">No other apps</string>
+    <string name="launch_failed">Could not open the app</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="cancel">Cancel</string>
+    <string name="uninstall_title">Uninstall %1$s?</string>
+    <string name="uninstall_message">The app and its data will be removed from this unit.</string>
+    <string name="uninstall_failed">Could not open the uninstall screen</string>
+    <string name="channel_name">Floating button</string>
+    <string name="notification_title">Floating button is on</string>
 </resources>

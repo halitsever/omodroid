@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">الخلفية</string>
+    <string name="title">الخلفية</string>
+    <string name="hint_current">الخلفية الحالية للشاشة الرئيسية. اختر صورة لتغييرها.</string>
+    <string name="hint_drag">اسحب الصورة لوضعها في مكانها. المس الصورة لإخفاء هذه اللوحة.</string>
+    <string name="dim">التعتيم</string>
+    <string name="dim_none">بدون</string>
+    <string name="dim_low">خفيف</string>
+    <string name="dim_high">قوي</string>
+    <string name="pick">اختيار صورة</string>
+    <string name="reset">الافتراضي</string>
+    <string name="apply">تطبيق</string>
+    <string name="busy_load">جارٍ فتح الصورة…</string>
+    <string name="busy_prepare">جارٍ التحضير…</string>
+    <string name="busy_install">جارٍ التطبيق…</string>
+    <string name="done">تم تغيير الخلفية.</string>
+    <string name="reset_done">تمت العودة إلى الخلفية الافتراضية.</string>
+    <string name="cancelled">تم إلغاء التغيير.</string>
+    <string name="failed">تعذّر التطبيق: %1$s</string>
+    <string name="load_failed">تعذّر فتح هذه الصورة.</string>
+    <string name="no_picker">لم يتم العثور على أداة اختيار الملفات.</string>
+    <string name="setup_missing">طبقة الخلفية غير مثبّتة على هذه الوحدة. يجب إعدادها مرة واحدة عبر ADB.</string>
+</resources>

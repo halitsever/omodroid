@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App dell\'utente</string>
+    <string name="close">Chiudi</string>
+    <string name="home">Home</string>
+    <string name="apps_short">App</string>
+    <string name="menu">Menu scorciatoie</string>
+    <string name="close_all">Chiudi app</string>
+    <string name="close_app">Chiudi %1$s</string>
+    <string name="closed_one">%1$s chiusa</string>
+    <string name="closed_all">App chiuse</string>
+    <string name="empty">Nessun\'altra app</string>
+    <string name="launch_failed">Impossibile aprire l\'app</string>
+    <string name="uninstall">Disinstalla</string>
+    <string name="cancel">Annulla</string>
+    <string name="uninstall_title">Disinstallare %1$s?</string>
+    <string name="uninstall_message">L\'app e i suoi dati verranno rimossi da questa unità.</string>
+    <string name="uninstall_failed">Impossibile aprire la schermata di disinstallazione</string>
+    <string name="channel_name">Pulsante mobile</string>
+    <string name="notification_title">Pulsante mobile attivo</string>
+</resources>

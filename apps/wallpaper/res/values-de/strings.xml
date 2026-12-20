@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hintergrundbild</string>
+    <string name="title">Hintergrundbild</string>
+    <string name="hint_current">Das aktuelle Hintergrundbild des Startbildschirms. Wähle ein Bild, um es zu ändern.</string>
+    <string name="hint_drag">Ziehe das Bild, um es zu platzieren. Tippe auf das Bild, um dieses Feld auszublenden.</string>
+    <string name="dim">Abdunkeln</string>
+    <string name="dim_none">Aus</string>
+    <string name="dim_low">Leicht</string>
+    <string name="dim_high">Stark</string>
+    <string name="pick">Bild wählen</string>
+    <string name="reset">Standard</string>
+    <string name="apply">Übernehmen</string>
+    <string name="busy_load">Bild wird geöffnet…</string>
+    <string name="busy_prepare">Wird vorbereitet…</string>
+    <string name="busy_install">Wird übernommen…</string>
+    <string name="done">Hintergrundbild geändert.</string>
+    <string name="reset_done">Standard-Hintergrundbild wiederhergestellt.</string>
+    <string name="cancelled">Änderung abgebrochen.</string>
+    <string name="failed">Konnte nicht übernommen werden: %1$s</string>
+    <string name="load_failed">Dieses Bild konnte nicht geöffnet werden.</string>
+    <string name="no_picker">Keine Dateiauswahl gefunden.</string>
+    <string name="setup_missing">Die Hintergrund-Überlagerung ist auf diesem Gerät nicht installiert. Sie muss einmal per ADB eingerichtet werden.</string>
+</resources>

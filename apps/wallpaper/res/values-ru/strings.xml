@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Обои</string>
+    <string name="title">Обои</string>
+    <string name="hint_current">Текущие обои главного экрана. Выберите изображение, чтобы их сменить.</string>
+    <string name="hint_drag">Перетащите изображение, чтобы его расположить. Коснитесь изображения, чтобы скрыть эту панель.</string>
+    <string name="dim">Затемнение</string>
+    <string name="dim_none">Нет</string>
+    <string name="dim_low">Слабое</string>
+    <string name="dim_high">Сильное</string>
+    <string name="pick">Выбрать изображение</string>
+    <string name="reset">По умолчанию</string>
+    <string name="apply">Применить</string>
+    <string name="busy_load">Открытие изображения…</string>
+    <string name="busy_prepare">Подготовка…</string>
+    <string name="busy_install">Применение…</string>
+    <string name="done">Обои изменены.</string>
+    <string name="reset_done">Восстановлены стандартные обои.</string>
+    <string name="cancelled">Изменение отменено.</string>
+    <string name="failed">Не удалось применить: %1$s</string>
+    <string name="load_failed">Не удалось открыть это изображение.</string>
+    <string name="no_picker">Не найдено средство выбора файлов.</string>
+    <string name="setup_missing">Слой обоев не установлен на этом устройстве. Его нужно один раз настроить через ADB.</string>
+</resources>

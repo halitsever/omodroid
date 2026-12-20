@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Шпалери</string>
+    <string name="title">Шпалери</string>
+    <string name="hint_current">Поточні шпалери головного екрана. Виберіть зображення, щоб їх змінити.</string>
+    <string name="hint_drag">Перетягніть зображення, щоб його розташувати. Торкніться зображення, щоб приховати цю панель.</string>
+    <string name="dim">Затемнення</string>
+    <string name="dim_none">Немає</string>
+    <string name="dim_low">Слабке</string>
+    <string name="dim_high">Сильне</string>
+    <string name="pick">Вибрати зображення</string>
+    <string name="reset">За замовчуванням</string>
+    <string name="apply">Застосувати</string>
+    <string name="busy_load">Відкриття зображення…</string>
+    <string name="busy_prepare">Підготовка…</string>
+    <string name="busy_install">Застосування…</string>
+    <string name="done">Шпалери змінено.</string>
+    <string name="reset_done">Відновлено стандартні шпалери.</string>
+    <string name="cancelled">Зміну скасовано.</string>
+    <string name="failed">Не вдалося застосувати: %1$s</string>
+    <string name="load_failed">Не вдалося відкрити це зображення.</string>
+    <string name="no_picker">Не знайдено засобу вибору файлів.</string>
+    <string name="setup_missing">Шар шпалер не встановлено на цьому пристрої. Його потрібно один раз налаштувати через ADB.</string>
+</resources>

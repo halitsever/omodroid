@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">用户应用</string>
+    <string name="close">关闭</string>
+    <string name="home">主页</string>
+    <string name="apps_short">应用</string>
+    <string name="menu">快捷菜单</string>
+    <string name="close_all">关闭应用</string>
+    <string name="close_app">关闭%1$s</string>
+    <string name="closed_one">已关闭%1$s</string>
+    <string name="closed_all">已关闭应用</string>
+    <string name="empty">没有其他应用</string>
+    <string name="launch_failed">无法打开应用</string>
+    <string name="uninstall">卸载</string>
+    <string name="cancel">取消</string>
+    <string name="uninstall_title">要卸载%1$s吗？</string>
+    <string name="uninstall_message">该应用及其数据将从本机中删除。</string>
+    <string name="uninstall_failed">无法打开卸载界面</string>
+    <string name="channel_name">悬浮按钮</string>
+    <string name="notification_title">悬浮按钮已开启</string>
+</resources>

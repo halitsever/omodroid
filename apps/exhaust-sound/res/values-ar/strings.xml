@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">صوت العادم</string>
+    <string name="on">صوت العادم مفعّل</string>
+    <string name="off">صوت العادم متوقف</string>
+    <string name="speed">%1$d كم/س</string>
+    <string name="engine">%1$d دورة/دقيقة · الغيار %2$d</string>
+    <string name="engine_off">الصوت متوقف</string>
+    <string name="waiting_gps">في انتظار إشارة GPS</string>
+    <string name="learning">%1$s · مقياس التسارع يتعلّم الاتجاه</string>
+    <string name="hint">تأتي السرعة من GPS والتسارع من مقياس التسارع، وتُحسب منهما دورات المحرك والغيار. يتعلّم مقياس التسارع اتجاه السيارة خلال أول بضع انطلاقات وعمليات كبح. يُشغَّل RS6 وM4 من تسجيلات حقيقية للمحرك وفق الدورات. يتغيّر مستوى الصوت مع مستوى صوت الوسائط.</string>
+    <string name="channel_name">صوت العادم</string>
+    <string name="notification_title">صوت العادم مفعّل</string>
+</resources>

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Egzoz Sesi</string>
-    <string name="on">Egzoz sesi açık</string>
-    <string name="off">Egzoz sesi kapalı</string>
-    <string name="speed">%1$d km/s</string>
-    <string name="engine">%1$d devir · %2$d. vites</string>
-    <string name="engine_off">Ses kapalı</string>
-    <string name="waiting_gps">GPS sinyali bekleniyor</string>
-    <string name="learning">%1$s · ivmeölçer yönü öğreniyor</string>
-    <string name="hint">Hız GPS\'ten, hızlanma ivmeölçerden gelir. Devir ve vites bunlardan hesaplanır. İvmeölçer aracın yönünü ilk birkaç kalkış ve frenlemede öğrenir. RS6 ve M4 gerçek motor kayıtlarından, devre göre çalınır. Ses, medya ses düzeyiyle birlikte değişir.</string>
-    <string name="profile_rs6">RS6</string>
-    <string name="profile_m4">M4</string>
-    <string name="channel_name">Egzoz sesi</string>
-    <string name="notification_title">Egzoz sesi açık</string>
+    <string name="app_name">Exhaust Sound</string>
+    <string name="on">Exhaust sound on</string>
+    <string name="off">Exhaust sound off</string>
+    <string name="speed">%1$d km/h</string>
+    <string name="engine">%1$d rpm · gear %2$d</string>
+    <string name="engine_off">Sound off</string>
+    <string name="waiting_gps">Waiting for GPS signal</string>
+    <string name="learning">%1$s · accelerometer is learning its direction</string>
+    <string name="hint">Speed comes from GPS and acceleration from the accelerometer. Revs and gear are worked out from both. The accelerometer learns which way the car faces during the first few starts and stops. RS6 and M4 are played from real engine recordings, following the revs. The volume follows the media volume.</string>
+    <string name="profile_rs6" translatable="false">RS6</string>
+    <string name="profile_m4" translatable="false">M4</string>
+    <string name="channel_name">Exhaust sound</string>
+    <string name="notification_title">Exhaust sound on</string>
 </resources>

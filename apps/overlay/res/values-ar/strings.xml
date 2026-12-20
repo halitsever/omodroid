@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تطبيقات المستخدم</string>
+    <string name="close">إغلاق</string>
+    <string name="home">الرئيسية</string>
+    <string name="apps_short">التطبيقات</string>
+    <string name="menu">قائمة الاختصارات</string>
+    <string name="close_all">إغلاق التطبيقات</string>
+    <string name="close_app">إغلاق %1$s</string>
+    <string name="closed_one">تم إغلاق %1$s</string>
+    <string name="closed_all">تم إغلاق التطبيقات</string>
+    <string name="empty">لا توجد تطبيقات أخرى</string>
+    <string name="launch_failed">تعذّر فتح التطبيق</string>
+    <string name="uninstall">إلغاء التثبيت</string>
+    <string name="cancel">إلغاء</string>
+    <string name="uninstall_title">هل تريد إلغاء تثبيت %1$s؟</string>
+    <string name="uninstall_message">ستتم إزالة التطبيق وبياناته من هذه الوحدة.</string>
+    <string name="uninstall_failed">تعذّر فتح شاشة إلغاء التثبيت</string>
+    <string name="channel_name">الزر العائم</string>
+    <string name="notification_title">الزر العائم مفعّل</string>
+</resources>

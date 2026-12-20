@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">แอปของผู้ใช้</string>
+    <string name="close">ปิด</string>
+    <string name="home">หน้าหลัก</string>
+    <string name="apps_short">แอป</string>
+    <string name="menu">เมนูทางลัด</string>
+    <string name="close_all">ปิดแอป</string>
+    <string name="close_app">ปิด %1$s</string>
+    <string name="closed_one">ปิด %1$s แล้ว</string>
+    <string name="closed_all">ปิดแอปแล้ว</string>
+    <string name="empty">ไม่มีแอปอื่น</string>
+    <string name="launch_failed">เปิดแอปไม่ได้</string>
+    <string name="uninstall">ถอนการติดตั้ง</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="uninstall_title">ถอนการติดตั้ง %1$s ใช่ไหม</string>
+    <string name="uninstall_message">แอปและข้อมูลของแอปจะถูกลบออกจากเครื่องนี้</string>
+    <string name="uninstall_failed">เปิดหน้าจอถอนการติดตั้งไม่ได้</string>
+    <string name="channel_name">ปุ่มลอย</string>
+    <string name="notification_title">ปุ่มลอยเปิดอยู่</string>
+</resources>

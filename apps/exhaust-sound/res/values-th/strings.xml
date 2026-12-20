@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">เสียงท่อไอเสีย</string>
+    <string name="on">เปิดเสียงท่อไอเสีย</string>
+    <string name="off">ปิดเสียงท่อไอเสีย</string>
+    <string name="speed">%1$d กม./ชม.</string>
+    <string name="engine">%1$d รอบ/นาที · เกียร์ %2$d</string>
+    <string name="engine_off">ปิดเสียงอยู่</string>
+    <string name="waiting_gps">กำลังรอสัญญาณ GPS</string>
+    <string name="learning">%1$s · มาตรความเร่งกำลังเรียนรู้ทิศทาง</string>
+    <string name="hint">ความเร็วมาจาก GPS และความเร่งมาจากมาตรความเร่ง รอบเครื่องและเกียร์คำนวณจากทั้งสองค่า มาตรความเร่งจะเรียนรู้ทิศทางของรถในช่วงออกตัวและเบรกไม่กี่ครั้งแรก RS6 และ M4 เล่นจากเสียงเครื่องยนต์จริงตามรอบเครื่อง ระดับเสียงจะเปลี่ยนตามระดับเสียงสื่อ</string>
+    <string name="channel_name">เสียงท่อไอเสีย</string>
+    <string name="notification_title">เปิดเสียงท่อไอเสีย</string>
+</resources>

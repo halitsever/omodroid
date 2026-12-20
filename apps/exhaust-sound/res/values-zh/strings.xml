@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">排气声浪</string>
+    <string name="on">排气声浪已开启</string>
+    <string name="off">排气声浪已关闭</string>
+    <string name="speed">%1$d 公里/小时</string>
+    <string name="engine">%1$d 转/分 · %2$d 挡</string>
+    <string name="engine_off">声音已关闭</string>
+    <string name="waiting_gps">正在等待 GPS 信号</string>
+    <string name="learning">%1$s · 加速度计正在学习方向</string>
+    <string name="hint">车速来自 GPS，加速度来自加速度计，转速和挡位由两者推算。加速度计会在最初几次起步和刹车时学习车辆的朝向。RS6 和 M4 使用真实的发动机录音，随转速播放。音量随媒体音量变化。</string>
+    <string name="channel_name">排气声浪</string>
+    <string name="notification_title">排气声浪已开启</string>
+</resources>

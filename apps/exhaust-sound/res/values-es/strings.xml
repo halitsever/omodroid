@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sonido de escape</string>
+    <string name="on">Sonido de escape activado</string>
+    <string name="off">Sonido de escape desactivado</string>
+    <string name="speed">%1$d km/h</string>
+    <string name="engine">%1$d rpm · %2$dª marcha</string>
+    <string name="engine_off">Sonido apagado</string>
+    <string name="waiting_gps">Esperando señal GPS</string>
+    <string name="learning">%1$s · el acelerómetro está aprendiendo la orientación</string>
+    <string name="hint">La velocidad viene del GPS y la aceleración del acelerómetro. Las revoluciones y la marcha se calculan a partir de ellas. El acelerómetro aprende la orientación del coche en las primeras arrancadas y frenadas. RS6 y M4 se reproducen a partir de grabaciones reales del motor, según las revoluciones. El volumen sigue al volumen multimedia.</string>
+    <string name="channel_name">Sonido de escape</string>
+    <string name="notification_title">Sonido de escape activado</string>
+</resources>

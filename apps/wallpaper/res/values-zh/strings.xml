@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">壁纸</string>
+    <string name="title">壁纸</string>
+    <string name="hint_current">主屏幕当前的壁纸。选择一张图片即可更换。</string>
+    <string name="hint_drag">拖动图片调整位置。轻触图片可隐藏此面板。</string>
+    <string name="dim">调暗</string>
+    <string name="dim_none">无</string>
+    <string name="dim_low">轻度</string>
+    <string name="dim_high">重度</string>
+    <string name="pick">选择图片</string>
+    <string name="reset">默认</string>
+    <string name="apply">应用</string>
+    <string name="busy_load">正在打开图片…</string>
+    <string name="busy_prepare">正在准备…</string>
+    <string name="busy_install">正在应用…</string>
+    <string name="done">壁纸已更换。</string>
+    <string name="reset_done">已恢复默认壁纸。</string>
+    <string name="cancelled">已取消更改。</string>
+    <string name="failed">无法应用：%1$s</string>
+    <string name="load_failed">无法打开这张图片。</string>
+    <string name="no_picker">找不到文件选择器。</string>
+    <string name="setup_missing">本机尚未安装壁纸覆盖层，需要通过 ADB 设置一次。</string>
+</resources>

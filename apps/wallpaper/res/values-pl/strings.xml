@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tapeta</string>
+    <string name="title">Tapeta</string>
+    <string name="hint_current">Obecna tapeta ekranu głównego. Wybierz obraz, aby ją zmienić.</string>
+    <string name="hint_drag">Przeciągnij obraz, aby go ustawić. Dotknij obrazu, aby ukryć ten panel.</string>
+    <string name="dim">Przyciemnienie</string>
+    <string name="dim_none">Brak</string>
+    <string name="dim_low">Lekkie</string>
+    <string name="dim_high">Mocne</string>
+    <string name="pick">Wybierz obraz</string>
+    <string name="reset">Domyślna</string>
+    <string name="apply">Zastosuj</string>
+    <string name="busy_load">Otwieranie obrazu…</string>
+    <string name="busy_prepare">Przygotowywanie…</string>
+    <string name="busy_install">Stosowanie…</string>
+    <string name="done">Tapeta została zmieniona.</string>
+    <string name="reset_done">Przywrócono domyślną tapetę.</string>
+    <string name="cancelled">Zmiana anulowana.</string>
+    <string name="failed">Nie udało się zastosować: %1$s</string>
+    <string name="load_failed">Nie udało się otworzyć tego obrazu.</string>
+    <string name="no_picker">Nie znaleziono wyboru plików.</string>
+    <string name="setup_missing">Nakładka tapety nie jest zainstalowana na tym urządzeniu. Trzeba ją raz skonfigurować przez ADB.</string>
+</resources>

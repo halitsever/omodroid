@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auspuffsound</string>
+    <string name="on">Auspuffsound an</string>
+    <string name="off">Auspuffsound aus</string>
+    <string name="speed">%1$d km/h</string>
+    <string name="engine">%1$d U/min · %2$d. Gang</string>
+    <string name="engine_off">Ton aus</string>
+    <string name="waiting_gps">Warte auf GPS-Signal</string>
+    <string name="learning">%1$s · Beschleunigungssensor lernt die Ausrichtung</string>
+    <string name="hint">Die Geschwindigkeit kommt vom GPS, die Beschleunigung vom Beschleunigungssensor. Drehzahl und Gang werden daraus berechnet. Der Sensor lernt die Ausrichtung des Autos bei den ersten Anfahr- und Bremsvorgängen. RS6 und M4 werden aus echten Motoraufnahmen passend zur Drehzahl abgespielt. Die Lautstärke folgt der Medienlautstärke.</string>
+    <string name="channel_name">Auspuffsound</string>
+    <string name="notification_title">Auspuffsound an</string>
+</resources>

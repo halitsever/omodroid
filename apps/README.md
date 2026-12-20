@@ -1,6 +1,6 @@
 # Head unit apps
 
-Prototype apps from the [head unit research](../research/README.md), built for the Omoda 5 head unit (Android Automotive 10, 1920 x 720, mdpi). All of them copy the look of the Chery launcher.
+Prototype apps from the [head unit research](../research/README.md), built for the Omoda 5 head unit (Android Automotive 10, 1920 x 720, mdpi). All of them copy the look of the Chery launcher. Their text follows the unit's language, in the languages Chery's own apps ship: English (the default), Turkish, German, Spanish, Italian, Polish, Portuguese, Russian, Ukrainian, Arabic, Hebrew, Indonesian, Thai and Chinese. Turkish is the original; the other translations have not been read by native speakers yet.
 
 | App                             | Package                       | What it does                                                                                                                                                                                                           |
 | ------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

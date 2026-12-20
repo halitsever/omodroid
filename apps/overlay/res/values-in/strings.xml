@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aplikasi Pengguna</string>
+    <string name="close">Tutup</string>
+    <string name="home">Beranda</string>
+    <string name="apps_short">Aplikasi</string>
+    <string name="menu">Menu pintasan</string>
+    <string name="close_all">Tutup aplikasi</string>
+    <string name="close_app">Tutup %1$s</string>
+    <string name="closed_one">%1$s ditutup</string>
+    <string name="closed_all">Aplikasi ditutup</string>
+    <string name="empty">Tidak ada aplikasi lain</string>
+    <string name="launch_failed">Aplikasi tidak dapat dibuka</string>
+    <string name="uninstall">Uninstal</string>
+    <string name="cancel">Batal</string>
+    <string name="uninstall_title">Uninstal %1$s?</string>
+    <string name="uninstall_message">Aplikasi dan datanya akan dihapus dari unit ini.</string>
+    <string name="uninstall_failed">Layar uninstal tidak dapat dibuka</string>
+    <string name="channel_name">Tombol mengambang</string>
+    <string name="notification_title">Tombol mengambang aktif</string>
+</resources>

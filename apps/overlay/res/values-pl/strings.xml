@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aplikacje użytkownika</string>
+    <string name="close">Zamknij</string>
+    <string name="home">Ekran główny</string>
+    <string name="apps_short">Aplikacje</string>
+    <string name="menu">Menu skrótów</string>
+    <string name="close_all">Zamknij aplikacje</string>
+    <string name="close_app">Zamknij %1$s</string>
+    <string name="closed_one">Zamknięto %1$s</string>
+    <string name="closed_all">Zamknięto aplikacje</string>
+    <string name="empty">Brak innych aplikacji</string>
+    <string name="launch_failed">Nie udało się otworzyć aplikacji</string>
+    <string name="uninstall">Odinstaluj</string>
+    <string name="cancel">Anuluj</string>
+    <string name="uninstall_title">Odinstalować %1$s?</string>
+    <string name="uninstall_message">Aplikacja i jej dane zostaną usunięte z tego urządzenia.</string>
+    <string name="uninstall_failed">Nie udało się otworzyć ekranu odinstalowania</string>
+    <string name="channel_name">Pływający przycisk</string>
+    <string name="notification_title">Pływający przycisk jest włączony</string>
+</resources>
