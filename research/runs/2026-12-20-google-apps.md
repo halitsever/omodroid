@@ -40,9 +40,26 @@ The copy's MD5 matched. System has 387 MB free after it. Android scans `/system/
 
 To undo: remount, `rm -r /system/app/Phonesky`, restart, then `adb uninstall com.google.android.gms` and `com.google.android.gsf`.
 
+## After the restart
+
+- The unit was back in about 30 seconds. Android lists the Play Store as a system app from `/system/app/Phonesky` with its v1 signature.
+- Play services runs (`com.google.android.gms.persistent`) and has not crashed.
+- The Play Store crashes as it starts: `SecurityException: You either need MANAGE_USERS or CREATE_USERS permission to: query users`. `MANAGE_USERS` is `signature|privileged`, so only an app under `/system/priv-app` can hold it.
+
+## Moving it to priv-app
+
+The unit has `ro.control_privapp_permissions=enforce`: a privileged app that asks for a privileged permission the platform defines, without an allowlist entry, stops the boot. Android 10 checks only permissions whose source package is `android`; the car service's and the Google apps' own permissions are not checked. A script compared each app's requested permissions with `dumpsys package permissions` from the unit and with OpenGApps' `privapp-permissions-google.xml`:
+
+| App                | Privileged platform permissions asked for | Missing from the allowlist |
+| ------------------ | ----------------------------------------- | -------------------------- |
+| Play Store         | 29                                        | 0                          |
+| Play services      | 57                                        | 0                          |
+| Services Framework | 19                                        | 0                          |
+
+The plan, not yet run: put the three apps under `/system/priv-app` with the allowlist, OpenGApps' default permissions and sysconfig files, and `com.google.android.maps.jar` with its permissions file, then restart. A restart that fails stops the system server before Wi-Fi comes up, which would also cut ADB over Wi-Fi, so it waits for a time when the owner is at the car.
+
 ## Not tested yet
 
-- Whether Android accepts the Play Store from the system partition after a restart.
-- Whether Play services runs on this unit. No Google process had started by the end of the run.
+- Whether the Play Store starts from `/system/priv-app`.
 - Signing in. The unit is not Google certified, so the account sign-in may need the device registered on Google's uncertified device page first.
 - Which catalogue the Play Store shows on a device that reports `android.hardware.type.automotive`, and whether Google Maps for phones runs.
