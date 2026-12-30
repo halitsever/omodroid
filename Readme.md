@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src=".github/logo.svg" height="80" width="80" alt="omodroid logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Omodroid">
+<img src="assets/readme-banner.webp" width="100%" alt="Omodroid: prototype Android apps for the Chery Omoda 5 head unit"/>
 
 <p align="center">
 Android launcher and overlay for the Omoda 5 (2023) infotainment head unit<br>
