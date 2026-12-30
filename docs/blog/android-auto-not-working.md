@@ -1,9 +1,10 @@
 ---
-title: "Android Auto Not Working? Fixes That Actually Help"
+title: "Android Auto Not Working? Find the Fix by Symptom"
 titleTemplate: false
-description: "Android Auto not working or not connecting? Check the phone, the USB cable, the car's settings and wireless pairing, step by step from Google's own help pages."
+description: "Android Auto not working, not connecting or dropping out? Pick what goes wrong and get the steps in order, for cable and wireless, from Google and Samsung."
 headline: "Android Auto not working or not connecting: a checklist"
 date: "2026-11-28"
+updated: "2026-12-30"
 keyword: "android auto not working"
 faq:
   [
@@ -16,6 +17,14 @@ faq:
       "a": "Google's troubleshooting page says that if Android Auto worked properly before and no longer does, replacing the USB cable will likely fix it.",
     },
     {
+      "q": "Why does my phone charge but Android Auto does not start?",
+      "a": "The phone may be in charging mode, or the cable or port may not carry data. On a Samsung phone, tap the USB charging notification and choose Transferring files/Android Auto. Then try another port and a short cable.",
+    },
+    {
+      "q": "How do I clear the Android Auto cache?",
+      "a": "On a Samsung phone, open Settings, then Apps, Android Auto, Storage, and tap Clear cache. Names differ a little on other phones.",
+    },
+    {
       "q": "How do I reset Android Auto for one car?",
       "a": "Unplug the phone, open Settings, then Connected devices, Connection preferences, Android Auto, Previously connected cars, open the menu and choose Forget all cars. Then plug the phone in again.",
     },
@@ -26,7 +35,11 @@ faq:
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
-<p class="lead">When Android Auto will not start, the cause is almost always one of four things: the phone, the cable, the car or the wireless pairing. This checklist follows Google's own Android Auto help pages in that order. It contains no car-specific tricks, because those depend on the car maker.</p>
+<p class="lead">Restart the phone and the car's screen first, and with a cable, swap the cable. If that does not help, pick what goes wrong below. The steps come from the help pages of Google and Samsung, with the source next to each one.</p>
+
+<SymptomFinder />
+
+The rest of this page explains the same checks in more detail.
 
 ## 1. Check the phone
 
@@ -35,7 +48,7 @@ Google's [Android Auto requirements page](https://support.google.com/androidauto
 - **Wired:** an Android phone with Android 11.0 or higher and an active data plan. Some phone models are not supported.
 - **Wireless:** a compatible Android phone with an active data plan and 5 GHz Wi-Fi support.
 
-Install the latest Android update and update the Android Auto app from Google Play. Google's [Android Auto setup page](https://support.google.com/androidauto/answer/6348029) says the phone may ask you to update Android Auto the first time you connect. Keep the phone in mobile data range during setup.
+Install the latest Android update. Android Auto is part of the phone, so there is nothing to download, but it still gets updates through the Play Store: search for it there and tap **Update**. Google's [Android Auto setup page](https://support.google.com/androidauto/answer/6348029) says the phone may ask you to update Android Auto the first time you connect. Keep the phone in mobile data range during setup.
 
 ## 2. Check that the car supports it
 
@@ -51,6 +64,8 @@ This is the step Google is most specific about:
 - Use a cable shorter than 1 metre (3 feet).
 - Do not use USB hubs or extension cables.
 - Try the cable that came with your phone. Other cables can work if they meet USB Implementers Forum standards and were certified in the past two years.
+
+If the phone charges and nothing else happens, look at its USB mode. On a Samsung phone, pull down the notifications, tap the USB charging one and choose **Transferring files/Android Auto** ([Samsung's steps](https://www.samsung.com/us/support/troubleshoot/TSG10001557/)).
 
 Plug into the car's USB port that is meant for data. Many cars have charge-only ports, and Chery's own brochures, for example, mark which ports carry data.
 
@@ -79,6 +94,21 @@ The first wireless connection needs a Bluetooth pairing between the phone and th
 
 If wireless keeps failing, check whether your car supports wireless Android Auto at all. Cars that only support the wired version are the reason [wireless adapters](/blog/wireless-android-auto-adapter) exist.
 
+## 7. Clear the cache
+
+[Samsung's page for Galaxy phones](https://www.samsung.com/us/support/troubleshoot/TSG10010535/) lists this right after a restart. Open **Settings**, then **Apps**, **Android Auto**, **Storage**, and tap **Clear cache**. Other Android phones have the same button, sometimes under a slightly different name.
+
+The same page covers a car that connects without sound or calls: in the Bluetooth settings, tap the gear next to the car and turn on **Calls** and **Audio**. If a switch does not stay on, unpair the car and pair it again.
+
+## 8. Voice commands, sound and missing apps
+
+Here Android Auto runs, but one part of it does not.
+
+- **Voice commands:** hold the steering wheel button until you hear the tone. Google says a press that is too short can [close Android Auto](https://support.google.com/androidauto/answer/6348334).
+- **Sound:** some cars keep [separate volume levels](https://support.google.com/androidauto/answer/6348334) for directions, music and voice. The owner's manual shows where to change each one.
+- **A missing app:** Samsung phones put apps you have not used for a while to sleep, and then they [disappear from the car's screen](https://support.google.com/androidauto/answer/10007685). Open the app once on the phone.
+- **Video apps:** they work only while parked, in some cars, with [Android 17 or newer](https://support.google.com/androidauto/answer/19093605).
+
 ## When none of this helps
 
 If the car is on Google's list, the phone meets the requirements and a short, known-good cable does not work, the next step is the car maker or the stereo maker. Google's help pages send aftermarket owners to the manufacturer for firmware, and car owners to the dealer.
@@ -94,6 +124,14 @@ Google's Android Auto requirements page lists Android 11.0 or higher with an act
 ### Why did Android Auto stop working when it worked before?
 
 Google's troubleshooting page says that if Android Auto worked properly before and no longer does, replacing the USB cable will likely fix it.
+
+### Why does my phone charge but Android Auto does not start?
+
+The phone may be in charging mode, or the cable or port may not carry data. On a Samsung phone, tap the USB charging notification and choose Transferring files/Android Auto. Then try another port and a short cable.
+
+### How do I clear the Android Auto cache?
+
+On a Samsung phone, open Settings, then Apps, Android Auto, Storage, and tap Clear cache. Names differ a little on other phones.
 
 ### How do I reset Android Auto for one car?
 

@@ -10,7 +10,7 @@ description: "Guides on Android Auto, Android head units, car launchers, CarPlay
 
 ## [Android Auto not working or not connecting: a checklist](/blog/android-auto-not-working)
 
-Android Auto not working or not connecting? Check the phone, the USB cable, the car's settings and wireless pairing, step by step from Google's own help pages.
+Pick what goes wrong and get the steps in order, for cable and wireless: not starting, dropping out, no sound, voice commands or a missing app.
 
 ## [Android Auto, Android head units and car launchers compared](/blog/android-auto-vs-head-unit)
 
