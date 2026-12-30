@@ -1,80 +1,103 @@
 ---
-title: "Which Cars Support Android Auto? How to Check"
+title: "Android Auto Supported Cars: List by Brand and Year"
 titleTemplate: false
-description: "Which cars support Android Auto? Use Google's official compatibility list, check wired vs wireless with the maker, and confirm your phone and country qualify."
+description: "Pick your brand and model year to see if Google lists it for Android Auto. All 70 brands by first year, plus wireless support, stereos and compatible phones."
 headline: "How to check whether your car supports Android Auto"
 date: "2026-11-28"
+updated: "2026-12-30"
 keyword: "android auto supported cars"
 faq:
   [
     {
-      "q": "Where is the official list of Android Auto cars?",
-      "a": "Google's compatibility page at android.com/auto/compatibility lists car brands and models, and aftermarket stereos.",
+      "q": "How do I know if my car supports Android Auto?",
+      "a": "Find your brand and first model year on Google's list, then confirm it in the spec sheet for your exact model, or look for Android Auto in the car's phone settings. Google's list gives brands and years, not single models or trims.",
     },
     {
-      "q": "Does a car on the list support wireless Android Auto?",
-      "a": "Not necessarily. Google's requirements page says to ask the car manufacturer to confirm wireless support for your model.",
+      "q": "Which cars support wireless Android Auto?",
+      "a": "Google does not publish a list. It says to ask the car manufacturer. The spec sheet for your model year usually says wired, wireless or both.",
     },
-    { "q": "Is Android Auto available in Turkey?", "a": "Google's requirements page includes Turkey in its list of countries where Android Auto is available." },
+    {
+      "q": "Can I add Android Auto to any car?",
+      "a": "Often, by replacing the factory radio with a stereo that supports it. Google lists 30 stereo brands. The stereo has to fit your dashboard and wiring.",
+    },
+    {
+      "q": "Which phones work with Android Auto?",
+      "a": "Phones with Android 11 or higher and an active data plan. Phones with Android Go edition do not work. Wireless also needs 5 GHz Wi-Fi.",
+    },
+    { "q": "Is Android Auto available in Turkey?", "a": "Yes. Google's help page has Turkey in its list of countries where Android Auto is available." },
   ]
 ---
 
 # How to check whether your car supports Android Auto
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-30">30 December 2026</time></p>
 
-<p class="lead">No blog list of Android Auto cars stays correct for long. Google keeps the official list, car makers confirm the details, and your phone and country have to qualify too. This post shows where to look and what each source can and cannot tell you.</p>
+<p class="lead">Android Auto works with over 500 car models, says Google, and most big brands have had it since 2016 to 2018. Pick your brand and year to see what Google's list says.</p>
 
-## Step 1: Google's list
+<CarCheck />
 
-Google's [compatible cars and stereos list](https://www.android.com/auto/compatibility/) is the starting point. It lists car brands with their models and years, plus aftermarket stereos. If your car is there, it supports Android Auto in at least some markets and trims.
+The answers come from Google's [vehicle list](https://www.android.com/auto/compatibility/vehicles/), read on 30 December 2026. The list gives a brand and its first year, not single models.
 
-What the list does not answer:
+## Android Auto cars by first model year
 
-- **Wired or wireless.** Google's requirements page says to ask the car maker to confirm wireless support for your model.
-- **Your trim and market.** Equipment differs between countries and model years.
-- **Brands Google has not listed.** A missing brand is a reason to ask the maker, not proof that the car lacks Android Auto.
+<CarYears />
 
-## Step 2: the maker's own documents
+Google writes these as "Models from 2018+". That means some models of that year have it, and others may have got it later.
 
-The brochure, spec sheet or owner's manual for your exact model year is the best source. Look for "Android Auto" and whether it says wired, wireless or both.
+## Confirm it for your exact car
 
-An example from this site's topic: when this post was written, Google's list did not include Chery or Omoda, while [Chery Australia's OMODA 5 brochure (MY24, January 2025)](https://cherymotor.com.au/sites/default/files/2025-01/OMODA-5-Brochure-MY24-JAN2025.pdf) lists "Apple CarPlay & Android Auto (Wired + Wireless)" as equipment on the OMODA 5 sold in Australia. Both can be true at once; it shows why the maker's document for your market matters. Owners elsewhere should check their own country's brochure or dealer.
+1. **In the car.** With the car parked, open the phone or connection settings on its screen and look for Android Auto.
+2. **On paper.** Search for your model and year with "spec sheet" or "brochure" and look for "Android Auto". Use the document for your own country, because equipment differs.
+3. **With a cable.** Connect the phone with a short data cable and follow the prompts. Google's [setup page](https://support.google.com/androidauto/answer/6348029) has the steps. If nothing starts, use the [Android Auto fix finder](/blog/android-auto-not-working).
 
-## Step 3: your phone
+A car can have it without being on Google's list. Chery and Omoda are missing there, but [Chery Australia's OMODA 5 brochure](https://cherymotor.com.au/sites/default/files/2025-01/OMODA-5-Brochure-MY24-JAN2025.pdf) (MY24, January 2025) lists "Apple CarPlay & Android Auto (Wired + Wireless)".
 
-The car is only half. Google's [Android Auto requirements page](https://support.google.com/androidauto/answer/6348019) lists:
+## Which cars support wireless Android Auto?
 
-- Wired: Android 11.0 or higher with an active data plan. Some phone models are not supported.
-- Wireless: a compatible Android phone with an active data plan and 5 GHz Wi-Fi support.
+Google has no list for this. Its [help page](https://support.google.com/androidauto/answer/6348019) says to ask the car manufacturer. The spec sheet for your model year usually says wired, wireless or both.
 
-## Step 4: your country
+If your car only has the wired kind, a [wireless adapter](/blog/wireless-android-auto-adapter) can take over from the cable.
 
-The same page lists the countries where Android Auto is available, and says most features won't work outside them. The list includes Turkey, for example.
+## If your car doesn't have it
 
-## Step 5: try it
+A new stereo can add Android Auto to an older car. Google's [stereo list](https://www.android.com/auto/compatibility/stereos/) has 30 brands, among them Alpine, Boss Audio Systems, JBL, Jensen, JVC, Kenwood, Pioneer and Sony. Before you buy one, check that it fits your dashboard and wiring.
 
-With the car in park and the screen on, connect with a short data cable. Google's [Android Auto setup page](https://support.google.com/androidauto/answer/6348029) says to follow the prompts on the screen and that the phone may ask you to update Android Auto first. If it does not start, the [Android Auto troubleshooting checklist](/blog/android-auto-not-working) follows Google's steps in order.
+If the car's screen runs Android itself, some apps may run on it without a phone. That is something else, explained in [Android Auto vs a head unit vs a launcher](/blog/android-auto-vs-head-unit).
 
-## If your car does not support it
+## Android Auto compatible phones
 
-- An **aftermarket stereo** that supports Android Auto replaces the factory unit. Google's list includes aftermarket stereos.
-- If the car supports only wired Android Auto, a [wireless adapter](/blog/wireless-android-auto-adapter) can remove the cable.
-- If the car's screen runs Android itself, apps may run on the unit directly. That is a different thing from Android Auto, explained in [Android Auto vs a head unit vs a launcher](/blog/android-auto-vs-head-unit).
+Google's [help page](https://support.google.com/androidauto/answer/6348019) asks for:
+
+| Connection | Phone                                  |
+| ---------- | -------------------------------------- |
+| Cable      | Android 11 or higher, active data plan |
+| Wireless   | The same, plus 5 GHz Wi-Fi             |
+
+Phones with Android Go edition don't work. In the EU, the phone also has to meet extra rules for 5 GHz Wi-Fi in a car. Among Google's own phones, Pixel 3 and newer do.
+
+The same page lists the countries where Android Auto is available, such as the United States, the United Kingdom, India and Turkey. Most features won't work in other countries.
 
 ## FAQ
 
-### Where is the official list of Android Auto cars?
+### How do I know if my car supports Android Auto?
 
-Google's compatibility page at android.com/auto/compatibility lists car brands and models, and aftermarket stereos.
+Find your brand and first model year on Google's list, then confirm it in the spec sheet for your exact model, or look for Android Auto in the car's phone settings. Google's list gives brands and years, not single models or trims.
 
-### Does a car on the list support wireless Android Auto?
+### Which cars support wireless Android Auto?
 
-Not necessarily. Google's requirements page says to ask the car manufacturer to confirm wireless support for your model.
+Google does not publish a list. It says to ask the car manufacturer. The spec sheet for your model year usually says wired, wireless or both.
+
+### Can I add Android Auto to any car?
+
+Often, by replacing the factory radio with a stereo that supports it. Google lists 30 stereo brands. The stereo has to fit your dashboard and wiring.
+
+### Which phones work with Android Auto?
+
+Phones with Android 11 or higher and an active data plan. Phones with Android Go edition do not work. Wireless also needs 5 GHz Wi-Fi.
 
 ### Is Android Auto available in Turkey?
 
-Google's requirements page includes Turkey in its list of countries where Android Auto is available.
+Yes. Google's help page has Turkey in its list of countries where Android Auto is available.
 
 ## Related posts
 

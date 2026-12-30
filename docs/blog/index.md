@@ -30,7 +30,7 @@ Wireless Android Auto adapters explained: what they do, what your phone and car 
 
 ## [How to check whether your car supports Android Auto](/blog/android-auto-supported-cars)
 
-Which cars support Android Auto? Use Google's official compatibility list, check wired vs wireless with the maker, and confirm your phone and country qualify.
+Pick your brand and model year to see if Google lists it for Android Auto. All 70 brands by first year, plus wireless support, stereos and compatible phones.
 
 ## [Omoda 5 multimedya ekranı: belgelerde ne yazıyor?](/blog/omoda-5-multimedya)
 
