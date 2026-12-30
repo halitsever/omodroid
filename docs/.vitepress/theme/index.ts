@@ -3,11 +3,15 @@ import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "./style.css";
 import Layout from "./Layout.vue";
+import CarCheck from "./CarCheck.vue";
+import CarYears from "./CarYears.vue";
 import SymptomFinder from "./SymptomFinder.vue";
 
 export default {
   Layout,
   enhanceApp({ app }) {
+    app.component("CarCheck", CarCheck);
+    app.component("CarYears", CarYears);
     app.component("SymptomFinder", SymptomFinder);
   },
 } satisfies Theme;
