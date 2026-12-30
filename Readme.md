@@ -1,5 +1,5 @@
 <p align="center" class="logo-section">
-<img src="assets/readme-banner.webp" width="100%" alt="Omodroid: Android apps for the Chery Omoda 5 head unit"/>
+<img src="assets/readme-banner.webp" width="100%" alt="Omodroid: prototype Android apps for the Chery Omoda 5 head unit"/>
 
 <p align="center">
 Android launcher and overlay for the Omoda 5 (2023) infotainment head unit<br>
