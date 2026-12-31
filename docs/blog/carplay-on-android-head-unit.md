@@ -1,12 +1,17 @@
 ---
-title: "Using Apple CarPlay on an Android Head Unit"
+title: "How to Use Apple CarPlay on an Android Head Unit"
 titleTemplate: false
-description: "How Apple CarPlay can run on an Android head unit, what Apple requires, why it depends on the unit vendor, and what to check before you buy or set one up."
+description: "Pick what your Android head unit has and get the steps for Apple CarPlay: the Zlink app, a USB adapter with AutoKit, wired or wireless, and connection fixes."
 headline: "Apple CarPlay on an Android head unit: how it works"
 date: "2026-11-28"
+updated: "2026-12-31"
 keyword: "how to use apple carplay on android head unit"
 faq:
   [
+    {
+      "q": "Is there a free CarPlay app for Android head units?",
+      "a": "Not one that works on every unit. Zlink comes with the unit's own software, and AutoKit only works together with the adapter it belongs to.",
+    },
     {
       "q": "Does every Android head unit support CarPlay?",
       "a": "No. CarPlay support has to be provided by the unit's maker. Check the unit's specifications and its maker's documentation.",
@@ -26,7 +31,25 @@ faq:
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
-<p class="lead">CarPlay is Apple's system for showing iPhone apps on a car screen. Android head units run Google's operating system. Whether the two meet depends on the head unit's maker, not on Android. Here is what Apple documents and what to check on your unit.</p>
+<p class="lead">You can use Apple CarPlay on an Android head unit in two ways: with a CarPlay app that the maker put on the unit, often called Zlink, or with a USB adapter and its app. Android itself has no CarPlay, so start by looking at what your unit has.</p>
+
+## Find your way to CarPlay
+
+<CarPlayFinder />
+
+The steps come from Apple, the adapter maker CarlinKit and two shops that sell Android units. None of these units was tested for this page. Menus and names differ between makers, so your seller's manual comes first.
+
+## App, adapter or new unit?
+
+| Your unit            | Way to CarPlay           | Cost     |
+| -------------------- | ------------------------ | -------- |
+| Has a CarPlay app    | Pair and open it         | None     |
+| Runs Android, no app | USB adapter with its app | Adapter  |
+| Too old or too slow  | Unit with CarPlay        | New unit |
+
+**Can you install only an app?** Look out here. Zlink belongs to the unit's own software: the sellers' guides turn it on in the factory settings or send an update file for the unit. A file from a download site can come from anybody, and nothing says it will work on your unit. The adapter route needs an app too, but the adapter does the CarPlay part, and the app comes from the adapter's maker.
+
+**Two kinds of adapters look alike.** One is made for Android radios, such as [CarlinKit's CCPA](https://www.carlinkit.com/ccpa). The other turns a car's wired CarPlay into wireless and does nothing on a unit without CarPlay.
 
 ## What Apple requires
 
@@ -62,6 +85,10 @@ For a car's own screen, Apple's answer is the [Apple's CarPlay models list](http
 - [Android Auto vs a head unit vs a launcher](/blog/android-auto-vs-head-unit) separates the terms.
 
 ## FAQ
+
+### Is there a free CarPlay app for Android head units?
+
+Not one that works on every unit. Zlink comes with the unit's own software, and AutoKit only works together with the adapter it belongs to.
 
 ### Does every Android head unit support CarPlay?
 
