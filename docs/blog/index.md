@@ -22,7 +22,7 @@ Android Auto YouTube limitations: Google allows audio, not video, while driving.
 
 ## [Apple CarPlay on an Android head unit: how it works](/blog/carplay-on-android-head-unit)
 
-How Apple CarPlay can run on an Android head unit, what Apple requires, why it depends on the unit vendor, and what to check before you buy or set one up.
+Pick what your Android head unit has and get the steps for Apple CarPlay: the Zlink app, a USB adapter with AutoKit, wired or wireless, and connection fixes.
 
 ## [What a wireless Android Auto adapter does](/blog/wireless-android-auto-adapter)
 
