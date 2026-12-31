@@ -14,7 +14,7 @@ Pick what goes wrong and get the steps in order, for cable and wireless: not sta
 
 ## [Android Auto, Android head units and car launchers compared](/blog/android-auto-vs-head-unit)
 
-Android Auto, an Android head unit and a car launcher are three different things. What each one is, where apps run, and which one fits what you want to do.
+Android Auto runs on your phone, an Android head unit runs apps itself. How to tell which one you have, and what 'Start head unit server' means.
 
 ## [Why YouTube video does not play in Android Auto, and what is changing](/blog/android-auto-youtube-limitations)
 
