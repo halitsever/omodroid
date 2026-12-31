@@ -1,11 +1,38 @@
 ---
-title: What is an Android car launcher?
-description: "What an Android car launcher and an overlay are on an Android head unit, how they differ from Android Auto, and where the planned Omodroid project fits."
+title: "Android Car Launcher: Which One Fits Your Head Unit?"
+description: "Six Android car launchers sorted by your unit's Android version, price, engine data and offline maps, and how to set one as home and go back if needed."
+updated: "2026-12-31"
 ---
 
-# What is an Android car launcher?
+# Android car launchers: pick one for your head unit
 
-An Android car launcher is a home screen app made for a car's dashboard screen. This page explains launchers and overlays on Android head units in general terms. It makes no claims about the software in any specific car, the Omoda 5 included.
+An Android car launcher replaces the home screen of a head unit, a tablet or a phone in the car. Tell the list which Android version your unit has and what you need, and see which launchers fit.
+
+<LauncherFinder />
+
+The facts come from each app's own page, read on 31 December 2026. We have not tried these apps in a car, so this is a list and not a ranking. Prices and features change, so check the page before you pay.
+
+## Which one to start with
+
+- **Old unit, Android 4 to 7:** Crux is the only one of the six whose maker names versions that old.
+- **You want it from Google Play:** Car Launcher and CarWebGuru can be kept for free. AGAMA asks for payment after 30 days.
+- **You want engine data:** Car Nebula needs an ELM327 adapter in the car's OBD port. AGAMA and Crux read OBD data too.
+- **You want no ads and no account:** Femto and Crux are open source. You install both from a file.
+
+Find the Android version under Settings, then About.
+
+## Set a launcher as the home screen
+
+1. Install it from Google Play on the unit, or copy the APK file to a USB stick and open it with the unit's file manager. Android asks you to allow installs from that app.
+2. Press Home. If Android asks which app to use, pick the new one and choose **Always**.
+3. If it does not ask, open Settings and look for **Default apps**, then **Home app**. Some units put it under Apps, some hide it.
+4. Give it only the permissions you need. Location is for the speedometer and trips. Notification access is how most launchers show the playing song.
+
+Some units have no such setting, or go back to their own home screen after a restart. The maker decides that, and a launcher app cannot change it. Car Launcher, for one, can start by itself when the unit powers on, which helps there.
+
+## Go back to the original launcher
+
+Pick the old one under **Default apps**, or uninstall the new launcher. Android then falls back to the home app that came with the unit. For that reason, do not remove or disable the factory launcher, even when the new one works.
 
 ## The launcher is the home screen
 
@@ -31,9 +58,9 @@ An overlay is a window that an app draws on top of other apps. Floating chat bub
 
 In a car, an overlay can keep a small piece of information or a control visible while another app fills the screen. Whether that is possible depends again on what the head unit's software permits.
 
-## Not the same as Android Auto
+## Android Auto launcher or car launcher?
 
-People often search for an "Android Auto launcher" when they mean a home screen for a car display, so the terms are worth separating.
+People often search for an "Android Auto launcher" when they mean a home screen for a car display. They are different things:
 
 - **Android Auto** runs on your phone and projects its interface onto the car's screen. The apps live on the phone.
 - **Android Automotive OS** is a version of Android that runs in the car itself, built for vehicles.

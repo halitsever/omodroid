@@ -78,7 +78,7 @@ const tiles = [
         <a :href="repoUrl + '/tree/main/research'">research notes</a>.
       </p>
       <p>
-        New to the topic? <a :href="withBase('/android-car-launcher')">What an Android car launcher is</a> covers launchers and overlays on head units in general, and the
+        New to the topic? <a :href="withBase('/android-car-launcher')">The Android car launcher guide</a> compares six launchers and explains overlays on head units, and the
         <a :href="withBase('/omoda-5-launcher')">Omoda 5 screen page</a> collects what Chery's documents say about this one.
       </p>
     </section>
