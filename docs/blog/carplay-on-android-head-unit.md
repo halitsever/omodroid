@@ -105,6 +105,6 @@ No such feature is planned or published. Omodroid is a planned launcher and over
 ## Related posts
 
 - [Android Auto, Android head units and car launchers compared](/blog/android-auto-vs-head-unit)
-- [What a wireless Android Auto adapter does](/blog/wireless-android-auto-adapter)
+- [Android Auto wireless: do you need an adapter?](/blog/wireless-android-auto-adapter)
 - [CAN bus basics for Android head unit projects](/blog/android-head-unit-canbus)
 - [All posts](/blog/)
