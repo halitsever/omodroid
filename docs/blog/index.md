@@ -24,9 +24,9 @@ Android Auto YouTube limitations: Google allows audio, not video, while driving.
 
 Pick what your Android head unit has and get the steps for Apple CarPlay: the Zlink app, a USB adapter with AutoKit, wired or wireless, and connection fixes.
 
-## [What a wireless Android Auto adapter does](/blog/wireless-android-auto-adapter)
+## [Android Auto wireless: do you need an adapter?](/blog/wireless-android-auto-adapter)
 
-Wireless Android Auto adapters explained: what they do, what your phone and car need for wireless Android Auto per Google, and what to check before buying one.
+Pick what your car shows on the cable and see whether you need a wireless Android Auto adapter, and which kind. With pairing steps and phone requirements.
 
 ## [How to check whether your car supports Android Auto](/blog/android-auto-supported-cars)
 

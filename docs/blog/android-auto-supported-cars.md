@@ -103,5 +103,5 @@ Yes. Google's help page has Turkey in its list of countries where Android Auto i
 
 - [Android Auto not working or not connecting: a checklist](/blog/android-auto-not-working)
 - [Android Auto, Android head units and car launchers compared](/blog/android-auto-vs-head-unit)
-- [What a wireless Android Auto adapter does](/blog/wireless-android-auto-adapter)
+- [Android Auto wireless: do you need an adapter?](/blog/wireless-android-auto-adapter)
 - [All posts](/blog/)

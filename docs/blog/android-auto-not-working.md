@@ -140,6 +140,6 @@ Unplug the phone, open Settings, then Connected devices, Connection preferences,
 ## Related posts
 
 - [Android Auto, Android head units and car launchers compared](/blog/android-auto-vs-head-unit)
-- [What a wireless Android Auto adapter does](/blog/wireless-android-auto-adapter)
+- [Android Auto wireless: do you need an adapter?](/blog/wireless-android-auto-adapter)
 - [How to check whether your car supports Android Auto](/blog/android-auto-supported-cars)
 - [All posts](/blog/)
