@@ -9,8 +9,8 @@
   },
   "devDependencies": {
     "@fontsource/roboto": "5.3.1",
-    "@types/three": "0.187.0",
-    "three": "0.187.0",
+    "@types/three": "0.188.0",
+    "three": "0.188.0",
     "vitepress": "1.6.4"
   },
   "overrides": {
